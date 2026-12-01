@@ -1,0 +1,34 @@
+/*
+  Токены Циана (из макетов «Молодежная история», Base 2.0 Light).
+  Цвета тем живут в src/data/themes.ts — это бренд-слой подборок, каркас остаётся Цианом.
+*/
+:root {
+  --c-primary: #0468ff;
+  --c-primary-soft: #eaf2ff;
+  --c-primary-soft-2: #e9f1ff;
+  --c-text: #152242;
+  --c-text-2: #707a95;
+  --c-text-3: #8a93a8;
+  --c-line: #e6e9ef;
+  --c-line-2: #eef0f4;
+  --c-surface: #fff;
+  --c-surface-2: #f3f5f9;
+  --c-negative: #e4002b;
+  --c-hint: #ff7a1a;
+
+  --r-s: 8px;
+  --r-m: 12px;
+  --r-l: 16px;
+  --r-xl: 20px;
+
+  --font: Lato, system-ui, -apple-system, sans-serif;
+
+  /* стенд вокруг телефона */
+  --stage-bg: light-dark(#eef1f6, #10131b);
+  --panel-bg: light-dark(#fff, #181c26);
+  --panel-ink: light-dark(#152242, #e8ecf5);
+  --panel-muted: light-dark(#5f6b85, #9aa4bb);
+  --panel-line: light-dark(#e1e5ee, #2a3040);
+  --panel-soft: light-dark(#f3f6fb, #1f2430);
+  color-scheme: light dark;
+}

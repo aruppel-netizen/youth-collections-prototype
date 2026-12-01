@@ -1,0 +1,130 @@
+import { createContext, useContext, useEffect, useReducer, type ReactNode } from 'react'
+import type { ConceptId, ScreenId } from '../concepts/registry'
+import { CONCEPTS } from '../concepts/registry'
+import type { BrandId } from '../brand/brands'
+import { BRANDS } from '../brand/brands'
+import type { ThemeId } from '../data/themes'
+import { THEMES } from '../data/themes'
+import { LISTINGS, PLACES, type Listing } from '../data/listings'
+
+export interface State {
+  concept: ConceptId
+  brand: BrandId
+  screen: ScreenId
+  query: string
+  scenario: 'broad' | 'empty'
+  themes: ThemeId[]
+  layers: ThemeId[]
+  layerSheet: boolean
+  pin: number | null
+  open: number | null
+  back: ScreenId
+  follow: ThemeId[]
+  filterThemes: ThemeId[]
+  seen: number[]
+  toast: string | null
+  hints: boolean
+}
+
+export type Action =
+  | { type: 'concept'; id: ConceptId }
+  | { type: 'brand'; id: BrandId }
+  | { type: 'scenario'; id: 'search' | 'broad' | 'empty' | 'map' | 'filters' | 'reset' }
+  | { type: 'nav'; screen: ScreenId }
+  | { type: 'query'; value: string }
+  | { type: 'go'; place?: string; theme?: ThemeId }
+  | { type: 'toggleTheme'; id: ThemeId }
+  | { type: 'pickTheme'; id: ThemeId }
+  | { type: 'toggleFilterTheme'; id: ThemeId }
+  | { type: 'applyFilters' }
+  | { type: 'resetFilters' }
+  | { type: 'open'; id: number }
+  | { type: 'follow'; ids: ThemeId[] }
+  | { type: 'layerSheet'; open?: boolean }
+  | { type: 'toggleLayer'; id: ThemeId }
+  | { type: 'pin'; id: number | null }
+  | { type: 'relax' }
+  | { type: 'toast'; text: string | null }
+  | { type: 'hints'; on: boolean }
+
+const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v])
+
+const fresh = (concept: ConceptId, brand: BrandId, hints = true): State => ({
+  concept, brand, hints, screen: CONCEPTS[concept].start, query: '', scenario: 'broad', themes: [],
+  layers: [], layerSheet: false, pin: null, open: null, back: 'results', follow: [], filterThemes: [], seen: [], toast: null,
+})
+
+function reducer(s: State, a: Action): State {
+  switch (a.type) {
+    case 'concept': return fresh(a.id, s.brand, s.hints)
+    case 'brand': return { ...s, brand: a.id }
+    case 'scenario': {
+      const base = { ...s, pin: null, layerSheet: false, toast: null }
+      if (a.id === 'reset') return fresh(s.concept, s.brand, s.hints)
+      if (a.id === 'search') return { ...base, screen: 'search', query: '' }
+      if (a.id === 'broad') return { ...base, screen: 'results', scenario: 'broad', themes: [] }
+      if (a.id === 'empty') return { ...base, screen: 'results', scenario: 'empty', themes: [] }
+      return { ...base, screen: a.id }
+    }
+    case 'nav': return { ...s, screen: a.screen, layerSheet: false, pin: a.screen === 'map' ? null : s.pin }
+    case 'query': return { ...s, query: a.value }
+    case 'go': return { ...s, query: a.place ?? s.query, scenario: 'broad', themes: a.theme ? [a.theme] : [], pin: null, screen: 'results' }
+    case 'toggleTheme': return { ...s, themes: toggle(s.themes, a.id) }
+    case 'pickTheme': return { ...s, themes: [a.id], scenario: 'broad', screen: 'results' }
+    case 'toggleFilterTheme': return { ...s, filterThemes: toggle(s.filterThemes, a.id) }
+    case 'applyFilters': return { ...s, themes: [...s.filterThemes], scenario: 'broad', screen: 'results' }
+    case 'resetFilters': return { ...s, filterThemes: [] }
+    case 'open': return { ...s, back: s.screen, open: a.id, seen: s.seen.includes(a.id) ? s.seen : [...s.seen, a.id], screen: 'card' }
+    case 'follow': {
+      const all = a.ids.every((x) => s.follow.includes(x))
+      return { ...s, follow: all ? s.follow.filter((x) => !a.ids.includes(x)) : [...new Set([...s.follow, ...a.ids])] }
+    }
+    case 'layerSheet': return { ...s, layerSheet: a.open ?? !s.layerSheet, pin: null }
+    case 'toggleLayer': return { ...s, layers: toggle(s.layers, a.id) }
+    case 'pin': return { ...s, pin: a.id, layerSheet: false }
+    case 'relax': return { ...s, scenario: 'broad', themes: ['park'] }
+    case 'toast': return { ...s, toast: a.text }
+    case 'hints': return { ...s, hints: a.on }
+  }
+}
+
+/** Ссылка вида ?c=B&b=sticker открывает нужный концепт и бренд — удобно для UX-теста */
+function fromUrl(): State {
+  const p = new URLSearchParams(location.search)
+  const c = (p.get('c') ?? 'all') as ConceptId
+  const b = (p.get('b') ?? 'base') as BrandId
+  return fresh(c in CONCEPTS ? c : 'all', b in BRANDS ? b : 'base', p.get('hints') !== '0')
+}
+
+const Ctx = createContext<{ s: State; d: React.Dispatch<Action> } | null>(null)
+
+export function StoreProvider({ children }: { children: ReactNode }) {
+  const [s, d] = useReducer(reducer, undefined, fromUrl)
+  useEffect(() => {
+    const p = new URLSearchParams(location.search)
+    p.set('c', s.concept); p.set('b', s.brand)
+    history.replaceState(null, '', `?${p}`)
+  }, [s.concept, s.brand])
+  useEffect(() => {
+    if (!s.toast) return
+    const t = setTimeout(() => d({ type: 'toast', text: null }), 2600)
+    return () => clearTimeout(t)
+  }, [s.toast])
+  return <Ctx.Provider value={{ s, d }}>{children}</Ctx.Provider>
+}
+
+export function useStore() {
+  const v = useContext(Ctx)
+  if (!v) throw new Error('useStore вне StoreProvider')
+  const { s } = v
+  /** Включена ли точка входа в текущем концепте */
+  const isOn = (c: Exclude<ConceptId, 'all'>) => s.concept === 'all' || s.concept === c
+  /** Подсвечивать ли точку входа (для модератора теста) */
+  const hint = (c: Exclude<ConceptId, 'all'>) => (s.hints && s.concept === c ? ' hint' : '')
+  /** Активные темы: выбранные + слои карты (на экране карты) */
+  const active: ThemeId[] = [...new Set([...s.themes, ...(s.screen === 'map' || s.screen === 'card' ? s.layers.filter((l) => THEMES[l]) : [])])]
+  const score = (l: Listing) => active.filter((t) => l.themes[t]).length
+  const place = PLACES.find((p) => s.query.toLowerCase().includes(p.toLowerCase().slice(0, 5))) ?? 'Савёловская'
+  const brand = BRANDS[s.brand]
+  return { ...v, isOn, hint, active, score, place, brand, listings: LISTINGS }
+}
