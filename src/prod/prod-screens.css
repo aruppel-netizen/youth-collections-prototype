@@ -1,0 +1,95 @@
+/* Прод-экраны по макетам Figma «Молодежная история»: выдача 158:17196, фильтры 158:17518. Шрифт — системный SF Pro, как в iOS-приложении. */
+.phone { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; color: #0d162e; }
+.phone button, .phone input { font-family: inherit; }
+
+/* статус-бар iOS */
+.status { height: 44px; padding: 0 20px; background: #fff; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; letter-spacing: -.24px; color: #14171d; }
+.status .sb-icons { display: inline-flex; align-items: center; gap: 5px; }
+
+/* шапка выдачи */
+.ph { position: sticky; top: 0; z-index: 4; background: #fff; padding-bottom: 8px; }
+.ph-search { margin: 0 12px 8px; height: 44px; display: flex; align-items: center; background: #fff; border-radius: 8px; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .08)); }
+.ph-q { flex: 1; min-width: 0; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 0 0 12px; border: 0; background: none; text-align: left; cursor: pointer; }
+.ph-q span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; line-height: 20px; letter-spacing: -.32px; color: #14171d; }
+.ph-save { flex: none; height: 44px; padding: 0 0 0 8px; border: 0; background: none; font-size: 16px; font-weight: 600; letter-spacing: -.32px; color: #14171d; cursor: pointer; }
+.ph-filters { position: relative; flex: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; border-radius: 0 8px 8px 0; }
+.ph-filters img { position: absolute; left: 8px; top: 8px; }
+.ph-chips { display: flex; gap: 8px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+.ph-chips::-webkit-scrollbar { display: none; }
+.ph-chip, .ph-chips .rent-fchip { flex: none; height: 36px; max-width: 272px; display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px; border-radius: 8px; border: 1px solid #d3d8e1; background: #f3f5f8; font-size: 14px; line-height: 17px; letter-spacing: -.24px; color: #14171d; filter: none; }
+.ph-chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ph-chip.on { background: #e4f1ff; border-color: #0f61fe; }
+
+/* счётчик и строка темы */
+.pcount { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 20px 20px 8px; font-size: 16px; font-weight: 600; line-height: 20px; letter-spacing: -.32px; }
+.pcount > span { white-space: nowrap; flex: none; }
+.fitline { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 20px 4px; font-size: 14px; line-height: 17px; color: #697797; }
+.fitline .follow-link { flex: none; display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 0; color: #0468ff; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+/* сниппет */
+.ps { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: #fff; }
+.ps-seller { display: flex; gap: 12px; align-items: flex-start; }
+.ps-logo { border: 1px solid #f3f5fa; border-radius: 4px; object-fit: cover; }
+.ps-seller-name { display: flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 600; line-height: 20px; letter-spacing: -.65px; }
+.ps-seller-type { font-size: 12px; line-height: 15px; color: #697797; }
+.ps-gallery { display: flex; flex-direction: column; gap: 4px; border-radius: 12px; overflow: hidden; cursor: pointer; }
+.ps-main { position: relative; height: 188px; background: #e4e9f0 center / cover; }
+.ps-toner, .ps-extra i { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .2) 100%); }
+.ps-acts { position: absolute; right: 8px; top: 8px; display: flex; gap: 8px; }
+.ps-acts button { width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+.ps-acts button.on img { filter: brightness(0) saturate(100%) invert(19%) sepia(93%) saturate(4700%) hue-rotate(347deg); }
+.ps-pager { position: absolute; left: calc(50% - .5px); bottom: 16px; transform: translateX(-50%); }
+.ps-extra { display: flex; gap: 4px; }
+.ps-extra span { position: relative; flex: 1; height: 60px; background: #e4e9f0 center / cover; }
+.ps-info { display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+.ps-price { font-size: 22px; font-weight: 600; line-height: 27px; letter-spacing: .07px; }
+.ps-params { font-size: 16px; font-weight: 600; line-height: 20px; letter-spacing: -.65px; }
+.ps-addr { font-size: 14px; line-height: 17px; letter-spacing: -.4px; color: #697797; }
+.ps-transport { display: flex; gap: 12px; font-size: 14px; line-height: 17px; letter-spacing: -.4px; color: #697797; }
+.ps-transport span { display: inline-flex; align-items: center; gap: 4px; }
+.ps-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px; }
+.ps-btns { display: flex; gap: 8px; padding-top: 4px; }
+.ps-btn { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; border: 0; border-radius: 8px; font-size: 16px; font-weight: 600; line-height: 20px; letter-spacing: -.32px; cursor: pointer; }
+.ps-btn.primary { background: #0468ff; color: #fff; }
+.ps-btn.primary img { filter: brightness(0) invert(1); }
+.ps-btn.secondary { background: #e6f0ff; color: #005ede; }
+.ps-btn.secondary img { filter: brightness(0) saturate(100%) invert(24%) sepia(98%) saturate(3600%) hue-rotate(211deg) brightness(92%); }
+
+/* кнопка «Карта» / «Список» — стеклянная, слева над таб-баром */
+.mapbtn { left: 8px; right: auto; bottom: 92px; transform: none; height: 44px; padding: 12px 20px; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, .25); -webkit-backdrop-filter: blur(25px); backdrop-filter: blur(25px); box-shadow: 0 2px 12px rgba(0, 0, 0, .12); color: #14171d; font-size: 16px; font-weight: 400; letter-spacing: -.32px; }
+.mapbtn.on-map { bottom: 200px; background: rgba(255, 255, 255, .85); }
+
+/* таб-бар */
+.ptab { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; height: 84px; padding-bottom: 34px; display: flex; background: #fff; box-shadow: 0 -.5px 0 rgba(0, 0, 0, .1); }
+.ptab > div { flex: 1; height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 500; letter-spacing: -.24px; color: #6f7888; }
+.ptab > div.on { color: #014adf; }
+.ptab .ico { position: relative; width: 28px; height: 28px; }
+.ptab .ico b { position: absolute; left: 23.5px; top: 0; height: 20px; min-width: 20px; padding: 2px 6px; border-radius: 100px; background: #c1192e; color: #fff; font-size: 12px; font-weight: 400; line-height: 16px; text-align: center; }
+.screen { bottom: 84px; }
+
+/* фильтры (158:17518) */
+.pf { background: #fff; }
+.pf-head { position: sticky; top: 0; z-index: 3; height: 44px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #fff; border-bottom: .5px solid #c9d1e5; }
+.pf-head .close { width: 24px; height: 24px; padding: 4px; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+.pf-head b { flex: 1; font-size: 16px; font-weight: 500; line-height: 24px; color: #152242; }
+.pf-head .reset { border: 0; background: none; padding: 0; font-size: 16px; line-height: 24px; color: #0468ff; cursor: pointer; }
+.pf-body { display: flex; flex-direction: column; gap: 20px; padding: 20px; }
+.pf-block h4 { margin: 0 0 12px; font-size: 14px; font-weight: 400; line-height: 20px; color: #152242; display: flex; align-items: center; gap: 8px; }
+.pf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-chips.row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; }
+.pf-chips.row::-webkit-scrollbar { display: none; }
+.pf-chip { flex: none; min-width: 44px; min-height: 44px; padding: 10px 16px; border: 1px solid #d0d8e9; border-radius: 8px; background: #fff; font-size: 16px; line-height: 24px; color: #0d162e; cursor: pointer; }
+.pf-chip[aria-pressed='true'] { background: #e6f0ff; border-color: #3686ff; }
+.pf-line { height: 0; border-top: 1px solid #e6e9ee; }
+.pf-row { display: flex; align-items: center; gap: 16px; min-height: 52px; padding: 8px 0; border-bottom: .5px solid #d0d8e9; }
+.pf-row:last-child { border-bottom: 0; }
+.pf-row .ico { flex: none; width: 24px; height: 24px; border-radius: 4px; background: #005ede; display: grid; place-items: center; }
+.pf-row .ico img { filter: brightness(0) invert(1); }
+.pf-row .tx { flex: 1; font-size: 16px; line-height: 24px; }
+.pf-row .tx small { display: block; font-size: 12px; line-height: 16px; color: #697797; }
+.pf-range { display: flex; gap: 8px; }
+.pf-range input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: #f3f5fa; font-size: 16px; color: #0d162e; outline: none; }
+.pf-range input::placeholder { color: #697797; }
+.pf-bottom { position: sticky; bottom: 0; z-index: 4; padding: 16px; background: #fff; border-top: 1px solid #e6e9ee; }
+.pf-fit { margin: -4px 0 8px; font-size: 13px; color: #697797; text-align: center; }
+.pf-show { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: #0468ff; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }

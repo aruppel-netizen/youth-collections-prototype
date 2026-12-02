@@ -6,7 +6,7 @@ import { look as lookOf, quieter } from '../brand/look'
 import { TabBar } from '../components/Chrome'
 import { Icon } from '../components/Icon'
 import { rub } from '../components/ListingCard'
-import { ProofBadge, ThemeChip, ThemeHeader, themesLabel } from '../components/ThemeUI'
+import { ProofBadge, ThemeChip, themesLabel } from '../components/ThemeUI'
 import { ProdHeader } from '../prod/ProdHeader'
 import { ProdSnippet } from '../prod/ProdSnippet'
 import { LifeHeaderChips, ResultsSheet, SortButton } from '../components/ThemeSheets'
@@ -36,10 +36,10 @@ export function ResultsScreen() {
     <>
       <div className="screen">
         <ProdHeader title={`Снять · ${place}${empty ? ' · студия у парка до 35 тыс.' : ''}`}
-          chips={[['Снять надолго', true], ['Квартира, студия', true], [empty ? 'до 35 000 ₽' : 'до 75 000 ₽', true], [`м. ${place}`, true]]}
+          chips={[['Снять', true], ['Студия, 1-комн.', true], [empty ? 'до 35 000 ₽' : 'до 75 000 ₽', true], [`м. ${place}`, true], ['Площадь', false], ['Этаж', false], ['До метро', false]]}
           lead={isOn('R1') && !empty ? <LifeHeaderChips /> : undefined}
           onSearch={() => d({ type: 'nav', screen: 'search' })} onFilters={() => d({ type: 'nav', screen: 'filters' })} filtersHint={hint('D')} />
-        <div className="count"><span>{empty ? '0 объявлений' : `${rub(BROAD_TOTAL)} объявлений`}</span>{isOn('R2') && !empty && <SortButton />}</div>
+        <div className="pcount"><span>{empty ? '0 объявлений' : `${rub(BROAD_TOTAL)} объявлений`}</span>{isOn('R2') && !empty && <SortButton />}</div>
 
         {isOn('B') && !empty && (
           <div className={`themes brand-${brand.chip}${active.length ? '' : hint('B')}`}>
@@ -50,8 +50,12 @@ export function ResultsScreen() {
           </div>
         )}
 
-        {active.length > 0 && !empty && (isOn('R1') || isOn('R2')) && <div className="fitline">{rub(total)} подходят под выбранное — показываем первыми</div>}
-        {active.length > 0 && !empty && !isOn('R1') && !isOn('R2') && <ThemeHeader ids={active} fit={total} followed={followed} onFollow={onFollow} hintCls={hint('B')} />}
+        {active.length > 0 && !empty && (
+          <div className="fitline">
+            <span>{rub(total)} подходят — показываем первыми</span>
+            <button type="button" className={`follow-link${hint('B')}`} aria-pressed={followed} onClick={onFollow}><Icon name={followed ? 'check' : 'bell'} size={14} />{followed ? 'Следите' : 'Следить'}</button>
+          </div>
+        )}
 
         {empty ? <>
           <div className="empty"><b>Ничего не нашли</b><p>Студия у парка до 35 000 ₽ у Савёловской — таких сейчас нет.</p></div>
@@ -65,7 +69,7 @@ export function ResultsScreen() {
           {rest.map(card)}
         </>}
       </div>
-      <button className={`mapbtn${hint('C')}`} onClick={() => d({ type: 'nav', screen: 'map' })}><Icon name="map" />Карта</button>
+      <button className={`mapbtn${hint('C')}`} onClick={() => d({ type: 'nav', screen: 'map' })}><img src="./prod/map16.svg" width={16} height={16} alt="" />Карта</button>
       <TabBar />
       <ResultsSheet />
     </>

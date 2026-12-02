@@ -1,53 +1,63 @@
 /**
- * Сниппет выдачи как в проде («Basic card» из «Совместных поисков», 1F):
- * фото 188 с градиентом и пагинатором, «ещё» и сердце, цена, параметры, адрес, метро и пешком.
- * Отличие от донора: главное действие — «Написать» (правило продукта), «Позвонить» — вторичная.
+ * Сниппет выдачи по прод-макету (Figma «Молодежная история», List / Default 158:17196):
+ * брендинг продавца, галерея (главное фото 188 + три фото 60), цена 22, параметры, адрес, метро и пешком, кнопки.
+ * Отличие от прода по правилу продукта: главное действие — «Написать», «Позвонить» — вторичная.
  */
 import { useState, type ReactNode } from 'react'
-import type { Listing } from '../data/listings'
+import { LISTINGS, type Listing } from '../data/listings'
 
-const ic = (n: string) => `./rent/${n}.svg`
+const ic = (n: string) => `./prod/${n}`
 const rub = (n: number) => n.toLocaleString('ru-RU')
+const roomsLabel = (r: string) => (r === 'Студия' ? 'Студия' : `${r} кв.`)
 
-export function ProdSnippet({ l, badges, top, onOpen, onWrite }: {
+export function ProdSnippet({ l, badges, onOpen, onWrite }: {
   l: Listing
   /** Бейджи-доказательства темы — под метро */
   badges?: ReactNode
-  /** Над фото (не шапка темы) */
-  top?: ReactNode
   onOpen: () => void
   onWrite?: () => void
 }) {
   const [saved, setSaved] = useState(false)
+  const i = LISTINGS.findIndex((x) => x.id === l.id)
+  const extra = [1, 2, 3].map((k) => LISTINGS[(i + k) % LISTINGS.length].photo)
   return (
-    <article className="rc">
-      {top}
-      <div className="rc__photo" style={{ backgroundImage: `url(${l.photo})` }} onClick={onOpen}>
-        <span className="rc__toner" />
-        <img className="rc__pager" src={ic('card-paginator')} width={50} height={8} alt="" />
-        <span className="rc__acts">
-          <button type="button" className="rc__act" aria-label="Ещё" onClick={(e) => e.stopPropagation()}>
-            <img src={ic('card-more-dark')} width={16} height={16} alt="" />
-          </button>
-          <button type="button" className={`rc__act rc__fav${saved ? '' : ' is-off'}`} aria-label={saved ? 'Убрать из избранного' : 'В избранное'}
-            onClick={(e) => { e.stopPropagation(); setSaved(!saved) }}>
-            {saved ? <img src={ic('card-heart-on')} width={16} height={16} alt="" /> : <img src={ic('fav-off-light')} width={32} height={32} alt="" />}
-          </button>
-        </span>
+    <article className="ps">
+      {!l.owner && (
+        <div className="ps-seller">
+          <img className="ps-logo" src={ic('seller-agency.png')} width={40} height={40} alt="" />
+          <div>
+            <div className="ps-seller-name">Савёловский двор <img src={ic('verified16.svg')} width={16} height={16} alt="Проверенный" /></div>
+            <div className="ps-seller-type">Агентство недвижимости</div>
+          </div>
+        </div>
+      )}
+      <div className="ps-gallery" onClick={onOpen}>
+        <div className="ps-main" style={{ backgroundImage: `url(${l.photo})` }}>
+          <span className="ps-toner" />
+          <span className="ps-acts">
+            <button type="button" aria-label={saved ? 'Убрать из избранного' : 'В избранное'} className={saved ? 'on' : ''}
+              onClick={(e) => { e.stopPropagation(); setSaved(!saved) }}>
+              <img src={ic('favorite-off32.svg')} width={32} height={32} alt="" />
+            </button>
+            <button type="button" aria-label="Ещё" onClick={(e) => e.stopPropagation()}><img src={ic('more32.svg')} width={32} height={32} alt="" /></button>
+          </span>
+          <img className="ps-pager" src={ic('paginator.svg')} width={50} height={8} alt="" />
+        </div>
+        <div className="ps-extra">{extra.map((p) => <span key={p} style={{ backgroundImage: `url(${p})` }}><i /></span>)}</div>
       </div>
-      <div className="rc__info" onClick={onOpen}>
-        <div className="rc__price">{rub(l.price)} ₽ /месяц</div>
-        <div className="rc__params">{l.rooms} ･ {l.area} м² ･ {l.floor.replace('/', ' из ')} этаж</div>
-        <div className="rc__addr">{l.addr}, Москва</div>
-        <div className="rc__transport">
-          <span><img src={ic('card-metro-moscow')} width={16} height={16} alt="" />{l.metro}</span>
-          <span><img src={ic('card-walk')} width={16} height={16} alt="" />{l.min} мин.</span>
+      <div className="ps-info" onClick={onOpen}>
+        <div className="ps-price">{rub(l.price)} ₽/мес.</div>
+        <div className="ps-params">{roomsLabel(l.rooms)} ･ {l.area} м² ･ {l.floor} этаж</div>
+        <div className="ps-addr">{l.addr}, Москва</div>
+        <div className="ps-transport">
+          <span><img src="./rent/card-metro-moscow.svg" width={16} height={16} alt="" />{l.metro}</span>
+          <span><img src={ic('walk16.svg')} width={16} height={16} alt="" />{l.min} мин.</span>
         </div>
       </div>
-      {badges && <div className="rc__badges">{badges}</div>}
-      <div className="rc__btns">
-        <button type="button" className="rc__btn rc__btn--secondary"><img src={ic('card-phone')} width={16} height={16} alt="" />Позвонить</button>
-        <button type="button" className="rc__btn rc__btn--primary" onClick={onWrite}><img src={ic('card-message')} width={16} height={16} alt="" />Написать</button>
+      {badges && <div className="ps-badges">{badges}</div>}
+      <div className="ps-btns">
+        <button type="button" className="ps-btn secondary"><img src={ic('phone16.svg')} width={16} height={16} alt="" />Позвонить</button>
+        <button type="button" className="ps-btn primary" onClick={onWrite}><img src={ic('message16.svg')} width={16} height={16} alt="" />Написать</button>
       </div>
     </article>
   )

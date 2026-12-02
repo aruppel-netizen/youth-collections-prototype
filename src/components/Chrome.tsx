@@ -7,7 +7,16 @@ import { ThemeMark } from './ThemeUI'
 import { ThemeCover } from './Art'
 
 export function StatusBar() {
-  return <div className="status"><span>9:41</span><i /></div>
+  return (
+    <div className="status">
+      <span>9:41</span>
+      <span className="sb-icons">
+        <img src="./prod/sb-cellular.svg" width={17} height={11} alt="" />
+        <img src="./prod/sb-wifi.svg" width={15} height={11} alt="" />
+        <img src="./prod/sb-battery.svg" width={24} height={11} alt="" />
+      </span>
+    </div>
+  )
 }
 
 export { ProdTabBar as TabBar } from '../prod/ProdTabBar'

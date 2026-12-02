@@ -238,16 +238,6 @@ svg.i { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-li
 .proof.fill-tint { background: color-mix(in srgb, var(--tc) 12%, #fff); color: color-mix(in srgb, var(--tc) 75%, #000); }
 .proof.fill-solid { background: var(--tc); color: #fff; font-weight: 700; border-radius: 10px; }
 
-.thead { position: relative; overflow: hidden; margin: 10px 16px 4px; padding: 12px 14px; border-radius: 14px; display: flex; gap: 12px; align-items: center; }
-.thead.bg-none { background: #fff; border: 1px solid #e3e7ef; }
-.thead.bg-tint { background: color-mix(in srgb, var(--tc) 10%, #fff); }
-.thead.bg-pattern { background: color-mix(in srgb, var(--tc) 14%, #fff); }
-.thead > * { position: relative; }
-.thead .tpattern { position: absolute; inset: -6px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px 0; color: var(--tc); opacity: .14; transform: rotate(-12deg); pointer-events: none; }
-.thead .tcover { flex: none; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; }
-.thead .tcover svg { width: 100%; height: 100%; display: block; }
-.thead .t { flex: 1; font-size: 14px; }
-.thead .t b { display: block; font-size: 16px; }
 .follow { flex: none; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--c-primary); background: #fff; color: var(--c-primary); border-radius: 10px; padding: 7px 10px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .follow[aria-pressed='true'] { background: var(--c-primary); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .tchip.motion, .story.motion .ring { animation: none !important; } .tchip.sticker[aria-pressed='true'] { transform: none; } }
