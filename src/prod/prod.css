@@ -36,3 +36,16 @@
 .rc__btn--primary img { filter: brightness(0) invert(1); }
 .rc__btn--secondary { background: #e4f1ff; color: #014adf; }
 .rc__btn--secondary img { filter: brightness(0) saturate(100%) invert(18%) sepia(98%) saturate(4400%) hue-rotate(221deg) brightness(95%); }
+
+/* карта на Яндекс Картах (вид пинов — из «Слоёв карты») */
+.ymap { position: absolute; inset: 0; }
+.ypin { position: relative; transform: translate(-50%, -50%); display: inline-flex; cursor: pointer; font-family: var(--font); }
+.ypin .bb { background: #fff; border: 1px solid #d9e8ff; border-radius: 16px; display: flex; align-items: center; padding: 4px 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, .08); color: #152242; font-size: 14px; line-height: 17px; font-weight: 700; white-space: nowrap; }
+.ypin.hi .bb { background: #0468ff; border-color: #0468ff; color: #fff; }
+.ypin.sel .bb { background: #152242; border-color: #152242; color: #fff; }
+.ydot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; transform: translate(-50%, -50%); box-shadow: 0 1px 4px rgba(0, 0, 0, .18); }
+.ydot.dim { opacity: .6; width: 10px; height: 10px; }
+.mtop .rent-head { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding-bottom: 0; }
+.mini .ph { background: #e4e9f0 center / cover; }
+.laymark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; }
+.laymark.fill-none { background: #f3f5f8; }

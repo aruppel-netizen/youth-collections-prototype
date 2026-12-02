@@ -23,7 +23,7 @@ export function ThemeMark({ id, size = 22 }: { id: ThemeId; size?: number }) {
 }
 
 /** Пиктограмма темы: на «тихо» — только цветная иконка, иначе — иконка в цветном кружке */
-function Glyph({ id, fill, size = 22 }: { id: ThemeId; fill: Look['chipFill']; size?: number }) {
+export function Glyph({ id, fill, size = 22 }: { id: ThemeId; fill: Look['chipFill']; size?: number }) {
   if (fill === 'none') return <span className="tglyph" style={tc(id)}><Icon name={THEMES[id].icon} size={Math.round(size * 0.75)} /></span>
   return <ThemeMark id={id} size={size} />
 }
