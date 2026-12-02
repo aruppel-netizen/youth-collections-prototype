@@ -135,9 +135,9 @@ export function useStore() {
   if (!v) throw new Error('useStore вне StoreProvider')
   const { s } = v
   /** Включена ли точка входа в текущем концепте */
-  const isOn = (c: Exclude<ConceptId, 'all'>) => conceptOn(s.concept, c)
+  const isOn = (c: ConceptId) => conceptOn(s.concept, c)
   /** Подсвечивать ли точку входа (для модератора теста) */
-  const hint = (c: Exclude<ConceptId, 'all'>) => (s.hints && s.concept === c ? ' hint' : '')
+  const hint = (c: ConceptId) => (s.hints && s.concept === c ? ' hint' : '')
   /** Активные темы: выбранные + слои карты (на экране карты) */
   const active: ThemeId[] = [...new Set([...s.themes, ...(s.screen === 'map' || s.screen === 'card' ? s.layers.filter((l) => THEMES[l]) : [])])]
   const score = (l: Listing) => active.filter((t) => l.themes[t]).length

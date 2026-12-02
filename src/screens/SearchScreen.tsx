@@ -1,6 +1,6 @@
 /** Поиск. Концепт A: при вводе места — темы «Жить у …»; при образном запросе — тема напрямую. */
 import { useEffect, useRef } from 'react'
-import { FREE_TEXT, THEMES, type ThemeId } from '../data/themes'
+import { FREE_TEXT, THEMES, THEME_ORDER, type ThemeId } from '../data/themes'
 import { HISTORY, PLACES, PLACE_GEN } from '../data/listings'
 import { themeName } from '../brand/brands'
 import { useStore } from '../state/store'
@@ -37,6 +37,16 @@ export function SearchScreen() {
         <button className="pse-go" aria-label="Найти" onClick={() => go()}><img src="./prod/search16-white.svg" width={16} height={16} alt="" /></button>
       </div>
       {!q && <div className="pse-chips">{['Купить', 'Снять надолго', 'Снять посуточно'].map((x) => <button key={x} onClick={() => d({ type: 'query', value: x === 'Снять надолго' ? 'Савёловская' : x })}>{x}</button>)}</div>}
+      {isOn('A') && (
+        <div className={`pse-tips${hint('A')}`} aria-label="Типсы по образу жизни">
+          {THEME_ORDER.map((t) => (
+            <button key={t} type="button" className={`pse-tip fill-${look.chipFill}`} style={{ ['--tc' as string]: THEMES[t].color }}
+              onClick={() => go(places[0], t)}>
+              <Glyph id={t} fill="none" size={18} />{places[0] ? `${places[0]} · ${themeName(THEMES[t], tone).toLowerCase()}` : themeName(THEMES[t], tone)}
+            </button>
+          ))}
+        </div>
+      )}
 
       {!q && HISTORY.map(([i, t]) => (
         <button key={t} className="pse-row" onClick={() => d({ type: 'query', value: t })}>
@@ -49,7 +59,7 @@ export function SearchScreen() {
       {isOn('A') && places.length > 0 && <>
         <div className="pse-group">{brand.family}: жить у {PLACE_GEN[places[0]]} <span className="new">Новое</span></div>
         {(['park', 'near', 'life', 'study'] as ThemeId[]).map((t) => (
-          <button key={t} className={`pse-row tsug fill-${look.chipFill}${t === 'park' ? hint('A') : ''}`} onClick={() => go(places[0], t)} style={{ ['--tc' as string]: THEMES[t].color }}>
+          <button key={t} className={`pse-row tsug fill-${look.chipFill}`} onClick={() => go(places[0], t)} style={{ ['--tc' as string]: THEMES[t].color }}>
             <SugMark id={t} />
             <span>{places[0]} · {themeName(THEMES[t], tone).toLowerCase()}<span className="sm">{Math.round(THEMES[t].total / 4)} объявлений · аренда надолго</span></span>
             {look.chipFill === 'solid' && <span className="ttag">тема</span>}

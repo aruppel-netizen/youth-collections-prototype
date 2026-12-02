@@ -1,6 +1,6 @@
 /** Панель модератора: концепты, бренд-направления, сценарии старта. */
 import { useState } from 'react'
-import { CONCEPTS, CONCEPT_ORDER, NORTH_STAR, VARIANT_ORDER, type ConceptId } from '../concepts/registry'
+import { CONCEPTS, CONCEPT_ORDER, EXTRA_ORDER, NORTH_STAR, type ConceptId } from '../concepts/registry'
 import { BRANDS, BRAND_ORDER, themeName } from '../brand/brands'
 import { TONES, TONE_NAME, VOLUMES, VOLUME_NAME } from '../brand/look'
 import { THEMES, THEME_ORDER } from '../data/themes'
@@ -33,12 +33,12 @@ export function ControlPanel() {
     <aside className="panel" aria-label="Концепты и бренд">
       <h1>Тематические подборки: концепты</h1>
       <p className="sub">Сборка для продуктового ревью и ком-дизайнеров. Аренда надолго, Москва, 18–35.</p>
-      <div className="path"><b>Сквозной путь:</b> сигнал в поиске → тема → слой на карте → доказательство в карточке</div>
+      <div className="path"><b>Подборки — слой поверх поиска:</b> тема поднимает подходящее выше и ничего не скрывает, доказательство — в карточке</div>
 
       <h2>Точка входа</h2>
       <div className="vars">{CONCEPT_ORDER.map((id) => <VarBtn key={id} id={id} />)}</div>
-      <h2>Варианты в выдаче и фильтрах</h2>
-      <div className="vars">{VARIANT_ORDER.map((id) => <VarBtn key={id} id={id} />)}</div>
+      <h2>Дополнительно</h2>
+      <div className="vars">{EXTRA_ORDER.map((id) => <VarBtn key={id} id={id} />)}</div>
       <div className="review">
         <p className="ns"><b>Северная звезда</b>{NORTH_STAR}</p>
         <dl className="info">

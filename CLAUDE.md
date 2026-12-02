@@ -10,13 +10,13 @@
 - `npm run build` — проверка типов + сборка в `dist/`
 - Публикация: GitHub Pages раздаёт ветку `gh-pages`. Собрать и запушить `dist` (+ `.nojekyll`) в `gh-pages`. Workflow `.github/workflows/deploy.yml` не закоммичен: у токена нет права `workflow`.
 
-Ссылка на конкретный вариант: `?c=B&b=sticker&v=loud&t=neutral` (c — концепт `all|A|B|C|D` или вариант `R1|R2|F1|F2`, b — стиль бренда `base|sticker|stories`, v — громкость `quiet|mid|loud` (по умолчанию `mid`), t — тон `auto|neutral|informal`, `hints=0` — без подсветки).
+Ссылка на конкретный вариант: `?c=I&b=sticker&v=loud&t=neutral` (c — концепт `A|I|R1|R2|D|F2|C`, b — стиль бренда `base|sticker|stories`, v — громкость `quiet|mid|loud` (по умолчанию `mid`), t — тон `auto|neutral|informal`, `hints=0` — без подсветки).
 
 ## Устройство
 ```
 src/
   data/        themes.ts (темы, цвета, названия в двух тонах), listings.ts (объявления + доказательства)
-  concepts/    registry.ts — концепты A–D и «сквозной путь»: верим, бьём, сигналы, не ломаем; NORTH_STAR
+  concepts/    registry.ts — концепты A, I, R1, R2, D, F2 и доп. C: верим, бьём, сигналы, не ломаем; NORTH_STAR
   brand/       brands.ts — стили бренда; look.ts — громкость: look(стиль, громкость) → вид элементов темы
   state/       store.tsx — один reducer; isOn('B'), hint('B'), active, score, brand, look, tone; url.ts — параметры ссылки
   components/  Chrome (статус-бар, тост/пуш), ThemeUI (чипс, бейдж, шапка темы), Art (обложки тем)
@@ -26,8 +26,8 @@ src/
   styles/      tokens.css (токены Циана), app.css
 ```
 
-## Варианты R1, R2, F1, F2
-Альтернативы подборок в выдаче (R1 чипс в шапке, R2 сортировка — `components/ThemeSheets.tsx`) и в фильтрах (F1 карточки, F2 полоска применённых — `screens/FiltersScreen.tsx`). В сквозной путь `all` не входят: `conceptOn` в `concepts/registry.ts`.
+## Концепты (итог 02.12)
+A — типс и саджест в поиске (`screens/SearchScreen.tsx`), I — вставка в выдаче (`components/ThemeInsert.tsx`), R1 — фильтр «Образ жизни» в шапке и R2 — сортировка (`components/ThemeSheets.tsx`), D — фильтр по вайбу и F2 — полоска применённых (`screens/FiltersScreen.tsx`), C — слой карты, дополнительно. Каждый концепт включён только сам (`conceptOn`). Сквозного пути, чипсов над выдачей (B) и карточек в фильтрах (F1) больше нет.
 
 ## Как добавить концепт
 1. Запись в `src/concepts/registry.ts` (новый `ConceptId`, гипотеза, сигнал, стартовый экран).

@@ -158,19 +158,6 @@
 .howsort p { margin: 6px 0 0; }
 
 /* F1: темы карточками наверху фильтров */
-.fx-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.fx-tile { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 92px; padding: 10px; border: 1px solid #e4e9f0; border-radius: 12px; background: #fff; font: inherit; text-align: left; cursor: pointer; overflow: hidden; }
-.fx-tile.fill-tint, .fx-tile.fill-solid { border-color: transparent; background: color-mix(in srgb, var(--tc) 12%, #fff); }
-.fx-tile.cover-full { padding: 0; justify-content: flex-end; min-height: 104px; color: #fff; }
-.fx-tile-cover { position: absolute; inset: 0; }
-.fx-tile-cover svg { width: 100%; height: 100%; display: block; }
-.fx-tile.cover-full::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, .55)); }
-.fx-tile-name { position: relative; z-index: 1; font-size: 13px; font-weight: 700; line-height: 1.2; }
-.fx-tile small { position: relative; z-index: 1; font-size: 12px; color: #6f7888; margin-top: -4px; }
-.fx-tile.cover-full .fx-tile-name, .fx-tile.cover-full small { padding: 0 10px; color: #fff; }
-.fx-tile.cover-full small { padding-bottom: 8px; color: rgba(255, 255, 255, .85); }
-.fx-tile[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--tc); }
-.fx-tile-check { position: absolute; z-index: 2; right: 8px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--tc); color: #fff; font-size: 12px; display: grid; place-items: center; }
 
 /* F2: тема в полоске применённых фильтров */
 .fx-applied { display: flex; gap: 6px; padding: 10px 16px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid #f0f2f6; }

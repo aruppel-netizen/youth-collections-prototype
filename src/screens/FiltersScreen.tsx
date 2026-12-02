@@ -6,10 +6,8 @@ import { THEMES, THEME_ORDER } from '../data/themes'
 import { BROAD_TOTAL } from '../data/listings'
 import { useStore } from '../state/store'
 import { rub } from '../components/ListingCard'
-import { Glyph, ThemeChip, ThemeMark } from '../components/ThemeUI'
-import { ThemeCover } from '../components/Art'
+import { Glyph, ThemeChip } from '../components/ThemeUI'
 import { themeName } from '../brand/brands'
-import type { ThemeId } from '../data/themes'
 
 /** Группа чипсов по прод-макету фильтров (Chip 158:182): одиночный или мультивыбор, внешний вид — DS Циана */
 const Chips = ({ items, on, row = false }: { items: string[]; on: string[]; row?: boolean }) => (
@@ -51,13 +49,6 @@ export function FiltersScreen() {
       )}
 
       <div className="pf-body">
-        {isOn('F1') && (
-          <section className={`pf-block fx-tiles-sec${F.length ? '' : hint('F1')}`}>
-            <h4>{brand.family} <span className="new">Новое</span></h4>
-            <p className="fx-cap">Поднимем подходящее выше, остальное не скроем</p>
-            <div className="fx-tiles">{THEME_ORDER.map((t) => <ThemeTile key={t} id={t} pressed={F.includes(t)} onClick={() => d({ type: 'toggleFilterTheme', id: t })} />)}</div>
-          </section>
-        )}
 
         <Chips items={['Купить', 'Снять']} on={['Снять']} />
         <section className="pf-block"><h4>Тип недвижимости</h4>
@@ -86,17 +77,3 @@ export function FiltersScreen() {
   )
 }
 
-/** F1: тема карточкой. Тихо — иконка и название; средне — тинт и пиктограмма в кружке; громко — обложка темы */
-function ThemeTile({ id, pressed, onClick }: { id: ThemeId; pressed: boolean; onClick: () => void }) {
-  const { look, tone } = useStore()
-  const t = THEMES[id]
-  return (
-    <button className={`fx-tile fill-${look.chipFill} cover-${look.cover}`} aria-pressed={pressed} onClick={onClick} style={{ ['--tc' as string]: t.color }}>
-      {look.cover === 'full' ? <span className="fx-tile-cover"><ThemeCover id={id} /></span>
-        : look.chipFill === 'none' ? <Glyph id={id} fill="none" size={26} /> : <ThemeMark id={id} size={30} />}
-      <span className="fx-tile-name">{themeName(t, tone)}</span>
-      <small>{rub(t.total)}</small>
-      {pressed && <span className="fx-tile-check">✓</span>}
-    </button>
-  )
-}

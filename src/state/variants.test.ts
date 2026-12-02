@@ -1,23 +1,28 @@
 import { expect, it } from 'vitest'
-import { conceptOn } from '../concepts/registry'
+import { CONCEPTS, CONCEPT_ORDER, EXTRA_ORDER, conceptOn } from '../concepts/registry'
 import { parseParams } from './url'
 import { fresh, reducer } from './store'
 
-it('сквозной путь включает A–D, но не альтернативы R1, R2, F1, F2', () => {
-  expect(['A', 'B', 'C', 'D'].every((c) => conceptOn('all', c as never))).toBe(true)
-  expect(['R1', 'R2', 'F1', 'F2'].some((c) => conceptOn('all', c as never))).toBe(false)
+it('каждый концепт включён только сам — сквозного пути больше нет', () => {
+  expect(conceptOn('R1', 'R1')).toBe(true)
+  expect(conceptOn('R1', 'I')).toBe(false)
+  expect(conceptOn('F2', 'D')).toBe(false)
 })
 
-it('альтернатива включена только сама', () => {
-  expect(conceptOn('R1', 'R1')).toBe(true)
-  expect(conceptOn('R1', 'B')).toBe(false)
-  expect(conceptOn('F2', 'D')).toBe(false)
+it('набор концептов: A, I, R1, R2, D, F2 и дополнительный C; без all, B, F1', () => {
+  expect(CONCEPT_ORDER).toEqual(['A', 'I', 'R1', 'R2', 'D', 'F2'])
+  expect(EXTRA_ORDER).toEqual(['C'])
+  expect(Object.keys(CONCEPTS).sort()).toEqual(['A', 'C', 'D', 'F2', 'I', 'R1', 'R2'])
+})
+
+it('вставка в выдаче открывается на выдаче', () => {
+  expect(fresh('I', 'base').screen).toBe('results')
 })
 
 it('ссылка открывает новые концепты на своих экранах', () => {
   expect(parseParams('?c=R2').concept).toBe('R2')
   expect(fresh('R1', 'base').screen).toBe('results')
-  expect(fresh('F1', 'base').screen).toBe('filters')
+  expect(fresh('F2', 'base').screen).toBe('filters')
 })
 
 it('шторка тем и сортировка: выбор сортировки по образу жизни, смена концепта сбрасывает', () => {

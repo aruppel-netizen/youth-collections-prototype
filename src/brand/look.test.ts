@@ -33,7 +33,7 @@ describe('resolveTone', () => {
 
 describe('reducer', () => {
   it('смена концепта сбрасывает темы и экран, но сохраняет громкость и тон', () => {
-    let s = fresh('B', 'base')
+    let s = fresh('I', 'base')
     s = reducer(s, { type: 'volume', id: 'loud' })
     s = reducer(s, { type: 'tone', id: 'neutral' })
     s = reducer(s, { type: 'toggleTheme', id: 'park' })
