@@ -6,13 +6,13 @@ import { fresh, reducer } from './store'
 it('каждый концепт включён только сам — сквозного пути больше нет', () => {
   expect(conceptOn('R1', 'R1')).toBe(true)
   expect(conceptOn('R1', 'I')).toBe(false)
-  expect(conceptOn('F2', 'D')).toBe(false)
+  expect(conceptOn('U', 'K')).toBe(false)
 })
 
-it('набор концептов: A, I, I2, I3, R1, R2, D, F2 и дополнительный C; без all, B, F1', () => {
-  expect(CONCEPT_ORDER).toEqual(['A', 'I', 'I2', 'I3', 'R1', 'R2', 'D', 'F2'])
-  expect(EXTRA_ORDER).toEqual(['C'])
-  expect(Object.keys(CONCEPTS).sort()).toEqual(['A', 'C', 'D', 'F2', 'I', 'I2', 'I3', 'R1', 'R2'])
+it('набор концептов: A, D, U, K, C, R1, R2 и ещё вставки I, I2, I3; F2 влился в D', () => {
+  expect(CONCEPT_ORDER).toEqual(['A', 'D', 'U', 'K', 'C', 'R1', 'R2'])
+  expect(EXTRA_ORDER).toEqual(['I', 'I2', 'I3'])
+  expect(Object.keys(CONCEPTS).sort()).toEqual(['A', 'C', 'D', 'I', 'I2', 'I3', 'K', 'R1', 'R2', 'U'])
 })
 
 it('вставка в выдаче открывается на выдаче', () => {
@@ -22,7 +22,9 @@ it('вставка в выдаче открывается на выдаче', ()
 it('ссылка открывает новые концепты на своих экранах', () => {
   expect(parseParams('?c=R2').concept).toBe('R2')
   expect(fresh('R1', 'base').screen).toBe('results')
-  expect(fresh('F2', 'base').screen).toBe('filters')
+  expect(fresh('D', 'base').screen).toBe('filters')
+  expect(parseParams('?c=F2').concept).toBe('D')
+  expect(fresh('U', 'base').screen).toBe('results')
 })
 
 it('шторка тем и сортировка: выбор сортировки по образу жизни, смена концепта сбрасывает', () => {
@@ -38,7 +40,7 @@ it('шторка тем и сортировка: выбор сортировки
 })
 
 it('снять тему крестиком из полоски', () => {
-  let s = fresh('F2', 'base')
+  let s = fresh('D', 'base')
   s = reducer(s, { type: 'toggleTheme', id: 'park' })
   s = reducer(s, { type: 'removeTheme', id: 'park' })
   expect(s.themes).toEqual([])
@@ -55,4 +57,11 @@ it('сохранение, «Не важно» и «Показать на кар�
   expect(s.dismissed).toEqual(['park'])
   s = reducer(fresh('I3', 'base'), { type: 'mapLayers', ids: ['park', 'life'] })
   expect(s).toMatchObject({ screen: 'map', layers: ['park', 'life'] })
+})
+
+it('C: из карты открываем подборку списком по включённым слоям', () => {
+  let s = fresh('C', 'base')
+  s = reducer(s, { type: 'toggleLayer', id: 'park' })
+  s = reducer(s, { type: 'openCollection', ids: s.layers })
+  expect(s).toMatchObject({ screen: 'results', themes: ['park'] })
 })

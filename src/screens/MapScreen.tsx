@@ -1,4 +1,4 @@
-/** Карта. Концепт C: кнопка «Вайб района» → слои окружения; подходящие пины подсвечены. */
+/** Карта. Концепт C: кнопка «Вайб района» → слои окружения → «Подборка …» списком; подходящие пины подсвечены. */
 import { MAP_LAYERS, THEMES } from '../data/themes'
 import { useStore } from '../state/store'
 import { TabBar } from '../components/Chrome'
@@ -7,6 +7,7 @@ import { rub } from '../components/ListingCard'
 import { Glyph, themesLabel } from '../components/ThemeUI'
 import { ProdHeader } from '../prod/ProdHeader'
 import { LMap } from '../prod/LMap'
+import { MapCollectionLink } from '../components/Collections'
 
 export function MapScreen() {
   const { s, d, isOn, hint, active, score, listings, tone, place, look } = useStore()
@@ -42,6 +43,7 @@ export function MapScreen() {
                 <span className="sw" />
               </button>
             ))}
+            <MapCollectionLink />
             <button className="btn p wide" style={{ marginTop: 12 }} onClick={() => d({ type: 'layerSheet', open: false })}>Готово</button>
           </div>
         ) : pinL ? (
@@ -68,6 +70,7 @@ export function MapScreen() {
             <div className="grab" />
             <b>{active.length ? `${fitN} подходят под ${themesLabel(active, tone)}` : '1 240 объявлений'}</b>
             <div className="sheet-sub">{active.length ? 'Остальные — серыми точками' : 'Нажмите на цену, чтобы открыть'}</div>
+            {isOn('C') && <MapCollectionLink />}
           </div>
         )}
       </div>

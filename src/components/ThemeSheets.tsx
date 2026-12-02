@@ -9,6 +9,7 @@ import { themeName } from '../brand/brands'
 import { useStore } from '../state/store'
 import { Icon } from './Icon'
 import { Glyph, ThemeChip } from './ThemeUI'
+import { CollectionsPicker } from './Collections'
 
 const rub = (n: number) => n.toLocaleString('ru-RU')
 const fitOf = (ids: ThemeId[]) => ids.reduce((a, t) => a + THEMES[t].total, 0)
@@ -62,9 +63,13 @@ export function ResultsSheet() {
   return (
     <>
       <div className="backdrop" onClick={close} />
-      <div className="sheet rsheet" role="dialog" aria-label={s.sheet === 'sort' ? 'Сортировка' : brand.family}>
+      <div className="sheet rsheet" role="dialog" aria-label={s.sheet === 'sort' ? 'Сортировка' : s.sheet === 'collections' ? 'Подборки' : brand.family}>
         <div className="grab" />
-        {s.sheet === 'themes' ? <>
+        {s.sheet === 'collections' ? <>
+          <b className="sheet-title">Подборки по образу жизни</b>
+          <p className="sheet-sub">Поднимем подходящее выше, остальное не скроем. Можно выбрать несколько.</p>
+          <CollectionsPicker />
+        </> : s.sheet === 'themes' ? <>
           <b className="sheet-title">{brand.family}</b>
           <p className="sheet-sub">Поднимем подходящее выше, остальное не скроем</p>
           <ThemePicker />

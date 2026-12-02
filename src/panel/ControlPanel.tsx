@@ -37,7 +37,7 @@ export function ControlPanel() {
 
       <h2>Точка входа</h2>
       <div className="vars">{CONCEPT_ORDER.map((id) => <VarBtn key={id} id={id} />)}</div>
-      <h2>Дополнительно</h2>
+      <h2>Ещё варианты вставки</h2>
       <div className="vars">{EXTRA_ORDER.map((id) => <VarBtn key={id} id={id} />)}</div>
       <div className="review">
         <p className="ns"><b>Северная звезда</b>{NORTH_STAR}</p>

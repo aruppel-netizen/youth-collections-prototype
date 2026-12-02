@@ -1,4 +1,8 @@
-/** Выдача на прод-оболочке. Концепт I: вставка-вопрос с темами после 4-го объявления; мягкое ранжирование, «Следить», пустая выдача → «Похожее по вайбу». */
+/**
+ * Выдача на прод-оболочке. U — вход в подборки под фильтрами (сворачивается в чипс), K — карусель подборок после 4-го объявления,
+ * I/I2/I3 — другие вставки; мягкое ранжирование, «Следить», пустая выдача → «Похожее по вайбу».
+ */
+import { useState } from 'react'
 import { THEMES } from '../data/themes'
 import { BROAD_TOTAL } from '../data/listings'
 import { useStore } from '../state/store'
@@ -7,6 +11,7 @@ import { Icon } from '../components/Icon'
 import { rub } from '../components/ListingCard'
 import { themesLabel } from '../components/ThemeUI'
 import { DistrictInsert, SignalInsert, ThemeInsert } from '../components/ThemeInsert'
+import { CollectionsChip, CollectionsEntry, CollectionsInsert } from '../components/Collections'
 import { ProdHeader } from '../prod/ProdHeader'
 import { ProdSnippet } from '../prod/ProdSnippet'
 import { LifeHeaderChips, ResultsSheet, SortButton } from '../components/ThemeSheets'
@@ -19,6 +24,8 @@ export function ResultsScreen() {
   const rest = active.length ? sorted.filter((l) => !score(l)) : sorted
   const total = active.length ? active.reduce((n, t) => n + THEMES[t].total, 0) : BROAD_TOTAL
   const followed = active.length > 0 && active.every((t) => s.follow.includes(t))
+  // U: пролистали вход — он сворачивается в чипс в ряду фильтров шапки
+  const [scrolled, setScrolled] = useState(false)
 
   const onFollow = () => {
     d({ type: 'follow', ids: active })
@@ -31,12 +38,13 @@ export function ResultsScreen() {
 
   return (
     <>
-      <div className="screen">
+      <div className="screen" onScroll={isOn('U') ? (e) => setScrolled(e.currentTarget.scrollTop > 120) : undefined}>
         <ProdHeader title={`Снять · ${place}${empty ? ' · студия у парка до 35 тыс.' : ''}`}
           chips={[['Снять', true], ['Студия, 1-комн.', true], [empty ? 'до 35 000 ₽' : 'до 75 000 ₽', true], [`м. ${place}`, true], ['Площадь', false], ['Этаж', false], ['До метро', false]]}
-          lead={isOn('R1') && !empty ? <LifeHeaderChips /> : undefined}
+          lead={isOn('R1') && !empty ? <LifeHeaderChips /> : isOn('U') && !empty ? <CollectionsChip show={scrolled} /> : undefined}
           onSearch={() => d({ type: 'nav', screen: 'search' })} onFilters={() => d({ type: 'nav', screen: 'filters' })} filtersHint={hint('D')} />
         <div className="pcount"><span>{empty ? '0 объявлений' : `${rub(BROAD_TOTAL)} объявлений`}</span>{isOn('R2') && !empty && <SortButton />}</div>
+        {isOn('U') && !empty && <CollectionsEntry />}
 
         {active.length > 0 && !empty && (
           <div className="fitline">
@@ -59,7 +67,7 @@ export function ResultsScreen() {
               ...(active.length && rest.length ? [<div key="div" className="divider">Остальные {rub(BROAD_TOTAL)} по запросу</div>] : []),
               ...rest.map(card),
             ]
-            const insert = isOn('I') ? <ThemeInsert key="insert" /> : isOn('I2') ? <SignalInsert key="insert" /> : isOn('I3') ? <DistrictInsert key="insert" /> : null
+            const insert = isOn('K') ? <CollectionsInsert key="insert" /> : isOn('I') ? <ThemeInsert key="insert" /> : isOn('I2') ? <SignalInsert key="insert" /> : isOn('I3') ? <DistrictInsert key="insert" /> : null
             if (!insert) return rows
             let n = 0
             const at = rows.findIndex((r) => r.type === ProdSnippet && ++n === 4)

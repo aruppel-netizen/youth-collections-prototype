@@ -30,8 +30,8 @@ export interface State {
   hints: boolean
   volume: Volume
   tone: ToneMode
-  /** Открытая шторка выдачи: темы (R1) или сортировка (R2) */
-  sheet: 'themes' | 'sort' | null
+  /** Открытая шторка выдачи: темы (R1), сортировка (R2) или подборки (U) */
+  sheet: 'themes' | 'sort' | 'collections' | null
   sort: 'default' | 'life'
   /** Сохранённые в избранное объявления (сигнал для I2) */
   saved: number[]
@@ -61,7 +61,8 @@ export type Action =
   | { type: 'hints'; on: boolean }
   | { type: 'volume'; id: Volume }
   | { type: 'tone'; id: ToneMode }
-  | { type: 'sheet'; id: 'themes' | 'sort' | null }
+  | { type: 'sheet'; id: 'themes' | 'sort' | 'collections' | null }
+  | { type: 'openCollection'; ids: ThemeId[] }
   | { type: 'sort'; id: 'default' | 'life' }
   | { type: 'removeTheme'; id: ThemeId }
   | { type: 'save'; id: number }
@@ -112,6 +113,7 @@ export function reducer(s: State, a: Action): State {
     case 'sort': return { ...s, sort: a.id, themes: a.id === 'default' ? [] : s.themes }
     case 'save': return { ...s, saved: toggle(s.saved, a.id) }
     case 'dismiss': return { ...s, dismissed: [...new Set([...s.dismissed, a.id])] }
+    case 'openCollection': return { ...s, themes: [...a.ids], scenario: 'broad', screen: 'results', pin: null, layerSheet: false }
     case 'mapLayers': return { ...s, layers: a.ids, screen: 'map', pin: null, layerSheet: false }
     case 'removeTheme': return { ...s, themes: s.themes.filter((t) => t !== a.id), filterThemes: s.filterThemes.filter((t) => t !== a.id) }
   }

@@ -10,7 +10,8 @@ const pick = <T extends string>(v: string | null, ok: readonly T[], def: T): T =
 export function parseParams(search: string): Params {
   const p = new URLSearchParams(search)
   return {
-    concept: pick(p.get('c'), Object.keys(CONCEPTS) as ConceptId[], 'A'),
+    // F2 влился в D: старые ссылки открывают фильтры
+    concept: pick(p.get('c') === 'F2' ? 'D' : p.get('c'), Object.keys(CONCEPTS) as ConceptId[], 'A'),
     brand: pick(p.get('b'), Object.keys(BRANDS) as BrandId[], 'base'),
     volume: pick(p.get('v'), VOLUMES, 'mid'),
     tone: pick(p.get('t'), TONES, 'auto'),

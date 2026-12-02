@@ -1,7 +1,9 @@
 /**
- * Фильтры по прод-макету (158:17518). Концепт D: секция «Образ жизни» после типа недвижимости.
+ * Фильтры по прод-макету (158:17518). Концепт D: раскрывающаяся секция «Образ жизни» после типа недвижимости
+ * и тема в полоске применённых («Рядом парк · 214 выше»).
  * Мягкое ранжирование: счётчик в кнопке не падает — тема поднимает подходящее, остальное остаётся.
  */
+import { useState } from 'react'
 import { THEMES, THEME_ORDER } from '../data/themes'
 import { BROAD_TOTAL } from '../data/listings'
 import { useStore } from '../state/store'
@@ -18,13 +20,21 @@ export function FiltersScreen() {
   const { s, d, isOn, hint, place, brand, look, tone } = useStore()
   const F = s.filterThemes
   const fit = F.reduce((a, t) => a + THEMES[t].total, 0)
-  const life = (isOn('D') || isOn('F2')) && (
-    <section className={`pf-block fx-life brand-${brand.chip}${F.length ? '' : hint(isOn('F2') ? 'F2' : 'D')}`}>
-      <h4>{brand.family} <span className="new">Новое</span></h4>
-      <p className="fx-cap">Поднимем подходящее выше, остальное не скроем</p>
-      <div className={`tchips wrap${brand.chip === 'story' ? ' stories' : ''}`}>
-        {THEME_ORDER.map((t) => <ThemeChip key={t} id={t} pressed={F.includes(t)} onClick={() => d({ type: 'toggleFilterTheme', id: t })} />)}
-      </div>
+  // D: секция свёрнута до первого касания (или раскрыта, если тема уже выбрана)
+  const [open, setOpen] = useState(F.length > 0)
+  const life = isOn('D') && (
+    <section className={`pf-block fx-life brand-${brand.chip}${open ? ' open' : ''}${F.length ? '' : hint('D')}`}>
+      <button type="button" className="fx-life-head" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="fx-life-t"><b>{brand.family} <span className="new">Новое</span></b>
+          <small>{F.length ? F.map((t) => themeName(THEMES[t], tone)).join(', ') : 'Поднимем подходящее выше, остальное не скроем'}</small></span>
+        {!open && <span className="life-dots" aria-hidden="true">{THEME_ORDER.slice(0, 4).map((t) => <i key={t} style={{ background: THEMES[t].color }} />)}</span>}
+        <img className="fx-life-chev" src="./prod/chevron-down16.svg" width={16} height={16} alt="" />
+      </button>
+      {open && (
+        <div className={`tchips wrap${brand.chip === 'story' ? ' stories' : ''}`}>
+          {THEME_ORDER.map((t) => <ThemeChip key={t} id={t} pressed={F.includes(t)} onClick={() => d({ type: 'toggleFilterTheme', id: t })} />)}
+        </div>
+      )}
     </section>
   )
   return (
@@ -35,8 +45,8 @@ export function FiltersScreen() {
         <button className="reset" onClick={() => d({ type: 'resetFilters' })}>Сбросить</button>
       </div>
 
-      {isOn('F2') && (
-        <div className={`fx-applied${hint('F2')}`}>
+      {isOn('D') && (
+        <div className="fx-applied">
           {['Снять', 'Квартира', 'до 75 000 ₽'].map((t) => <span key={t} className="fx-ap">{t}</span>)}
           {F.map((t) => (
             <span key={t} className={`fx-ap theme fill-${look.chipFill}`} style={{ ['--tc' as string]: THEMES[t].color }}>
