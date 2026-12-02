@@ -18,7 +18,7 @@ export function MapScreen() {
     <>
       <div className="screen" style={{ overflow: 'hidden' }}>
         <div className="map"><LMap /></div>
-        <div className="mtop"><ProdHeader title={`Снять · ${place}`} chips={[['Снять надолго', true], ['Квартира, студия', true], ['до 75 000 ₽', true]]}
+        <div className="mtop"><ProdHeader title={`Снять · ${place}`} chips={[['Снять', true], ['Студия, 1-комн.', true], ['до 75 000 ₽', true], ['Площадь', false], ['Этаж', false]]}
           onSearch={() => d({ type: 'nav', screen: 'search' })} onFilters={() => d({ type: 'nav', screen: 'filters' })} filtersHint={hint('D')} /></div>
 
         {s.layers.length > 0 && (
@@ -45,17 +45,27 @@ export function MapScreen() {
             <button className="btn p wide" style={{ marginTop: 12 }} onClick={() => d({ type: 'layerSheet', open: false })}>Готово</button>
           </div>
         ) : pinL ? (
-          <button className="mini" onClick={() => d({ type: 'open', id: pinL.id })}>
-            <div className="ph" style={{ backgroundImage: `url(${pinL.photo})` }} />
-            <div>
-              <div className="price sm">{rub(pinL.price)} ₽/мес.</div>
-              <div className="params xs">{pinL.rooms} · {pinL.area} м² · {pinL.floor}</div>
-              <div className="metro xs"><span className="m">М</span>{pinL.metro} · {pinL.min} мин.</div>
-              <div className="proofs">{active.map((t) => <ProofBadge key={t} id={t} proof={pinL.themes[t]} />)}</div>
+          <div className="pmini" role="button" tabIndex={0} onClick={() => d({ type: 'open', id: pinL.id })}>
+            <div className="pmini-gal" style={{ backgroundImage: `url(${pinL.photo})` }}>
+              <img className="pmini-pager" src="./prod/paginator.svg" width={50} height={8} alt="" />
+              <button type="button" className="pmini-fav" aria-label="В избранное" onClick={(e) => e.stopPropagation()}><img src="./prod/heart-off16.svg" width={16} height={16} alt="" /></button>
             </div>
-          </button>
+            <div className="pmini-body">
+              <div className="pmini-info">
+                <div className="pmini-price">{rub(pinL.price)} ₽/мес.</div>
+                <div className="pmini-params">{pinL.rooms === 'Студия' ? 'Студия' : `${pinL.rooms} кв.`} ･ {pinL.area} м² ･ {pinL.floor} эт.</div>
+                <div className="pmini-addr">{pinL.addr}</div>
+                <div className="pmini-tr"><img src="./prod/metro-moscow16.svg" width={16} height={16} alt="" />{pinL.metro}<span>{pinL.min} мин.</span></div>
+                {active.some((t) => pinL.themes[t]) && <div className="pmini-badges">{active.map((t) => <ProofBadge key={t} id={t} proof={pinL.themes[t]} />)}</div>}
+              </div>
+              <div className="pmini-btns">
+                <button type="button" className="primary" aria-label="Написать" onClick={(e) => e.stopPropagation()}><img src="./prod/message16-blue.svg" width={16} height={16} alt="" /></button>
+                <button type="button" className="secondary" aria-label="Позвонить" onClick={(e) => e.stopPropagation()}><img src="./prod/phone16-white.svg" width={16} height={16} alt="" /></button>
+              </div>
+            </div>
+          </div>
         ) : (
-          <div className="sheet">
+          <div className="sheet psheet">
             <div className="grab" />
             <b>{active.length ? `${fitN} подходят под ${themesLabel(active, tone)}` : '1 240 объявлений'}</b>
             <div className="sheet-sub">{active.length ? 'Остальные — серыми точками' : 'Нажмите на цену, чтобы открыть'}</div>

@@ -93,3 +93,62 @@
 .pf-bottom { position: sticky; bottom: 0; z-index: 4; padding: 16px; background: #fff; border-top: 1px solid #e6e9ee; }
 .pf-fit { margin: -4px 0 8px; font-size: 13px; color: #697797; text-align: center; }
 .pf-show { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: #0468ff; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+
+/* карта (158:14896): пины, мини-карточка, шторка */
+.ypin .bb { padding: 4px 8px; border-radius: 16px; border: 1px solid #e6e9ee; background: #fff; box-shadow: 0 4px 16px rgba(0, 0, 0, .08); font-size: 14px; font-weight: 600; line-height: 17px; letter-spacing: -.24px; color: #152242; }
+.ypin.sel .bb { background: #152242; border-color: #152242; color: #fff; }
+.pmini { position: absolute; left: 50%; bottom: 100px; z-index: 4; width: 296px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 12px; padding: 0 12px 12px; border-radius: 16px; background: #fff; box-shadow: 0 4px 16px rgba(0, 0, 0, .08); overflow: hidden; cursor: pointer; }
+.pmini-gal { position: relative; height: 136px; margin: 0 -12px; border-radius: 16px; background: #e4e9f0 center / cover; }
+.pmini-pager { position: absolute; left: calc(50% + 5px); bottom: 9px; transform: translateX(-50%); }
+.pmini-fav { position: absolute; right: 12px; top: 12px; width: 36px; height: 36px; border: 0; border-radius: 99px; background: #fff; display: grid; place-items: center; cursor: pointer; }
+.pmini-body { display: flex; gap: 12px; align-items: flex-start; }
+.pmini-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pmini-price { font-size: 22px; font-weight: 600; line-height: 27px; letter-spacing: .35px; }
+.pmini-params { font-size: 14px; font-weight: 600; line-height: 17px; letter-spacing: -.24px; }
+.pmini-addr, .pmini-tr { font-size: 14px; line-height: 17px; letter-spacing: -.24px; color: #697797; margin-top: 2px; }
+.pmini-tr { display: flex; align-items: center; gap: 4px; }
+.pmini-tr span { margin-left: 8px; }
+.pmini-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.pmini-btns { flex: none; display: flex; flex-direction: column; gap: 16px; }
+.pmini-btns button { width: 36px; height: 36px; border: 0; border-radius: 8px; display: grid; place-items: center; cursor: pointer; }
+.pmini-btns .primary { background: #0468ff; }
+.pmini-btns .primary img { filter: brightness(0) invert(1); }
+.pmini-btns .secondary { background: #e6f0ff; }
+.pmini-btns .secondary img { filter: brightness(0) saturate(100%) invert(24%) sepia(98%) saturate(3600%) hue-rotate(211deg) brightness(92%); }
+.sheet.psheet { bottom: 84px; padding: 8px 20px 16px; border-radius: 16px 16px 0 0; box-shadow: 0 -4px 16px rgba(0, 0, 0, .08); }
+.sheet.psheet .grab { width: 36px; height: 4px; border-radius: 2px; background: #d3d8e1; margin: 0 auto 12px; }
+.sheet.psheet b { font-size: 16px; font-weight: 600; line-height: 20px; letter-spacing: -.32px; }
+.sheet.psheet .sheet-sub { font-size: 14px; color: #697797; margin-top: 2px; }
+.mapbtn.on-map { bottom: 168px; }
+
+/* поиск (158:17227) */
+.pse-head { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; border-bottom: .5px solid #c9d1e5; background: #fff; }
+.pse-head .back { position: absolute; left: 20px; top: 10px; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.pse-head b { font-size: 16px; font-weight: 600; line-height: 20px; letter-spacing: -.32px; color: #152242; }
+.pse-bar { display: flex; gap: 8px; padding: 12px 16px 0; }
+.pse-field { flex: 1; min-width: 0; height: 44px; display: flex; align-items: center; border: 1px solid #c9d1e5; border-radius: 8px; background: #fff; }
+.pse-field:focus-within { border-color: #0468ff; }
+.pse-field input { flex: 1; min-width: 0; padding: 12px; border: 0; outline: none; background: none; font-size: 16px; line-height: 20px; color: #152242; }
+.pse-field input::placeholder { color: #b8c1d6; }
+.pse-field .clear { padding: 0 12px; height: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.pse-go { flex: none; width: 44px; height: 44px; border: 0; border-radius: 8px; background: #0468ff; display: grid; place-items: center; cursor: pointer; }
+.pse-chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px 16px 4px; }
+.pse-chips button { padding: 8px 12px; border: 0; border-radius: 20px; background: #f3f6ff; font-size: 14px; font-weight: 600; line-height: 17px; letter-spacing: -.24px; color: #0d162e; cursor: pointer; }
+.pse-group { display: flex; align-items: center; gap: 8px; padding: 16px 20px 4px; font-size: 14px; color: #697797; }
+.pse-row { width: 100%; display: flex; align-items: center; gap: 8px; padding: 12px 20px; border: 0; border-bottom: 1px solid #e6e9ee; background: #fff; text-align: left; font-size: 16px; line-height: 20px; letter-spacing: -.32px; color: #0d162e; cursor: pointer; }
+.pse-row .ico { flex: none; width: 24px; height: 24px; border-radius: 12px; background: #f3f6ff; display: grid; place-items: center; }
+.pse-row .tx { flex: 1; min-width: 0; }
+.pse-row .tx .sm, .pse-row > span > .sm { display: block; font-size: 13px; color: #697797; }
+.pse-row .tmark { flex: none; }
+.pse-row .sico { flex: none; width: 24px; display: grid; place-items: center; }
+.pse-row .scover { flex: none; width: 32px; height: 32px; border-radius: 8px; overflow: hidden; }
+
+/* карточка объявления: макета нет — те же токены, что в сниппете прода */
+.pc-price { font-size: 22px; font-weight: 600; line-height: 27px; letter-spacing: .07px; color: #0d162e; }
+.pc-sub { font-size: 14px; line-height: 17px; color: #697797; }
+.pc-params { font-size: 16px; font-weight: 600; line-height: 20px; letter-spacing: -.65px; color: #0d162e; }
+.pc-addr, .pc-metro { font-size: 14px; line-height: 17px; letter-spacing: -.4px; color: #697797; }
+.pc-sec h3 { font-size: 18px; font-weight: 600; letter-spacing: -.32px; }
+.pc-sec p { font-size: 16px; line-height: 22px; color: #0d162e; }
+.pc-acts { padding-bottom: 34px; box-shadow: 0 -.5px 0 rgba(0, 0, 0, .1); }
+.pc-acts .ps-btn { flex: 1; }

@@ -25,7 +25,7 @@ export function CardScreen() {
           <button className="pc-ico pc-back" aria-label="Назад" onClick={(e) => { e.stopPropagation(); d({ type: 'nav', screen: s.back }) }}><img src="./rent/chevron-left16.svg" width={20} height={20} alt="" /></button>
           <span className="pc-right">
             <button className="pc-ico" aria-label="Поделиться" onClick={(e) => e.stopPropagation()}><img src="./rent/share-ios.svg" width={20} height={20} alt="" /></button>
-            <button className="pc-ico" aria-label="В избранное" onClick={(e) => e.stopPropagation()}><img src="./rent/fav-off.svg" width={20} height={20} alt="" /></button>
+            <button className="pc-ico" aria-label="В избранное" onClick={(e) => e.stopPropagation()}><img src="./prod/heart-off16.svg" width={16} height={16} alt="" /></button>
           </span>
           <span className="pc-count">{shot + 1} / {photos.length}</span>
         </div>
@@ -33,9 +33,9 @@ export function CardScreen() {
         <div className="pc-body">
           <div className="pc-price">{rub(l.price)} ₽/мес.</div>
           <div className="pc-sub">Залог {rub(l.price)} ₽ · {l.owner ? 'без комиссии, собственник' : 'комиссия 50%'}</div>
-          <div className="pc-params">{l.rooms} · {l.area} м² · {l.floor.replace('/', ' из ')} этаж</div>
+          <div className="pc-params">{l.rooms === 'Студия' ? 'Студия' : `${l.rooms} кв.`} ･ {l.area} м² ･ {l.floor} этаж</div>
           <div className="pc-addr">{l.addr}, Москва</div>
-          <div className="pc-metro"><img src="./rent/card-metro-moscow.svg" width={16} height={16} alt="" />{l.metro}<img src="./rent/card-walk.svg" width={16} height={16} alt="" />{l.min} мин.</div>
+          <div className="pc-metro"><img src="./prod/metro-moscow16.svg" width={16} height={16} alt="" />{l.metro}<img src="./prod/walk16.svg" width={16} height={16} alt="" />{l.min} мин.</div>
 
           {main && (
             <section className={`why why-${look.headerBg}`} style={{ ['--tc' as string]: THEMES[main].color }}>
@@ -63,8 +63,8 @@ export function CardScreen() {
         </div>
       </div>
       <div className="pc-acts">
-        <button className="rc__btn rc__btn--secondary"><img src="./rent/card-phone.svg" width={16} height={16} alt="" />Позвонить</button>
-        <button className="rc__btn rc__btn--primary" onClick={() => d({ type: 'toast', text: 'Чат в прототипе не открывается' })}><img src="./rent/card-message.svg" width={16} height={16} alt="" />Написать</button>
+        <button className="ps-btn secondary"><img src="./prod/phone16.svg" width={16} height={16} alt="" />Позвонить</button>
+        <button className="ps-btn primary" onClick={() => d({ type: 'toast', text: 'Чат в прототипе не открывается' })}><img src="./prod/message16.svg" width={16} height={16} alt="" />Написать</button>
       </div>
     </>
   )
