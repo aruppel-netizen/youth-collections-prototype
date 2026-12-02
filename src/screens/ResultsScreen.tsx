@@ -1,59 +1,65 @@
-/** Выдача. Концепт B: чипсы тем по сигналу, мягкое ранжирование, «Следить», пустая выдача → «Похожее по вайбу». */
+/** Выдача на прод-оболочке. Концепт B: чипсы тем по сигналу, мягкое ранжирование, «Следить», пустая выдача → «Похожее по вайбу». */
 import { THEMES, THEME_ORDER } from '../data/themes'
 import { BROAD_TOTAL } from '../data/listings'
 import { useStore } from '../state/store'
-import { FilterRow, SearchBar, TabBar } from '../components/Chrome'
+import { look as lookOf, quieter } from '../brand/look'
+import { TabBar } from '../components/Chrome'
 import { Icon } from '../components/Icon'
-import { ListingCard, rub } from '../components/ListingCard'
-import { ThemeChip, themesLabel } from '../components/ThemeUI'
+import { rub } from '../components/ListingCard'
+import { ProofBadge, ThemeChip, ThemeHeader, themesLabel } from '../components/ThemeUI'
+import { ProdHeader } from '../prod/ProdHeader'
+import { ProdSnippet } from '../prod/ProdSnippet'
 
 export function ResultsScreen() {
-  const { s, d, isOn, hint, active, score, listings, brand, tone } = useStore()
+  const { s, d, isOn, hint, active, score, listings, brand, place, tone } = useStore()
   const empty = s.scenario === 'empty'
   const sorted = [...listings].sort((a, b) => score(b) - score(a))
   const fit = sorted.filter((l) => score(l) > 0)
   const rest = active.length ? sorted.filter((l) => !score(l)) : sorted
   const total = active.length ? active.reduce((n, t) => n + THEMES[t].total, 0) : BROAD_TOTAL
   const followed = active.length > 0 && active.every((t) => s.follow.includes(t))
+  // Тему только предлагаем — на ступень тише; выбрали — в полную силу (см. ThemeChip)
+  const suggested = lookOf(s.brand, quieter(s.volume))
 
   const onFollow = () => {
     d({ type: 'follow', ids: active })
-    if (!followed) d({ type: 'toast', text: `Пришлём новые в ${themesLabel(active, tone)} в первые часы после публикации` })
+    if (!followed) d({ type: 'toast', text: 'Пришлём новые объявления в первые часы после публикации', theme: active[0] })
   }
+  const card = (l: (typeof listings)[number]) => (
+    <ProdSnippet key={l.id} l={l} onOpen={() => d({ type: 'open', id: l.id })}
+      onWrite={() => d({ type: 'toast', text: 'Чат в прототипе не открывается' })}
+      badges={active.some((t) => l.themes[t]) ? active.map((t) => <ProofBadge key={t} id={t} proof={l.themes[t]} />) : undefined} />
+  )
 
   return (
     <>
       <div className="screen">
-        <SearchBar suffix={empty ? ' · студия у парка до 35 тыс.' : ''} />
-        <FilterRow />
+        <ProdHeader title={`Снять · ${place}${empty ? ' · студия у парка до 35 тыс.' : ''}`}
+          chips={[['Снять надолго', true], ['Квартира, студия', true], [empty ? 'до 35 000 ₽' : 'до 75 000 ₽', true], [`м. ${place}`, true]]}
+          onSearch={() => d({ type: 'nav', screen: 'search' })} onFilters={() => d({ type: 'nav', screen: 'filters' })} filtersHint={hint('D')} />
         <div className="count">{empty ? '0 объявлений' : `${rub(total)} объявлений`}</div>
 
         {isOn('B') && !empty && (
           <div className={`themes brand-${brand.chip}${active.length ? '' : hint('B')}`}>
             <div className="lbl">{active.length ? `${brand.family}: подходящее выше, остальное ниже` : `${rub(BROAD_TOTAL)} объявлений — уточним по образу жизни?`}</div>
             <div className="tchips">
-              {THEME_ORDER.map((t) => <ThemeChip key={t} id={t} pressed={s.themes.includes(t)} count={THEMES[t].total} onClick={() => d({ type: 'toggleTheme', id: t })} />)}
+              {THEME_ORDER.map((t) => <ThemeChip key={t} id={t} pressed={s.themes.includes(t)} count={THEMES[t].total} lookOverride={suggested} onClick={() => d({ type: 'toggleTheme', id: t })} />)}
             </div>
           </div>
         )}
 
-        {active.length > 0 && !empty && (
-          <div className="thead" style={brand.chip !== 'outline' ? { background: `${THEMES[active[0]].color}14` } : undefined}>
-            <div className="t"><b>Подходят под {themesLabel(active, tone)}</b>Сначала подходящие, остальные ниже. Новые — в первые часы</div>
-            <button className={`follow${hint('B')}`} aria-pressed={followed} onClick={onFollow}><Icon name={followed ? 'check' : 'bell'} size={16} />{followed ? 'Следите' : 'Следить'}</button>
-          </div>
-        )}
+        {active.length > 0 && !empty && <ThemeHeader ids={active} followed={followed} onFollow={onFollow} hintCls={hint('B')} />}
 
         {empty ? <>
           <div className="empty"><b>Ничего не нашли</b><p>Студия у парка до 35 000 ₽ у Савёловской — таких сейчас нет.</p></div>
           {isOn('B')
-            ? <div className={`alt${hint('B')}`}><b>Похожее по вайбу</b><p>«{tone === 'informal' ? THEMES.park.informal : THEMES.park.name}» до 50 000 ₽ — 3 варианта в 15 минутах. Ослабили только цену.</p>
+            ? <div className={`alt${hint('B')}`}><b>Похожее по вайбу</b><p>{themesLabel(['park'], tone)} до 50 000 ₽ — 3 варианта в 15 минутах. Ослабили только цену.</p>
                 <button className="btn p wide" onClick={() => d({ type: 'relax' })}>Показать 3 варианта</button></div>
             : <div className="empty"><p>Попробуйте изменить фильтры</p></div>}
         </> : <>
-          {active.length > 0 && fit.map((l) => <ListingCard key={l.id} l={l} />)}
+          {active.length > 0 && fit.map(card)}
           {active.length > 0 && rest.length > 0 && <div className="divider">Остальные {rub(BROAD_TOTAL)} по запросу</div>}
-          {rest.map((l) => <ListingCard key={l.id} l={l} />)}
+          {rest.map(card)}
         </>}
       </div>
       <button className={`mapbtn${hint('C')}`} onClick={() => d({ type: 'nav', screen: 'map' })}><Icon name="map" />Карта</button>

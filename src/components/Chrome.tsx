@@ -1,6 +1,10 @@
 /** «Оболочка» приложения Циан: статус-бар, таб-бар, строка поиска, ряд фильтров, тост. */
 import { useStore } from '../state/store'
 import { Icon } from './Icon'
+import { THEMES } from '../data/themes'
+import { themeName } from '../brand/brands'
+import { ThemeMark } from './ThemeUI'
+import { ThemeCover } from './Art'
 
 export function StatusBar() {
   return <div className="status"><span>9:41</span><i /></div>
@@ -29,7 +33,17 @@ export function FilterRow() {
 }
 
 export function Toast() {
-  const { s } = useStore()
+  const { s, look, tone } = useStore()
   if (!s.toast) return null
+  if (s.push) {
+    const t = THEMES[s.push]
+    return (
+      <div className="push" role="status">
+        <span className="papp">Ц</span>
+        <span className="ptx"><b>Новое в «{themeName(t, tone)}»</b>{s.toast}</span>
+        {look.cover === 'full' ? <span className="pcover"><ThemeCover id={s.push} /></span> : <ThemeMark id={s.push} size={28} />}
+      </div>
+    )
+  }
   return <div className="toast" role="status"><Icon name="bell" /><span>{s.toast}</span></div>
 }

@@ -25,6 +25,8 @@ export interface State {
   filterThemes: ThemeId[]
   seen: number[]
   toast: string | null
+  /** Тема пуша «Следить»: тост рисуется как превью пуша */
+  push: ThemeId | null
   hints: boolean
   volume: Volume
   tone: ToneMode
@@ -48,7 +50,7 @@ export type Action =
   | { type: 'toggleLayer'; id: ThemeId }
   | { type: 'pin'; id: number | null }
   | { type: 'relax' }
-  | { type: 'toast'; text: string | null }
+  | { type: 'toast'; text: string | null; theme?: ThemeId }
   | { type: 'hints'; on: boolean }
   | { type: 'volume'; id: Volume }
   | { type: 'tone'; id: ToneMode }
@@ -57,7 +59,7 @@ const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !=
 
 export const fresh = (concept: ConceptId, brand: BrandId, hints = true, volume: Volume = 'mid', tone: ToneMode = 'auto'): State => ({
   concept, brand, hints, volume, tone, screen: CONCEPTS[concept].start, query: '', scenario: 'broad', themes: [],
-  layers: [], layerSheet: false, pin: null, open: null, back: 'results', follow: [], filterThemes: [], seen: [], toast: null,
+  layers: [], layerSheet: false, pin: null, open: null, back: 'results', follow: [], filterThemes: [], seen: [], toast: null, push: null,
 })
 
 export function reducer(s: State, a: Action): State {
@@ -89,7 +91,7 @@ export function reducer(s: State, a: Action): State {
     case 'toggleLayer': return { ...s, layers: toggle(s.layers, a.id) }
     case 'pin': return { ...s, pin: a.id, layerSheet: false }
     case 'relax': return { ...s, scenario: 'broad', themes: ['park'] }
-    case 'toast': return { ...s, toast: a.text }
+    case 'toast': return { ...s, toast: a.text, push: a.text ? a.theme ?? null : null }
     case 'hints': return { ...s, hints: a.on }
     case 'volume': return { ...s, volume: a.id }
     case 'tone': return { ...s, tone: a.id }
