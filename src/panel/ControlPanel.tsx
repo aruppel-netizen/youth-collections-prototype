@@ -1,7 +1,8 @@
 /** Панель модератора: концепты, бренд-направления, сценарии старта. */
 import { useState } from 'react'
-import { CONCEPTS, CONCEPT_ORDER } from '../concepts/registry'
-import { BRANDS, BRAND_ORDER } from '../brand/brands'
+import { CONCEPTS, CONCEPT_ORDER, NORTH_STAR } from '../concepts/registry'
+import { BRANDS, BRAND_ORDER, themeName } from '../brand/brands'
+import { TONES, TONE_NAME, VOLUMES, VOLUME_NAME } from '../brand/look'
 import { THEMES, THEME_ORDER } from '../data/themes'
 import { useStore } from '../state/store'
 import { Icon } from '../components/Icon'
@@ -10,7 +11,7 @@ import { ThemeMark } from '../components/ThemeUI'
 const SCEN = [['search', 'Начать с поиска'], ['broad', 'Широкая выдача'], ['empty', 'Пустая выдача'], ['map', 'Карта'], ['filters', 'Фильтры'], ['reset', 'Сбросить всё']] as const
 
 export function ControlPanel() {
-  const { s, d } = useStore()
+  const { s, d, tone } = useStore()
   const c = CONCEPTS[s.concept]
   const b = BRANDS[s.brand]
   const [copied, setCopied] = useState(false)
@@ -21,7 +22,7 @@ export function ControlPanel() {
   return (
     <aside className="panel" aria-label="Концепты и бренд">
       <h1>Тематические подборки: концепты</h1>
-      <p className="sub">Сборка для UX-теста и ком-дизайнеров. Аренда надолго, Москва, 18–35.</p>
+      <p className="sub">Сборка для продуктового ревью и ком-дизайнеров. Аренда надолго, Москва, 18–35.</p>
       <div className="path"><b>Сквозной путь:</b> сигнал в поиске → тема → слой на карте → доказательство в карточке</div>
 
       <h2>Точка входа</h2>
@@ -35,11 +36,15 @@ export function ControlPanel() {
           )
         })}
       </div>
-      <dl className="info">
-        <dt>Гипотеза</dt><dd>{c.hypothesis}</dd>
-        <dt>Сигнал</dt><dd>{c.signal}</dd>
-        <dt>Смотрим</dt><dd>{c.check}</dd>
-      </dl>
+      <div className="review">
+        <p className="ns"><b>Северная звезда</b>{NORTH_STAR}</p>
+        <dl className="info">
+          <dt>Верим</dt><dd>{c.believe}</dd>
+          <dt>Бьём</dt><dd><b>{c.hit}</b></dd>
+          <dt>Сигналы</dt><dd><ul>{c.leading.map((x) => <li key={x}>{x}</li>)}</ul></dd>
+          <dt>Не ломаем</dt><dd><ul>{c.guard.map((x) => <li key={x}>{x}</li>)}</ul></dd>
+        </dl>
+      </div>
 
       <h2>Бренд</h2>
       <div className="brands">
@@ -48,8 +53,14 @@ export function ControlPanel() {
         ))}
       </div>
       <p className="bdesc">{b.desc}</p>
+      <div className="seg" role="group" aria-label="Громкость бренда"><span>Громкость</span>
+        {VOLUMES.map((v) => <button key={v} aria-pressed={s.volume === v} onClick={() => d({ type: 'volume', id: v })}>{VOLUME_NAME[v]}</button>)}
+      </div>
+      <div className="seg" role="group" aria-label="Тон названий"><span>Тон</span>
+        {TONES.map((v) => <button key={v} aria-pressed={s.tone === v} onClick={() => d({ type: 'tone', id: v })}>{TONE_NAME[v]}</button>)}
+      </div>
       <div className="palette">
-        {THEME_ORDER.map((t) => <span key={t}><ThemeMark id={t} size={20} />{b.tone === 'informal' ? THEMES[t].informal : THEMES[t].name}</span>)}
+        {THEME_ORDER.map((t) => <span key={t}><ThemeMark id={t} size={20} />{themeName(THEMES[t], tone)}</span>)}
       </div>
       <dl className="info">
         <dt>Семейство</dt><dd>«{b.family}»</dd>

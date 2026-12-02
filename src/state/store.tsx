@@ -6,6 +6,8 @@ import { BRANDS } from '../brand/brands'
 import type { ThemeId } from '../data/themes'
 import { THEMES } from '../data/themes'
 import { LISTINGS, PLACES, type Listing } from '../data/listings'
+import { look, resolveTone, type ToneMode, type Volume } from '../brand/look'
+import { parseParams } from './url'
 
 export interface State {
   concept: ConceptId
@@ -24,6 +26,8 @@ export interface State {
   seen: number[]
   toast: string | null
   hints: boolean
+  volume: Volume
+  tone: ToneMode
 }
 
 export type Action =
@@ -46,21 +50,23 @@ export type Action =
   | { type: 'relax' }
   | { type: 'toast'; text: string | null }
   | { type: 'hints'; on: boolean }
+  | { type: 'volume'; id: Volume }
+  | { type: 'tone'; id: ToneMode }
 
 const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v])
 
-const fresh = (concept: ConceptId, brand: BrandId, hints = true): State => ({
-  concept, brand, hints, screen: CONCEPTS[concept].start, query: '', scenario: 'broad', themes: [],
+export const fresh = (concept: ConceptId, brand: BrandId, hints = true, volume: Volume = 'mid', tone: ToneMode = 'auto'): State => ({
+  concept, brand, hints, volume, tone, screen: CONCEPTS[concept].start, query: '', scenario: 'broad', themes: [],
   layers: [], layerSheet: false, pin: null, open: null, back: 'results', follow: [], filterThemes: [], seen: [], toast: null,
 })
 
-function reducer(s: State, a: Action): State {
+export function reducer(s: State, a: Action): State {
   switch (a.type) {
-    case 'concept': return fresh(a.id, s.brand, s.hints)
+    case 'concept': return fresh(a.id, s.brand, s.hints, s.volume, s.tone)
     case 'brand': return { ...s, brand: a.id }
     case 'scenario': {
       const base = { ...s, pin: null, layerSheet: false, toast: null }
-      if (a.id === 'reset') return fresh(s.concept, s.brand, s.hints)
+      if (a.id === 'reset') return fresh(s.concept, s.brand, s.hints, s.volume, s.tone)
       if (a.id === 'search') return { ...base, screen: 'search', query: '' }
       if (a.id === 'broad') return { ...base, screen: 'results', scenario: 'broad', themes: [] }
       if (a.id === 'empty') return { ...base, screen: 'results', scenario: 'empty', themes: [] }
@@ -85,15 +91,15 @@ function reducer(s: State, a: Action): State {
     case 'relax': return { ...s, scenario: 'broad', themes: ['park'] }
     case 'toast': return { ...s, toast: a.text }
     case 'hints': return { ...s, hints: a.on }
+    case 'volume': return { ...s, volume: a.id }
+    case 'tone': return { ...s, tone: a.id }
   }
 }
 
 /** Ссылка вида ?c=B&b=sticker открывает нужный концепт и бренд — удобно для UX-теста */
 function fromUrl(): State {
-  const p = new URLSearchParams(location.search)
-  const c = (p.get('c') ?? 'all') as ConceptId
-  const b = (p.get('b') ?? 'base') as BrandId
-  return fresh(c in CONCEPTS ? c : 'all', b in BRANDS ? b : 'base', p.get('hints') !== '0')
+  const p = parseParams(location.search)
+  return fresh(p.concept, p.brand, p.hints, p.volume, p.tone)
 }
 
 const Ctx = createContext<{ s: State; d: React.Dispatch<Action> } | null>(null)
@@ -102,9 +108,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [s, d] = useReducer(reducer, undefined, fromUrl)
   useEffect(() => {
     const p = new URLSearchParams(location.search)
-    p.set('c', s.concept); p.set('b', s.brand)
+    p.set('c', s.concept); p.set('b', s.brand); p.set('v', s.volume); p.set('t', s.tone)
     history.replaceState(null, '', `?${p}`)
-  }, [s.concept, s.brand])
+  }, [s.concept, s.brand, s.volume, s.tone])
   useEffect(() => {
     if (!s.toast) return
     const t = setTimeout(() => d({ type: 'toast', text: null }), 2600)
@@ -126,5 +132,5 @@ export function useStore() {
   const score = (l: Listing) => active.filter((t) => l.themes[t]).length
   const place = PLACES.find((p) => s.query.toLowerCase().includes(p.toLowerCase().slice(0, 5))) ?? 'Савёловская'
   const brand = BRANDS[s.brand]
-  return { ...v, isOn, hint, active, score, place, brand, listings: LISTINGS }
+  return { ...v, isOn, hint, active, score, place, brand, look: look(s.brand, s.volume), tone: resolveTone(s.tone, brand), listings: LISTINGS }
 }

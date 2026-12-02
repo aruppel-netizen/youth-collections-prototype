@@ -9,7 +9,7 @@ import { rub } from '../components/ListingCard'
 import { ProofBadge, ThemeMark, themesLabel } from '../components/ThemeUI'
 
 export function MapScreen() {
-  const { s, d, isOn, hint, active, score, listings, brand } = useStore()
+  const { s, d, isOn, hint, active, score, listings, tone } = useStore()
   const pinL = s.pin ? listings.find((l) => l.id === s.pin) : undefined
   const fitN = listings.filter((l) => score(l) > 0).length
   const familyTitle = 'Вайб района'
@@ -37,7 +37,7 @@ export function MapScreen() {
             {MAP_LAYERS.map((t) => (
               <button key={t} className="lay" aria-pressed={s.layers.includes(t)} onClick={() => d({ type: 'toggleLayer', id: t })}>
                 <ThemeMark id={t} size={34} />
-                <span className="tx">{THEMES[t].layer}<small>{listings.filter((l) => l.themes[t]).length} объявлений рядом · тема {themesLabel([t], brand)}</small></span>
+                <span className="tx">{THEMES[t].layer}<small>{listings.filter((l) => l.themes[t]).length} объявлений рядом · тема {themesLabel([t], tone)}</small></span>
                 <span className="sw" />
               </button>
             ))}
@@ -56,7 +56,7 @@ export function MapScreen() {
         ) : (
           <div className="sheet">
             <div className="grab" />
-            <b>{active.length ? `${fitN} подходят под ${themesLabel(active, brand)}` : '1 240 объявлений'}</b>
+            <b>{active.length ? `${fitN} подходят под ${themesLabel(active, tone)}` : '1 240 объявлений'}</b>
             <div className="sheet-sub">{active.length ? 'Остальные — серыми точками' : 'Нажмите на цену, чтобы открыть'}</div>
           </div>
         )}

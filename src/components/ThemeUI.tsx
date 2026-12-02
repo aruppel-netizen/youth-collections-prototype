@@ -19,9 +19,9 @@ export function ThemeMark({ id, size = 22 }: { id: ThemeId; size?: number }) {
 export function ThemeChip({ id, pressed, onClick, count, className = '' }: {
   id: ThemeId; pressed: boolean; onClick: () => void; count?: number; className?: string
 }) {
-  const { brand } = useStore()
+  const { brand, tone } = useStore()
   const t = THEMES[id]
-  const label = themeName(t, brand)
+  const label = themeName(t, tone)
   if (brand.chip === 'story') {
     return (
       <button className={`story ${className}`} aria-pressed={pressed} onClick={onClick} style={{ ['--tc' as string]: t.color }}>
@@ -54,5 +54,5 @@ export function ProofBadge({ id, proof }: { id: ThemeId; proof: Proof }) {
   return <span className="proof" style={{ background: `${t.color}16`, color: t.color }}><Icon name={proof.icon} size={14} />{text}</span>
 }
 
-export const themesLabel = (ids: ThemeId[], b: Parameters<typeof themeName>[1]) =>
-  ids.map((id) => `«${themeName(THEMES[id], b)}»`).join(', ')
+export const themesLabel = (ids: ThemeId[], tone: Parameters<typeof themeName>[1]) =>
+  ids.map((id) => `«${themeName(THEMES[id], tone)}»`).join(', ')

@@ -28,6 +28,15 @@ svg.i { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-li
 .info { margin: 12px 0 0; display: grid; grid-template-columns: 84px 1fr; gap: 6px 10px; font-size: 14px; }
 .info dt { color: var(--panel-muted); }
 .info dd { margin: 0; }
+.info dd ul { margin: 0; padding-left: 16px; }
+.review { margin-top: 12px; padding: 12px; border-radius: 12px; background: #f3f5f8; }
+.review .info { margin-top: 8px; }
+.review .ns { margin: 0; font-size: 13px; color: var(--panel-muted); }
+.review .ns b { display: block; color: #14171d; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+.seg { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin: 8px 0; font-size: 13px; }
+.seg > span { width: 84px; color: var(--panel-muted); }
+.seg button { border: 1px solid #d4d9e3; background: #fff; border-radius: 8px; padding: 5px 10px; font: inherit; cursor: pointer; }
+.seg button[aria-pressed='true'] { background: #14171d; border-color: #14171d; color: #fff; }
 .brands { display: flex; gap: 6px; flex-wrap: wrap; }
 .brandbtn { border: 1px solid var(--panel-line); background: none; border-radius: 999px; padding: 8px 14px; font-size: 14px; min-height: 40px; }
 .brandbtn[aria-pressed='true'] { background: var(--panel-ink); color: var(--panel-bg); border-color: var(--panel-ink); }

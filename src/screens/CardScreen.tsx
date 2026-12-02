@@ -8,7 +8,7 @@ import { rub } from '../components/ListingCard'
 import { ThemeChip, ThemeMark, themesLabel } from '../components/ThemeUI'
 
 export function CardScreen() {
-  const { s, d, active, listings, brand } = useStore()
+  const { s, d, active, listings, brand, tone } = useStore()
   const l = listings.find((x) => x.id === s.open)
   if (!l) return null
   const mine = active.filter((t) => l.themes[t])
@@ -28,7 +28,7 @@ export function CardScreen() {
 
           {mine.length > 0 ? (
             <section className={`why brand-${brand.badge}`} style={{ ['--tc' as string]: accent }}>
-              <h3>Почему в теме {themesLabel(mine, brand)}</h3>
+              <h3>Почему в теме {themesLabel(mine, tone)}</h3>
               <p className="sm">Посчитали по карте и описанию. Расстояния — пешком от подъезда.</p>
               {mine.map((t) => (
                 <div key={t} className="wrow"><ThemeMark id={t} size={28} /><span>{l.themes[t]!.what}</span><b>{l.themes[t]!.dist ?? '✓'}</b></div>

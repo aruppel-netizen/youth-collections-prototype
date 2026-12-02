@@ -49,4 +49,4 @@ export const BRANDS: Record<BrandId, Brand> = {
 
 export const BRAND_ORDER: BrandId[] = ['base', 'sticker', 'stories']
 
-export const themeName = (t: Theme, b: Brand) => (b.tone === 'informal' ? t.informal : t.name)
+export const themeName = (t: Theme, tone: 'neutral' | 'informal') => (tone === 'informal' ? t.informal : t.name)

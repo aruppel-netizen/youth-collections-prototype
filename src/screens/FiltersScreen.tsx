@@ -12,7 +12,7 @@ const Seg = ({ items, on }: { items: string[]; on: string[] }) => (
 )
 
 export function FiltersScreen() {
-  const { s, d, isOn, hint, place, brand } = useStore()
+  const { s, d, isOn, hint, place, brand, tone } = useStore()
   const F = s.filterThemes
   const n = F.length ? F.reduce((a, t) => a + THEMES[t].total, 0) : BROAD_TOTAL
   return (
@@ -22,7 +22,7 @@ export function FiltersScreen() {
         <span className="grow">Фильтры</span>
         <button onClick={() => d({ type: 'resetFilters' })}>Сбросить</button>
       </div>
-      {F.length > 0 && <div className="frow wrap">{F.map((t) => <span key={t} className="fchip soft">{themeName(THEMES[t], brand)} <small>+{THEMES[t].total}</small></span>)}</div>}
+      {F.length > 0 && <div className="frow wrap">{F.map((t) => <span key={t} className="fchip soft">{themeName(THEMES[t], tone)} <small>+{THEMES[t].total}</small></span>)}</div>}
       <div className="fsec"><Seg items={['Купить', 'Снять']} on={['Снять']} /></div>
       <div className="fsec"><h4>Тип недвижимости</h4><Seg items={['Квартира', 'Комната', 'Дом, участок']} on={['Квартира']} /></div>
 

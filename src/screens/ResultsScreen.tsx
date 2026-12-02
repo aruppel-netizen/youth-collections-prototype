@@ -8,7 +8,7 @@ import { ListingCard, rub } from '../components/ListingCard'
 import { ThemeChip, themesLabel } from '../components/ThemeUI'
 
 export function ResultsScreen() {
-  const { s, d, isOn, hint, active, score, listings, brand } = useStore()
+  const { s, d, isOn, hint, active, score, listings, brand, tone } = useStore()
   const empty = s.scenario === 'empty'
   const sorted = [...listings].sort((a, b) => score(b) - score(a))
   const fit = sorted.filter((l) => score(l) > 0)
@@ -18,7 +18,7 @@ export function ResultsScreen() {
 
   const onFollow = () => {
     d({ type: 'follow', ids: active })
-    if (!followed) d({ type: 'toast', text: `Пришлём новые в ${themesLabel(active, brand)} в первые часы после публикации` })
+    if (!followed) d({ type: 'toast', text: `Пришлём новые в ${themesLabel(active, tone)} в первые часы после публикации` })
   }
 
   return (
@@ -39,7 +39,7 @@ export function ResultsScreen() {
 
         {active.length > 0 && !empty && (
           <div className="thead" style={brand.chip !== 'outline' ? { background: `${THEMES[active[0]].color}14` } : undefined}>
-            <div className="t"><b>Подходят под {themesLabel(active, brand)}</b>Сначала подходящие, остальные ниже. Новые — в первые часы</div>
+            <div className="t"><b>Подходят под {themesLabel(active, tone)}</b>Сначала подходящие, остальные ниже. Новые — в первые часы</div>
             <button className={`follow${hint('B')}`} aria-pressed={followed} onClick={onFollow}><Icon name={followed ? 'check' : 'bell'} size={16} />{followed ? 'Следите' : 'Следить'}</button>
           </div>
         )}
@@ -47,7 +47,7 @@ export function ResultsScreen() {
         {empty ? <>
           <div className="empty"><b>Ничего не нашли</b><p>Студия у парка до 35 000 ₽ у Савёловской — таких сейчас нет.</p></div>
           {isOn('B')
-            ? <div className={`alt${hint('B')}`}><b>Похожее по вайбу</b><p>«{brand.tone === 'informal' ? THEMES.park.informal : THEMES.park.name}» до 50 000 ₽ — 3 варианта в 15 минутах. Ослабили только цену.</p>
+            ? <div className={`alt${hint('B')}`}><b>Похожее по вайбу</b><p>«{tone === 'informal' ? THEMES.park.informal : THEMES.park.name}» до 50 000 ₽ — 3 варианта в 15 минутах. Ослабили только цену.</p>
                 <button className="btn p wide" onClick={() => d({ type: 'relax' })}>Показать 3 варианта</button></div>
             : <div className="empty"><p>Попробуйте изменить фильтры</p></div>}
         </> : <>

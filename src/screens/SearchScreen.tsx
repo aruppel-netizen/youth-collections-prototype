@@ -8,7 +8,7 @@ import { Icon } from '../components/Icon'
 import { ThemeMark } from '../components/ThemeUI'
 
 export function SearchScreen() {
-  const { s, d, isOn, hint, brand } = useStore()
+  const { s, d, isOn, hint, brand, tone } = useStore()
   const ref = useRef<HTMLInputElement>(null)
   useEffect(() => ref.current?.focus(), [])
   const q = s.query.trim()
@@ -41,7 +41,7 @@ export function SearchScreen() {
         {(['park', 'near', 'life', 'study'] as ThemeId[]).map((t) => (
           <button key={t} className={`sug${t === 'park' ? hint('A') : ''}`} onClick={() => go(places[0], t)}>
             <ThemeMark id={t} size={32} />
-            <span>{places[0]} · {themeName(THEMES[t], brand).toLowerCase()}<span className="sm">{Math.round(THEMES[t].total / 4)} объявлений · аренда надолго</span></span>
+            <span>{places[0]} · {themeName(THEMES[t], tone).toLowerCase()}<span className="sm">{Math.round(THEMES[t].total / 4)} объявлений · аренда надолго</span></span>
           </button>
         ))}
       </>}
@@ -51,7 +51,7 @@ export function SearchScreen() {
         {free.map((t) => (
           <button key={t} className={`sug${hint('A')}`} onClick={() => go(undefined, t)}>
             <ThemeMark id={t} size={32} />
-            <span>Тема «{themeName(THEMES[t], brand)}»<span className="sm">{THEMES[t].total} объявлений в Москве · остальное не скрываем</span></span>
+            <span>Тема «{themeName(THEMES[t], tone)}»<span className="sm">{THEMES[t].total} объявлений в Москве · остальное не скрываем</span></span>
           </button>
         ))}
       </>}
