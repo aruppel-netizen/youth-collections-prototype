@@ -115,11 +115,11 @@
 .pmini-btns .primary img { filter: brightness(0) invert(1); }
 .pmini-btns .secondary { background: #e6f0ff; }
 .pmini-btns .secondary img { filter: brightness(0) saturate(100%) invert(24%) sepia(98%) saturate(3600%) hue-rotate(211deg) brightness(92%); }
-.sheet.psheet { bottom: 84px; padding: 8px 20px 16px; border-radius: 16px 16px 0 0; box-shadow: 0 -4px 16px rgba(0, 0, 0, .08); }
+.sheet.psheet { bottom: 0; padding: 8px 20px 16px; border-radius: 16px 16px 0 0; box-shadow: 0 -4px 16px rgba(0, 0, 0, .08); }
 .sheet.psheet .grab { width: 36px; height: 4px; border-radius: 2px; background: #d3d8e1; margin: 0 auto 12px; }
 .sheet.psheet b { font-size: 16px; font-weight: 600; line-height: 20px; letter-spacing: -.32px; }
 .sheet.psheet .sheet-sub { font-size: 14px; color: #697797; margin-top: 2px; }
-.mapbtn.on-map { bottom: 168px; }
+.mapbtn.on-map { bottom: 192px; }
 
 /* поиск (158:17227) */
 .pse-head { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; border-bottom: .5px solid #c9d1e5; background: #fff; }
@@ -152,3 +152,6 @@
 .pc-sec p { font-size: 16px; line-height: 22px; color: #0d162e; }
 .pc-acts { padding-bottom: 34px; box-shadow: 0 -.5px 0 rgba(0, 0, 0, .1); }
 .pc-acts .ps-btn { flex: 1; }
+
+/* подсветка модератора (.hint) не должна снимать абсолютное позиционирование у плавающих кнопок */
+.vibe.hint, .mapbtn.hint { position: absolute; }
