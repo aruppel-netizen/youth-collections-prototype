@@ -33,6 +33,10 @@ export interface State {
   /** Открытая шторка выдачи: темы (R1) или сортировка (R2) */
   sheet: 'themes' | 'sort' | null
   sort: 'default' | 'life'
+  /** Сохранённые в избранное объявления (сигнал для I2) */
+  saved: number[]
+  /** Темы, на которые ответили «Не важно» */
+  dismissed: ThemeId[]
 }
 
 export type Action =
@@ -60,11 +64,14 @@ export type Action =
   | { type: 'sheet'; id: 'themes' | 'sort' | null }
   | { type: 'sort'; id: 'default' | 'life' }
   | { type: 'removeTheme'; id: ThemeId }
+  | { type: 'save'; id: number }
+  | { type: 'dismiss'; id: ThemeId }
+  | { type: 'mapLayers'; ids: ThemeId[] }
 
 const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v])
 
 export const fresh = (concept: ConceptId, brand: BrandId, hints = true, volume: Volume = 'mid', tone: ToneMode = 'auto'): State => ({
-  concept, brand, hints, volume, tone, sheet: null, sort: 'default', screen: CONCEPTS[concept].start, query: '', scenario: 'broad', themes: [],
+  concept, brand, hints, volume, tone, sheet: null, sort: 'default', saved: [], dismissed: [], screen: CONCEPTS[concept].start, query: '', scenario: 'broad', themes: [],
   layers: [], layerSheet: false, pin: null, open: null, back: 'results', follow: [], filterThemes: [], seen: [], toast: null, push: null,
 })
 
@@ -103,6 +110,9 @@ export function reducer(s: State, a: Action): State {
     case 'tone': return { ...s, tone: a.id }
     case 'sheet': return { ...s, sheet: a.id }
     case 'sort': return { ...s, sort: a.id, themes: a.id === 'default' ? [] : s.themes }
+    case 'save': return { ...s, saved: toggle(s.saved, a.id) }
+    case 'dismiss': return { ...s, dismissed: [...new Set([...s.dismissed, a.id])] }
+    case 'mapLayers': return { ...s, layers: a.ids, screen: 'map', pin: null, layerSheet: false }
     case 'removeTheme': return { ...s, themes: s.themes.filter((t) => t !== a.id), filterThemes: s.filterThemes.filter((t) => t !== a.id) }
   }
 }

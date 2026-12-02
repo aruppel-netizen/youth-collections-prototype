@@ -3,19 +3,19 @@
  * брендинг продавца, галерея (главное фото 188 + три фото 60), цена 22, параметры, адрес, метро и пешком, кнопки.
  * Отличие от прода по правилу продукта: главное действие — «Написать», «Позвонить» — вторичная.
  */
-import { useState } from 'react'
 import { LISTINGS, type Listing } from '../data/listings'
 
 const ic = (n: string) => `./prod/${n}`
 const rub = (n: number) => n.toLocaleString('ru-RU')
 const roomsLabel = (r: string) => (r === 'Студия' ? 'Студия' : `${r} кв.`)
 
-export function ProdSnippet({ l, onOpen, onWrite }: {
+export function ProdSnippet({ l, saved = false, onSave, onOpen, onWrite }: {
   l: Listing
+  saved?: boolean
+  onSave?: () => void
   onOpen: () => void
   onWrite?: () => void
 }) {
-  const [saved, setSaved] = useState(false)
   const i = LISTINGS.findIndex((x) => x.id === l.id)
   const extra = [1, 2, 3].map((k) => LISTINGS[(i + k) % LISTINGS.length].photo)
   return (
@@ -34,7 +34,7 @@ export function ProdSnippet({ l, onOpen, onWrite }: {
           <span className="ps-toner" />
           <span className="ps-acts">
             <button type="button" aria-label={saved ? 'Убрать из избранного' : 'В избранное'} className={saved ? 'on' : ''}
-              onClick={(e) => { e.stopPropagation(); setSaved(!saved) }}>
+              onClick={(e) => { e.stopPropagation(); onSave?.() }}>
               <img src={ic('favorite-off32.svg')} width={32} height={32} alt="" />
             </button>
             <button type="button" aria-label="Ещё" onClick={(e) => e.stopPropagation()}><img src={ic('more32.svg')} width={32} height={32} alt="" /></button>

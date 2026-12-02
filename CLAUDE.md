@@ -10,7 +10,7 @@
 - `npm run build` — проверка типов + сборка в `dist/`
 - Публикация: GitHub Pages раздаёт ветку `gh-pages`. Собрать и запушить `dist` (+ `.nojekyll`) в `gh-pages`. Workflow `.github/workflows/deploy.yml` не закоммичен: у токена нет права `workflow`.
 
-Ссылка на конкретный вариант: `?c=I&b=sticker&v=loud&t=neutral` (c — концепт `A|I|R1|R2|D|F2|C`, b — стиль бренда `base|sticker|stories`, v — громкость `quiet|mid|loud` (по умолчанию `mid`), t — тон `auto|neutral|informal`, `hints=0` — без подсветки).
+Ссылка на конкретный вариант: `?c=I&b=sticker&v=loud&t=neutral` (c — концепт `A|I|I2|I3|R1|R2|D|F2|C`, b — стиль бренда `base|sticker|stories`, v — громкость `quiet|mid|loud` (по умолчанию `mid`), t — тон `auto|neutral|informal`, `hints=0` — без подсветки).
 
 ## Устройство
 ```
@@ -27,7 +27,7 @@ src/
 ```
 
 ## Концепты (итог 02.12)
-A — типс и саджест в поиске (`screens/SearchScreen.tsx`), I — вставка в выдаче (`components/ThemeInsert.tsx`), R1 — фильтр «Образ жизни» в шапке и R2 — сортировка (`components/ThemeSheets.tsx`), D — фильтр по вайбу и F2 — полоска применённых (`screens/FiltersScreen.tsx`), C — слой карты, дополнительно. Каждый концепт включён только сам (`conceptOn`). Сквозного пути, чипсов над выдачей (B) и карточек в фильтрах (F1) больше нет.
+A — типс и саджест в поиске (`screens/SearchScreen.tsx`), I — вставка в выдаче, I2 — вставка по сигналу (сохранил или открыл 2+ объявления с темой), I3 — паспорт района (`components/ThemeInsert.tsx`, логика — `data/signals.ts`), R1 — фильтр «Образ жизни» в шапке и R2 — сортировка (`components/ThemeSheets.tsx`), D — фильтр по вайбу и F2 — полоска применённых (`screens/FiltersScreen.tsx`), C — слой карты, дополнительно. Каждый концепт включён только сам (`conceptOn`). Сквозного пути, чипсов над выдачей (B) и карточек в фильтрах (F1) больше нет.
 
 ## Как добавить концепт
 1. Запись в `src/concepts/registry.ts` (новый `ConceptId`, гипотеза, сигнал, стартовый экран).

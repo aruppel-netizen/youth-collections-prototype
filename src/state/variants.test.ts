@@ -9,10 +9,10 @@ it('каждый концепт включён только сам — скво�
   expect(conceptOn('F2', 'D')).toBe(false)
 })
 
-it('набор концептов: A, I, R1, R2, D, F2 и дополнительный C; без all, B, F1', () => {
-  expect(CONCEPT_ORDER).toEqual(['A', 'I', 'R1', 'R2', 'D', 'F2'])
+it('набор концептов: A, I, I2, I3, R1, R2, D, F2 и дополнительный C; без all, B, F1', () => {
+  expect(CONCEPT_ORDER).toEqual(['A', 'I', 'I2', 'I3', 'R1', 'R2', 'D', 'F2'])
   expect(EXTRA_ORDER).toEqual(['C'])
-  expect(Object.keys(CONCEPTS).sort()).toEqual(['A', 'C', 'D', 'F2', 'I', 'R1', 'R2'])
+  expect(Object.keys(CONCEPTS).sort()).toEqual(['A', 'C', 'D', 'F2', 'I', 'I2', 'I3', 'R1', 'R2'])
 })
 
 it('вставка в выдаче открывается на выдаче', () => {
@@ -42,4 +42,17 @@ it('снять тему крестиком из полоски', () => {
   s = reducer(s, { type: 'toggleTheme', id: 'park' })
   s = reducer(s, { type: 'removeTheme', id: 'park' })
   expect(s.themes).toEqual([])
+})
+
+it('сохранение, «Не важно» и «Показать на карте» из паспорта района', () => {
+  let s = fresh('I2', 'base')
+  s = reducer(s, { type: 'save', id: 1 })
+  s = reducer(s, { type: 'save', id: 3 })
+  expect(s.saved).toEqual([1, 3])
+  s = reducer(s, { type: 'save', id: 1 })
+  expect(s.saved).toEqual([3])
+  s = reducer(s, { type: 'dismiss', id: 'park' })
+  expect(s.dismissed).toEqual(['park'])
+  s = reducer(fresh('I3', 'base'), { type: 'mapLayers', ids: ['park', 'life'] })
+  expect(s).toMatchObject({ screen: 'map', layers: ['park', 'life'] })
 })

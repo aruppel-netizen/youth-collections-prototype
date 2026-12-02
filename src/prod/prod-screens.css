@@ -172,3 +172,11 @@
 .tins-pill[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--tc); font-weight: 700; }
 .tins-pill[aria-pressed='true'].fill-solid { background: var(--tc); color: #fff; }
 .tins-pill[aria-pressed='true'].fill-solid small { color: rgba(255, 255, 255, .8); }
+
+/* I2: вставка по сигналу */
+.tsig-head { display: flex; align-items: center; gap: 12px; margin: 0 20px 8px; }
+.tsig-head h3 { margin: 0; font-size: 22px; line-height: 26px; }
+.tsig-sub { margin: 0 20px 14px; font-size: 15px; line-height: 20px; color: #697797; }
+.tsig-btns { display: flex; gap: 8px; margin: 0 20px; }
+/* I3: паспорт района */
+.tdist-map { display: inline-flex; align-items: center; gap: 6px; margin: 12px 20px 0; padding: 0; border: 0; background: none; color: #0468ff; font-size: 15px; font-weight: 600; cursor: pointer; }
