@@ -1,6 +1,6 @@
 /** Панель модератора: концепты, бренд-направления, сценарии старта. */
 import { useState } from 'react'
-import { CONCEPTS, CONCEPT_ORDER, NORTH_STAR } from '../concepts/registry'
+import { CONCEPTS, CONCEPT_ORDER, NORTH_STAR, VARIANT_ORDER, type ConceptId } from '../concepts/registry'
 import { BRANDS, BRAND_ORDER, themeName } from '../brand/brands'
 import { TONES, TONE_NAME, VOLUMES, VOLUME_NAME } from '../brand/look'
 import { THEMES, THEME_ORDER } from '../data/themes'
@@ -9,6 +9,16 @@ import { Icon } from '../components/Icon'
 import { ThemeMark } from '../components/ThemeUI'
 
 const SCEN = [['search', 'Начать с поиска'], ['broad', 'Широкая выдача'], ['empty', 'Пустая выдача'], ['map', 'Карта'], ['filters', 'Фильтры'], ['reset', 'Сбросить всё']] as const
+
+function VarBtn({ id }: { id: ConceptId }) {
+  const { s, d } = useStore()
+  const v = CONCEPTS[id]
+  return (
+    <button className="var" aria-pressed={s.concept === id} onClick={() => d({ type: 'concept', id })}>
+      <span className="k">{v.key}</span><span><strong>{v.name}</strong><span>{v.desc}</span></span>
+    </button>
+  )
+}
 
 export function ControlPanel() {
   const { s, d, tone } = useStore()
@@ -26,16 +36,9 @@ export function ControlPanel() {
       <div className="path"><b>Сквозной путь:</b> сигнал в поиске → тема → слой на карте → доказательство в карточке</div>
 
       <h2>Точка входа</h2>
-      <div className="vars">
-        {CONCEPT_ORDER.map((id) => {
-          const v = CONCEPTS[id]
-          return (
-            <button key={id} className="var" aria-pressed={s.concept === id} onClick={() => d({ type: 'concept', id })}>
-              <span className="k">{v.key}</span><span><strong>{v.name}</strong><span>{v.desc}</span></span>
-            </button>
-          )
-        })}
-      </div>
+      <div className="vars">{CONCEPT_ORDER.map((id) => <VarBtn key={id} id={id} />)}</div>
+      <h2>Варианты в выдаче и фильтрах</h2>
+      <div className="vars">{VARIANT_ORDER.map((id) => <VarBtn key={id} id={id} />)}</div>
       <div className="review">
         <p className="ns"><b>Северная звезда</b>{NORTH_STAR}</p>
         <dl className="info">

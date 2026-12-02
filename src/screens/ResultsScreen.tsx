@@ -9,6 +9,7 @@ import { rub } from '../components/ListingCard'
 import { ProofBadge, ThemeChip, ThemeHeader, themesLabel } from '../components/ThemeUI'
 import { ProdHeader } from '../prod/ProdHeader'
 import { ProdSnippet } from '../prod/ProdSnippet'
+import { LifeHeaderChips, ResultsSheet, SortButton } from '../components/ThemeSheets'
 
 export function ResultsScreen() {
   const { s, d, isOn, hint, active, score, listings, brand, place, tone } = useStore()
@@ -36,8 +37,9 @@ export function ResultsScreen() {
       <div className="screen">
         <ProdHeader title={`Снять · ${place}${empty ? ' · студия у парка до 35 тыс.' : ''}`}
           chips={[['Снять надолго', true], ['Квартира, студия', true], [empty ? 'до 35 000 ₽' : 'до 75 000 ₽', true], [`м. ${place}`, true]]}
+          lead={isOn('R1') && !empty ? <LifeHeaderChips /> : undefined}
           onSearch={() => d({ type: 'nav', screen: 'search' })} onFilters={() => d({ type: 'nav', screen: 'filters' })} filtersHint={hint('D')} />
-        <div className="count">{empty ? '0 объявлений' : `${rub(BROAD_TOTAL)} объявлений`}</div>
+        <div className="count"><span>{empty ? '0 объявлений' : `${rub(BROAD_TOTAL)} объявлений`}</span>{isOn('R2') && !empty && <SortButton />}</div>
 
         {isOn('B') && !empty && (
           <div className={`themes brand-${brand.chip}${active.length ? '' : hint('B')}`}>
@@ -48,7 +50,8 @@ export function ResultsScreen() {
           </div>
         )}
 
-        {active.length > 0 && !empty && <ThemeHeader ids={active} fit={total} followed={followed} onFollow={onFollow} hintCls={hint('B')} />}
+        {active.length > 0 && !empty && (isOn('R1') || isOn('R2')) && <div className="fitline">{rub(total)} подходят под выбранное — показываем первыми</div>}
+        {active.length > 0 && !empty && !isOn('R1') && !isOn('R2') && <ThemeHeader ids={active} fit={total} followed={followed} onFollow={onFollow} hintCls={hint('B')} />}
 
         {empty ? <>
           <div className="empty"><b>Ничего не нашли</b><p>Студия у парка до 35 000 ₽ у Савёловской — таких сейчас нет.</p></div>
@@ -64,6 +67,7 @@ export function ResultsScreen() {
       </div>
       <button className={`mapbtn${hint('C')}`} onClick={() => d({ type: 'nav', screen: 'map' })}><Icon name="map" />Карта</button>
       <TabBar />
+      <ResultsSheet />
     </>
   )
 }

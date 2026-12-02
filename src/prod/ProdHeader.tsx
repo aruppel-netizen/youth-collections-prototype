@@ -1,9 +1,12 @@
 /** Шапка поиска как в проде (RentSearchHeader из «Совместных поисков»): поле, кнопка фильтров, чипсы параметров. */
+import type { ReactNode } from 'react'
 const ic = (n: string) => `./rent/${n}.svg`
 
-export function ProdHeader({ title, chips, onSearch, onFilters, filtersHint = '' }: {
+export function ProdHeader({ title, chips, lead, onSearch, onFilters, filtersHint = '' }: {
   title: string
   chips: [string, boolean][]
+  /** Первым в ряду чипсов (R1: «Образ жизни» или выбранные темы) */
+  lead?: ReactNode
   onSearch: () => void
   onFilters: () => void
   filtersHint?: string
@@ -20,6 +23,7 @@ export function ProdHeader({ title, chips, onSearch, onFilters, filtersHint = ''
         </button>
       </div>
       <div className="rent-head__chips">
+        {lead}
         {chips.map(([t, on]) => (
           <span key={t} className={`rent-fchip${on ? ' is-on' : ''}`}>
             <span>{t}</span>

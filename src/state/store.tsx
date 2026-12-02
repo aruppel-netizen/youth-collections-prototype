@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useReducer, type ReactNode } from 'react'
 import type { ConceptId, ScreenId } from '../concepts/registry'
-import { CONCEPTS } from '../concepts/registry'
+import { CONCEPTS, conceptOn } from '../concepts/registry'
 import type { BrandId } from '../brand/brands'
 import { BRANDS } from '../brand/brands'
 import type { ThemeId } from '../data/themes'
@@ -30,6 +30,9 @@ export interface State {
   hints: boolean
   volume: Volume
   tone: ToneMode
+  /** Открытая шторка выдачи: темы (R1) или сортировка (R2) */
+  sheet: 'themes' | 'sort' | null
+  sort: 'default' | 'life'
 }
 
 export type Action =
@@ -54,11 +57,14 @@ export type Action =
   | { type: 'hints'; on: boolean }
   | { type: 'volume'; id: Volume }
   | { type: 'tone'; id: ToneMode }
+  | { type: 'sheet'; id: 'themes' | 'sort' | null }
+  | { type: 'sort'; id: 'default' | 'life' }
+  | { type: 'removeTheme'; id: ThemeId }
 
 const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v])
 
 export const fresh = (concept: ConceptId, brand: BrandId, hints = true, volume: Volume = 'mid', tone: ToneMode = 'auto'): State => ({
-  concept, brand, hints, volume, tone, screen: CONCEPTS[concept].start, query: '', scenario: 'broad', themes: [],
+  concept, brand, hints, volume, tone, sheet: null, sort: 'default', screen: CONCEPTS[concept].start, query: '', scenario: 'broad', themes: [],
   layers: [], layerSheet: false, pin: null, open: null, back: 'results', follow: [], filterThemes: [], seen: [], toast: null, push: null,
 })
 
@@ -95,6 +101,9 @@ export function reducer(s: State, a: Action): State {
     case 'hints': return { ...s, hints: a.on }
     case 'volume': return { ...s, volume: a.id }
     case 'tone': return { ...s, tone: a.id }
+    case 'sheet': return { ...s, sheet: a.id }
+    case 'sort': return { ...s, sort: a.id, themes: a.id === 'default' ? [] : s.themes }
+    case 'removeTheme': return { ...s, themes: s.themes.filter((t) => t !== a.id), filterThemes: s.filterThemes.filter((t) => t !== a.id) }
   }
 }
 
@@ -126,7 +135,7 @@ export function useStore() {
   if (!v) throw new Error('useStore вне StoreProvider')
   const { s } = v
   /** Включена ли точка входа в текущем концепте */
-  const isOn = (c: Exclude<ConceptId, 'all'>) => s.concept === 'all' || s.concept === c
+  const isOn = (c: Exclude<ConceptId, 'all'>) => conceptOn(s.concept, c)
   /** Подсвечивать ли точку входа (для модератора теста) */
   const hint = (c: Exclude<ConceptId, 'all'>) => (s.hints && s.concept === c ? ' hint' : '')
   /** Активные темы: выбранные + слои карты (на экране карты) */

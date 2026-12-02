@@ -10,7 +10,7 @@
 - `npm run build` — проверка типов + сборка в `dist/`
 - Публикация: GitHub Pages раздаёт ветку `gh-pages`. Собрать и запушить `dist` (+ `.nojekyll`) в `gh-pages`. Workflow `.github/workflows/deploy.yml` не закоммичен: у токена нет права `workflow`.
 
-Ссылка на конкретный вариант: `?c=B&b=sticker&v=loud&t=neutral` (c — концепт `all|A|B|C|D`, b — стиль бренда `base|sticker|stories`, v — громкость `quiet|mid|loud`, t — тон `auto|neutral|informal`, `hints=0` — без подсветки).
+Ссылка на конкретный вариант: `?c=B&b=sticker&v=loud&t=neutral` (c — концепт `all|A|B|C|D` или вариант `R1|R2|F1|F2`, b — стиль бренда `base|sticker|stories`, v — громкость `quiet|mid|loud`, t — тон `auto|neutral|informal`, `hints=0` — без подсветки).
 
 ## Устройство
 ```
@@ -25,6 +25,9 @@ src/
   panel/       ControlPanel — панель модератора
   styles/      tokens.css (токены Циана), app.css
 ```
+
+## Варианты R1, R2, F1, F2
+Альтернативы подборок в выдаче (R1 чипс в шапке, R2 сортировка — `components/ThemeSheets.tsx`) и в фильтрах (F1 карточки, F2 полоска применённых — `screens/FiltersScreen.tsx`). В сквозной путь `all` не входят: `conceptOn` в `concepts/registry.ts`.
 
 ## Как добавить концепт
 1. Запись в `src/concepts/registry.ts` (новый `ConceptId`, гипотеза, сигнал, стартовый экран).
