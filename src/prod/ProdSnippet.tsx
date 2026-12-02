@@ -3,17 +3,15 @@
  * брендинг продавца, галерея (главное фото 188 + три фото 60), цена 22, параметры, адрес, метро и пешком, кнопки.
  * Отличие от прода по правилу продукта: главное действие — «Написать», «Позвонить» — вторичная.
  */
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { LISTINGS, type Listing } from '../data/listings'
 
 const ic = (n: string) => `./prod/${n}`
 const rub = (n: number) => n.toLocaleString('ru-RU')
 const roomsLabel = (r: string) => (r === 'Студия' ? 'Студия' : `${r} кв.`)
 
-export function ProdSnippet({ l, badges, onOpen, onWrite }: {
+export function ProdSnippet({ l, onOpen, onWrite }: {
   l: Listing
-  /** Бейджи-доказательства темы — под метро */
-  badges?: ReactNode
   onOpen: () => void
   onWrite?: () => void
 }) {
@@ -54,7 +52,6 @@ export function ProdSnippet({ l, badges, onOpen, onWrite }: {
           <span><img src={ic('walk16.svg')} width={16} height={16} alt="" />{l.min} мин.</span>
         </div>
       </div>
-      {badges && <div className="ps-badges">{badges}</div>}
       <div className="ps-btns">
         <button type="button" className="ps-btn secondary"><img src={ic('phone16.svg')} width={16} height={16} alt="" />Позвонить</button>
         <button type="button" className="ps-btn primary" onClick={onWrite}><img src={ic('message16.svg')} width={16} height={16} alt="" />Написать</button>

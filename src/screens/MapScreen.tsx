@@ -4,7 +4,7 @@ import { useStore } from '../state/store'
 import { TabBar } from '../components/Chrome'
 import { Icon } from '../components/Icon'
 import { rub } from '../components/ListingCard'
-import { Glyph, ProofBadge, themesLabel } from '../components/ThemeUI'
+import { Glyph, themesLabel } from '../components/ThemeUI'
 import { ProdHeader } from '../prod/ProdHeader'
 import { LMap } from '../prod/LMap'
 
@@ -56,7 +56,6 @@ export function MapScreen() {
                 <div className="pmini-params">{pinL.rooms === 'Студия' ? 'Студия' : `${pinL.rooms} кв.`} ･ {pinL.area} м² ･ {pinL.floor} эт.</div>
                 <div className="pmini-addr">{pinL.addr}</div>
                 <div className="pmini-tr"><img src="./prod/metro-moscow16.svg" width={16} height={16} alt="" />{pinL.metro}<span>{pinL.min} мин.</span></div>
-                {active.some((t) => pinL.themes[t]) && <div className="pmini-badges">{active.map((t) => <ProofBadge key={t} id={t} proof={pinL.themes[t]} />)}</div>}
               </div>
               <div className="pmini-btns">
                 <button type="button" className="primary" aria-label="Написать" onClick={(e) => e.stopPropagation()}><img src="./prod/message16-blue.svg" width={16} height={16} alt="" /></button>

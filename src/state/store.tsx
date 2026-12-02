@@ -143,5 +143,6 @@ export function useStore() {
   const score = (l: Listing) => active.filter((t) => l.themes[t]).length
   const place = PLACES.find((p) => s.query.toLowerCase().includes(p.toLowerCase().slice(0, 5))) ?? 'Савёловская'
   const brand = BRANDS[s.brand]
-  return { ...v, isOn, hint, active, score, place, brand, look: look(s.brand, s.volume), tone: resolveTone(s.tone, brand), listings: LISTINGS }
+  const lk = look(s.brand, s.volume)
+  return { ...v, isOn, hint, active, score, place, brand, look: lk, tone: resolveTone(s.tone, brand), listings: LISTINGS }
 }

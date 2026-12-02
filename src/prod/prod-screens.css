@@ -47,7 +47,6 @@
 .ps-addr { font-size: 14px; line-height: 17px; letter-spacing: -.4px; color: #697797; }
 .ps-transport { display: flex; gap: 12px; font-size: 14px; line-height: 17px; letter-spacing: -.4px; color: #697797; }
 .ps-transport span { display: inline-flex; align-items: center; gap: 4px; }
-.ps-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px; }
 .ps-btns { display: flex; gap: 8px; padding-top: 4px; }
 .ps-btn { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; border: 0; border-radius: 8px; font-size: 16px; font-weight: 600; line-height: 20px; letter-spacing: -.32px; cursor: pointer; }
 .ps-btn.primary { background: #0468ff; color: #fff; }
@@ -108,7 +107,6 @@
 .pmini-addr, .pmini-tr { font-size: 14px; line-height: 17px; letter-spacing: -.24px; color: #697797; margin-top: 2px; }
 .pmini-tr { display: flex; align-items: center; gap: 4px; }
 .pmini-tr span { margin-left: 8px; }
-.pmini-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .pmini-btns { flex: none; display: flex; flex-direction: column; gap: 16px; }
 .pmini-btns button { width: 36px; height: 36px; border: 0; border-radius: 8px; display: grid; place-items: center; cursor: pointer; }
 .pmini-btns .primary { background: #0468ff; }
@@ -155,3 +153,4 @@
 
 /* подсветка модератора (.hint) не должна снимать абсолютное позиционирование у плавающих кнопок */
 .vibe.hint, .mapbtn.hint { position: absolute; }
+

@@ -47,5 +47,14 @@ export function LMap() {
     }
   }, [s.layers, s.volume, s.pin, active.join(), listings]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Выбранный пин — над мини-карточкой, чтобы он и его заряд были видны
+  useEffect(() => {
+    const m = map.current
+    const l = listings.find((x) => x.id === s.pin)
+    if (!m || !l) return
+    const pt = m.latLngToContainerPoint([l.lat, l.lng])
+    m.panBy([pt.x - m.getSize().x / 2, pt.y - 225], { animate: true })
+  }, [s.pin, listings])
+
   return <div ref={box} className="ymap" />
 }

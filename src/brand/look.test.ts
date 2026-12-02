@@ -10,11 +10,9 @@ describe('look: стиль × громкость', () => {
   it('громкость главнее стиля: стикер на «тихо» без заливки', () => {
     expect(look('sticker', 'quiet').chipFill).toBe('none')
   })
-  it('стикер на «громко» — заливка цветом темы и анимация', () => {
-    expect(look('sticker', 'loud')).toMatchObject({ chipFill: 'solid', badgeFill: 'solid', motion: true })
-  })
-  it('базовый на «громко» — тинт, паттерн в шапке, обложка', () => {
-    expect(look('base', 'loud')).toMatchObject({ chipFill: 'tint', headerBg: 'pattern', cover: 'full' })
+  it('«громко»: цвета как на «средне», плюс анимация выбора', () => {
+    const { chipFill, badgeFill, headerBg } = look('sticker', 'mid')
+    expect(look('sticker', 'loud')).toMatchObject({ chipFill, badgeFill, headerBg, motion: true })
   })
   it('базовый на «средне» — тинт без анимации', () => {
     expect(look('base', 'mid')).toMatchObject({ chipFill: 'tint', badgeFill: 'tint', headerBg: 'tint', motion: false })

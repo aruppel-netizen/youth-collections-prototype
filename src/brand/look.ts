@@ -29,11 +29,10 @@ export function look(style: BrandId, volume: Volume): Look {
   if (volume === 'quiet') {
     return { chipFill: 'none', badgeFill: 'none', headerBg: 'none', cover: stories ? 'muted' : 'none', motion: false, storySize: STORY_SIZE.quiet }
   }
-  if (volume === 'mid') {
-    return { chipFill: 'tint', badgeFill: 'tint', headerBg: 'tint', cover: stories ? 'full' : 'none', motion: false, storySize: STORY_SIZE.mid }
-  }
-  const fill = style === 'sticker' ? 'solid' : 'tint'
-  return { chipFill: fill, badgeFill: fill, headerBg: 'pattern', cover: 'full', motion: true, storySize: STORY_SIZE.loud }
+  const mid: Look = { chipFill: 'tint', badgeFill: 'tint', headerBg: 'tint', cover: stories ? 'full' : 'none', motion: false, storySize: STORY_SIZE.mid }
+  if (volume === 'mid') return mid
+  // «Громко»: цвета как на «средне», крупнее сториз и анимация выбора
+  return { ...mid, storySize: STORY_SIZE.loud, motion: true }
 }
 
 /** Интенсивность растёт с вовлечённостью: пока тему только предлагаем — на ступень тише */

@@ -6,7 +6,7 @@ import { look as lookOf, quieter } from '../brand/look'
 import { TabBar } from '../components/Chrome'
 import { Icon } from '../components/Icon'
 import { rub } from '../components/ListingCard'
-import { ProofBadge, ThemeChip, themesLabel } from '../components/ThemeUI'
+import { ThemeChip, themesLabel } from '../components/ThemeUI'
 import { ProdHeader } from '../prod/ProdHeader'
 import { ProdSnippet } from '../prod/ProdSnippet'
 import { LifeHeaderChips, ResultsSheet, SortButton } from '../components/ThemeSheets'
@@ -28,8 +28,7 @@ export function ResultsScreen() {
   }
   const card = (l: (typeof listings)[number]) => (
     <ProdSnippet key={l.id} l={l} onOpen={() => d({ type: 'open', id: l.id })}
-      onWrite={() => d({ type: 'toast', text: 'Чат в прототипе не открывается' })}
-      badges={active.some((t) => l.themes[t]) ? active.map((t) => <ProofBadge key={t} id={t} proof={l.themes[t]} />) : undefined} />
+      onWrite={() => d({ type: 'toast', text: 'Чат в прототипе не открывается' })} />
   )
 
   return (
