@@ -10,7 +10,7 @@
 - `npm run build` — проверка типов + сборка в `dist/`
 - Публикация: GitHub Pages раздаёт ветку `gh-pages`. Собрать и запушить `dist` (+ `.nojekyll`) в `gh-pages`. Workflow `.github/workflows/deploy.yml` не закоммичен: у токена нет права `workflow`.
 
-Ссылка на конкретный вариант: `?c=B&b=sticker&v=loud&t=neutral` (c — концепт `all|A|B|C|D` или вариант `R1|R2|F1|F2`, b — стиль бренда `base|sticker|stories`, v — громкость `quiet|mid|loud` (в панели переключателя нет, по умолчанию `mid`), t — тон `auto|neutral|informal`, `hints=0` — без подсветки).
+Ссылка на конкретный вариант: `?c=B&b=sticker&v=loud&t=neutral` (c — концепт `all|A|B|C|D` или вариант `R1|R2|F1|F2`, b — стиль бренда `base|sticker|stories`, v — громкость `quiet|mid|loud` (по умолчанию `mid`), t — тон `auto|neutral|informal`, `hints=0` — без подсветки).
 
 ## Устройство
 ```

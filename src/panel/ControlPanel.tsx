@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { CONCEPTS, CONCEPT_ORDER, NORTH_STAR, VARIANT_ORDER, type ConceptId } from '../concepts/registry'
 import { BRANDS, BRAND_ORDER, themeName } from '../brand/brands'
-import { TONES, TONE_NAME } from '../brand/look'
+import { TONES, TONE_NAME, VOLUMES, VOLUME_NAME } from '../brand/look'
 import { THEMES, THEME_ORDER } from '../data/themes'
 import { useStore } from '../state/store'
 import { Icon } from '../components/Icon'
@@ -56,6 +56,9 @@ export function ControlPanel() {
         ))}
       </div>
       <p className="bdesc">{b.desc}</p>
+      <div className="pseg" role="group" aria-label="Громкость бренда"><span>Громкость</span>
+        {VOLUMES.map((v) => <button key={v} aria-pressed={s.volume === v} onClick={() => d({ type: 'volume', id: v })}>{VOLUME_NAME[v]}</button>)}
+      </div>
       <div className="pseg" role="group" aria-label="Тон названий"><span>Тон</span>
         {TONES.map((v) => <button key={v} aria-pressed={s.tone === v} onClick={() => d({ type: 'tone', id: v })}>{TONE_NAME[v]}</button>)}
       </div>
