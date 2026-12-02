@@ -1,0 +1,38 @@
+/* Прод-оболочка: перенесено из «Совместных поисков» (rent.css), шрифт — Lato */
+
+/* шапка поиска */
+.rent-head { position: sticky; top: 0; z-index: 4; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 8px; background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(40px); backdrop-filter: blur(40px); }
+.rent-head__search { height: 44px; flex-shrink: 0; display: flex; align-items: center; background: #fff; border-radius: 8px; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .08)); }
+.rent-head__q { flex: 1; min-width: 0; height: 44px; display: flex; align-items: center; gap: 8px; padding-left: 12px; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.rent-head__q span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; line-height: 20px; letter-spacing: -.32px; color: #0d162e; }
+.rent-head__filters { position: relative; width: 44px; height: 44px; flex-shrink: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; }
+.rent-head__filters img { position: absolute; left: 7px; top: 8px; }
+.rent-head__chips { display: flex; gap: 8px; flex-shrink: 0; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+.rent-head__chips::-webkit-scrollbar { display: none; }
+.rent-fchip { height: 36px; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px; border-radius: 8px; background: #fff; border: 1px solid #c9d1e5; font-size: 14px; line-height: 17px; letter-spacing: -.24px; color: #152242; }
+.rent-fchip.is-on { background: #e6f0ff; border-color: #68a4ff; }
+.rent-fchip > span { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* сниппет */
+.rc { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 20px; background: #fff; }
+.rc + .rc { border-top: 8px solid #f3f5f8; }
+.rc__photo { position: relative; height: 188px; border-radius: 12px; background: #e4e9f0 center / cover; cursor: pointer; }
+.rc__toner { position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .2) 100%); }
+.rc__pager { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); }
+.rc__acts { position: absolute; right: 8px; top: 8px; display: flex; gap: 8px; }
+.rc__act { position: relative; width: 32px; height: 32px; border-radius: 26px; border: 0; padding: 0; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .12); display: grid; place-items: center; cursor: pointer; }
+.rc__fav.is-off { background: none; }
+.rc__fav.is-off img { position: absolute; inset: 0; }
+.rc__info { display: flex; flex-direction: column; cursor: pointer; }
+.rc__price { display: flex; align-items: center; gap: 8px; height: 27px; font-size: 22px; line-height: 27px; font-weight: 700; letter-spacing: .35px; color: #152242; white-space: nowrap; }
+.rc__params { margin-top: 4px; font-size: 14px; line-height: 17px; font-weight: 700; letter-spacing: -.24px; color: #152242; }
+.rc__addr { margin-top: 4px; font-size: 14px; line-height: 17px; letter-spacing: -.24px; color: #6f7888; }
+.rc__transport { display: flex; gap: 12px; height: 24px; margin-top: 4px; align-items: center; font-size: 14px; line-height: 17px; letter-spacing: -.24px; color: #6f7888; }
+.rc__transport span { display: inline-flex; align-items: center; gap: 4px; }
+.rc__badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px; }
+.rc__btns { display: flex; gap: 8px; }
+.rc__btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 12px 16px; border: 0; border-radius: 8px; font: inherit; font-size: 16px; line-height: 20px; font-weight: 700; letter-spacing: -.32px; cursor: pointer; }
+.rc__btn--primary { background: #0054fd; color: #fff; }
+.rc__btn--primary img { filter: brightness(0) invert(1); }
+.rc__btn--secondary { background: #e4f1ff; color: #014adf; }
+.rc__btn--secondary img { filter: brightness(0) saturate(100%) invert(18%) sepia(98%) saturate(4400%) hue-rotate(221deg) brightness(95%); }

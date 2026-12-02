@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="50" height="8" viewBox="0 0 50 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Paginator">
+<circle id="p_5" cx="48" cy="4" r="2" fill="white" fill-opacity="0.6"/>
+<circle id="p_4" cx="39" cy="4" r="3" fill="white" fill-opacity="0.6"/>
+<circle id="p_3" cx="28" cy="4" r="4" fill="white" fill-opacity="0.6"/>
+<circle id="p_2" cx="16" cy="4" r="4" fill="white" fill-opacity="0.6"/>
+<circle id="p_1" cx="4" cy="4" r="4" fill="white"/>
+</g>
+</svg>

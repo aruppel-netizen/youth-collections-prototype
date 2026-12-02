@@ -1,19 +1,12 @@
 /** «Оболочка» приложения Циан: статус-бар, таб-бар, строка поиска, ряд фильтров, тост. */
 import { useStore } from '../state/store'
-import { Icon, type IconName } from './Icon'
+import { Icon } from './Icon'
 
 export function StatusBar() {
   return <div className="status"><span>9:41</span><i /></div>
 }
 
-const TABS: [IconName, string][] = [['home', 'Главная'], ['search', 'Поиск'], ['heart', 'Избранное'], ['chat', 'Сообщения'], ['user', 'Кабинет']]
-export function TabBar() {
-  return (
-    <nav className="tabbar" aria-label="Навигация">
-      {TABS.map(([i, t]) => <div key={t} className={i === 'search' ? 'on' : ''}><Icon name={i} size={24} /><span>{t}</span></div>)}
-    </nav>
-  )
-}
+export { ProdTabBar as TabBar } from '../prod/ProdTabBar'
 
 export function SearchBar({ suffix = '', save = true }: { suffix?: string; save?: boolean }) {
   const { d, place, hint } = useStore()
