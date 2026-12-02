@@ -1,6 +1,7 @@
 /** Условная карта района Савёловской. Слои «Вайб района» рисуются поверх, пины подсвечиваются по активным темам. */
 import { THEMES } from '../data/themes'
 import { useStore } from '../state/store'
+import { pinColor } from '../data/pinColor'
 
 export function MapView({ viewBox = '0 0 375 768', interactive = true }: { viewBox?: string; interactive?: boolean }) {
   const { s, d, active, score, listings } = useStore()
@@ -28,12 +29,12 @@ export function MapView({ viewBox = '0 0 375 768', interactive = true }: { viewB
       {listings.map((l) => {
         const match = active.length ? score(l) > 0 : true
         if (!match) return <circle key={l.id} cx={l.x} cy={l.y} r="5" fill="#9aa4bb" stroke="#fff" strokeWidth="2" />
-        const sel = s.pin === l.id, hi = active.length > 0
+        const sel = s.pin === l.id, tc = pinColor(l, active), hi = !!tc
         return (
           <g key={l.id} className="pinb" onClick={interactive ? () => d({ type: 'pin', id: l.id }) : undefined}>
-            <rect x={l.x - 34} y={l.y - 28} width="68" height="24" rx="12" fill={sel ? '#152242' : hi ? '#0468FF' : '#fff'} stroke={hi || sel ? 'none' : '#d4d9e3'} />
+            <rect x={l.x - 34} y={l.y - 28} width="68" height="24" rx="12" fill={sel ? '#152242' : tc ?? '#fff'} stroke={hi || sel ? 'none' : '#d4d9e3'} />
             <text x={l.x} y={l.y - 11.5} fontSize="12" fontWeight="700" textAnchor="middle" fill={hi || sel ? '#fff' : '#152242'}>{Math.round(l.price / 1000)} тыс.</text>
-            <circle cx={l.x} cy={l.y} r="4" fill={hi ? '#0468FF' : '#2f9e55'} />
+            <circle cx={l.x} cy={l.y} r="4" fill={tc ?? '#2f9e55'} />
           </g>
         )
       })}

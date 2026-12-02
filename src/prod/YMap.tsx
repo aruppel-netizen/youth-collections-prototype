@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react'
 import { LAYER_GEO, THEMES } from '../data/themes'
 import { useStore } from '../state/store'
 import type { YApi } from './ymaps'
+import { pinColor } from '../data/pinColor'
 
 const CENTER: [number, number] = [55.8008, 37.5862]
 const FILL: Record<string, number> = { quiet: 0.25, mid: 0.4, loud: 0.55 }
@@ -21,7 +22,7 @@ export function YMap({ api }: { api: YApi }) {
     if (!box.current || map.current) return
     map.current = new api.Map(box.current, { center: CENTER, zoom: 14, controls: [] }, { suppressMapOpenBlock: true })
     layouts.current = {
-      pin: api.templateLayoutFactory.createClass('<div class="ypin $[properties.cls]"><span class="bb">$[properties.label]</span></div>'),
+      pin: api.templateLayoutFactory.createClass('<div class="ypin $[properties.cls]"><span class="bb" style="$[properties.style]">$[properties.label]</span></div>'),
       dot: api.templateLayoutFactory.createClass('<div class="ydot $[properties.cls]" style="background:$[properties.color]"></div>'),
     }
     objs.current = new api.GeoObjectCollection()
@@ -48,8 +49,10 @@ export function YMap({ api }: { api: YApi }) {
         col.add(new api.Placemark([l.lat, l.lng], { color: '#8a94ab', cls: 'dim' }, { iconLayout: L.dot, iconShape: { type: 'Circle', coordinates: [0, 0], radius: 6 }, zIndex: 100 }))
         continue
       }
-      const cls = [s.pin === l.id ? 'sel' : '', active.length ? 'hi' : ''].join(' ')
-      const pm = new api.Placemark([l.lat, l.lng], { label: `${Math.round(l.price / 1000)} тыс.`, cls },
+      const sel = s.pin === l.id, bg = pinColor(l, active)
+      // Подходящий пин — цвет темы (бренд), выбранный — тёмный; синий оставляем действиям
+      const style = !sel && bg ? `background:${bg};border-color:${bg};color:#fff` : ''
+      const pm = new api.Placemark([l.lat, l.lng], { label: `${Math.round(l.price / 1000)} тыс.`, cls: sel ? 'sel' : '', style },
         { iconLayout: L.pin, iconShape: { type: 'Rectangle', coordinates: [[-34, -14], [34, 14]] }, zIndex: s.pin === l.id ? 400 : 300 })
       pm.events.add('click', () => d({ type: 'pin', id: l.id }))
       col.add(pm)

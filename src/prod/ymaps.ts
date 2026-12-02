@@ -24,15 +24,25 @@ function injectScript(): Promise<YApi> {
   })
 }
 
-let cached: Promise<YApi | null> | null = null
+/**
+ * Загрузчик с кэшем только удачного результата: если первая загрузка не уложилась в таймаут,
+ * следующий заход на карту попробует снова и получит API, когда скрипт догрузится.
+ */
+export function makeLoader(inject: () => Promise<YApi>) {
+  let ok: YApi | null = null
+  return (timeoutMs = 6000): Promise<YApi | null> => {
+    if (ok) return Promise.resolve(ok)
+    return new Promise<YApi | null>((resolve) => {
+      const t = setTimeout(() => resolve(null), timeoutMs)
+      inject()
+        .then((api) => api.ready(() => { ok = api; clearTimeout(t); resolve(api) }))
+        .catch(() => { clearTimeout(t); resolve(null) })
+    })
+  }
+}
 
-export function loadYmaps(timeoutMs = 6000, inject: () => Promise<YApi> = injectScript): Promise<YApi | null> {
-  const run = new Promise<YApi | null>((resolve) => {
-    const t = setTimeout(() => resolve(null), timeoutMs)
-    inject()
-      .then((api) => api.ready(() => { clearTimeout(t); resolve(api) }))
-      .catch(() => { clearTimeout(t); resolve(null) })
-  })
-  if (inject !== injectScript) return run
-  return (cached ??= run)
+const defaultLoad = makeLoader(injectScript)
+
+export function loadYmaps(timeoutMs = 6000, inject?: () => Promise<YApi>): Promise<YApi | null> {
+  return inject ? makeLoader(inject)(timeoutMs) : defaultLoad(timeoutMs)
 }
