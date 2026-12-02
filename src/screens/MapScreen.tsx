@@ -1,21 +1,15 @@
 /** Карта. Концепт C: кнопка «Вайб района» → слои окружения; подходящие пины подсвечены. */
-import { useEffect, useState } from 'react'
 import { MAP_LAYERS, THEMES } from '../data/themes'
 import { useStore } from '../state/store'
 import { TabBar } from '../components/Chrome'
 import { Icon } from '../components/Icon'
-import { MapView } from '../components/MapView'
 import { rub } from '../components/ListingCard'
 import { Glyph, ProofBadge, themesLabel } from '../components/ThemeUI'
 import { ProdHeader } from '../prod/ProdHeader'
-import { YMap } from '../prod/YMap'
-import { loadYmaps, type YApi } from '../prod/ymaps'
+import { LMap } from '../prod/LMap'
 
 export function MapScreen() {
   const { s, d, isOn, hint, active, score, listings, tone, place, look } = useStore()
-  // undefined — грузим, null — не загрузились (SVG-фолбэк)
-  const [api, setApi] = useState<YApi | null | undefined>(undefined)
-  useEffect(() => { let on = true; loadYmaps().then((a) => on && setApi(a)); return () => { on = false } }, [])
   const pinL = s.pin ? listings.find((l) => l.id === s.pin) : undefined
   const fitN = listings.filter((l) => score(l) > 0).length
   const familyTitle = 'Вайб района'
@@ -23,7 +17,7 @@ export function MapScreen() {
   return (
     <>
       <div className="screen" style={{ overflow: 'hidden' }}>
-        <div className="map">{api ? <YMap api={api} /> : <MapView />}</div>
+        <div className="map"><LMap /></div>
         <div className="mtop"><ProdHeader title={`Снять · ${place}`} chips={[['Снять надолго', true], ['Квартира, студия', true], ['до 75 000 ₽', true]]}
           onSearch={() => d({ type: 'nav', screen: 'search' })} onFilters={() => d({ type: 'nav', screen: 'filters' })} filtersHint={hint('D')} /></div>
 

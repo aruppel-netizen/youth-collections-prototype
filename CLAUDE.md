@@ -6,7 +6,7 @@
 ## Команды
 - `npm install` — один раз
 - `npm run dev` — локально, http://localhost:5173
-- `npm test` — тесты (vitest): громкость бренда, параметры ссылки, загрузка карт
+- `npm test` — тесты (vitest): громкость бренда, параметры ссылки, маркеры и слои карты
 - `npm run build` — проверка типов + сборка в `dist/`
 - Публикация: GitHub Pages раздаёт ветку `gh-pages`. Собрать и запушить `dist` (+ `.nojekyll`) в `gh-pages`. Workflow `.github/workflows/deploy.yml` не закоммичен: у токена нет права `workflow`.
 
@@ -19,8 +19,8 @@ src/
   concepts/    registry.ts — концепты A–D и «сквозной путь»: верим, бьём, сигналы, не ломаем; NORTH_STAR
   brand/       brands.ts — стили бренда; look.ts — громкость: look(стиль, громкость) → вид элементов темы
   state/       store.tsx — один reducer; isOn('B'), hint('B'), active, score, brand, look, tone; url.ts — параметры ссылки
-  components/  Chrome (статус-бар, тост/пуш), ThemeUI (чипс, бейдж, шапка темы), MapView (SVG-фолбэк карты), Art (обложки тем)
-  prod/        прод-оболочка: ProdSnippet, ProdHeader, ProdTabBar, YMap + ymaps.ts (Яндекс Карты), prod.css
+  components/  Chrome (статус-бар, тост/пуш), ThemeUI (чипс, бейдж, шапка темы), Art (обложки тем)
+  prod/        прод-оболочка: ProdSnippet, ProdHeader, ProdTabBar, LMap + markers.ts (Leaflet, подложка OpenStreetMap без ключа), prod.css
   screens/     Search, Results, Map, Filters, Card
   panel/       ControlPanel — панель модератора
   styles/      tokens.css (токены Циана), app.css

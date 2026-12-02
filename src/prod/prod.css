@@ -37,7 +37,7 @@
 .rc__btn--secondary { background: #e4f1ff; color: #014adf; }
 .rc__btn--secondary img { filter: brightness(0) saturate(100%) invert(18%) sepia(98%) saturate(4400%) hue-rotate(221deg) brightness(95%); }
 
-/* карта на Яндекс Картах (вид пинов — из «Слоёв карты») */
+/* карта на Leaflet (вид пинов — из «Слоёв карты») */
 .ymap { position: absolute; inset: 0; }
 .ypin { position: relative; transform: translate(-50%, -50%); display: inline-flex; cursor: pointer; font-family: var(--font); }
 .ypin .bb { background: #fff; border: 1px solid #d9e8ff; border-radius: 16px; display: flex; align-items: center; padding: 4px 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, .08); color: #152242; font-size: 14px; line-height: 17px; font-weight: 700; white-space: nowrap; }
@@ -124,3 +124,7 @@
 .why-none .wrow { border-top-color: #f0f2f6; }
 .wrow .tmark { border-radius: 8px; }
 .wrow b { margin-left: auto; white-space: nowrap; }
+.ymap .leaflet-control-attribution { font-size: 9px; background: rgba(255, 255, 255, .7); }
+.ymap.leaflet-container { background: #eef0f3; font-family: var(--font); }
+.map { isolation: isolate; z-index: 0; }
+.osm-tiles { filter: grayscale(.55) brightness(1.04) contrast(.92); }
