@@ -62,7 +62,7 @@ export function ProofBadge({ id, proof }: { id: ThemeId; proof?: Proof }) {
 }
 
 /** Шапка выбранной темы над выдачей: «Подходят под …» + «Следить» */
-export function ThemeHeader({ ids, followed, onFollow, hintCls = '' }: { ids: ThemeId[]; followed: boolean; onFollow: () => void; hintCls?: string }) {
+export function ThemeHeader({ ids, fit, followed, onFollow, hintCls = '' }: { ids: ThemeId[]; fit?: number; followed: boolean; onFollow: () => void; hintCls?: string }) {
   const { look, tone } = useStore()
   const main = ids[0]
   return (
@@ -71,7 +71,7 @@ export function ThemeHeader({ ids, followed, onFollow, hintCls = '' }: { ids: Th
         <span className="tpattern" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <Icon key={i} name={THEMES[main].icon} size={18} />)}</span>
       )}
       {look.cover === 'full' && <span className="tcover"><ThemeCover id={main} /></span>}
-      <div className="t"><b>Подходят под {themesLabel(ids, tone)}</b>Сначала подходящие, остальные ниже. Новые — в первые часы</div>
+      <div className="t"><b>{fit !== undefined ? `${fit.toLocaleString('ru-RU')} подходят` : 'Подходят'} под {themesLabel(ids, tone)}</b>Сначала подходящие, остальные ниже. Новые — в первые часы</div>
       <button className={`follow${hintCls}`} aria-pressed={followed} onClick={onFollow}><Icon name={followed ? 'check' : 'bell'} size={16} />{followed ? 'Следите' : 'Следить'}</button>
     </div>
   )

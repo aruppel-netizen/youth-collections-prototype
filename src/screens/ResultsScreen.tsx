@@ -37,7 +37,7 @@ export function ResultsScreen() {
         <ProdHeader title={`Снять · ${place}${empty ? ' · студия у парка до 35 тыс.' : ''}`}
           chips={[['Снять надолго', true], ['Квартира, студия', true], [empty ? 'до 35 000 ₽' : 'до 75 000 ₽', true], [`м. ${place}`, true]]}
           onSearch={() => d({ type: 'nav', screen: 'search' })} onFilters={() => d({ type: 'nav', screen: 'filters' })} filtersHint={hint('D')} />
-        <div className="count">{empty ? '0 объявлений' : `${rub(total)} объявлений`}</div>
+        <div className="count">{empty ? '0 объявлений' : `${rub(BROAD_TOTAL)} объявлений`}</div>
 
         {isOn('B') && !empty && (
           <div className={`themes brand-${brand.chip}${active.length ? '' : hint('B')}`}>
@@ -48,7 +48,7 @@ export function ResultsScreen() {
           </div>
         )}
 
-        {active.length > 0 && !empty && <ThemeHeader ids={active} followed={followed} onFollow={onFollow} hintCls={hint('B')} />}
+        {active.length > 0 && !empty && <ThemeHeader ids={active} fit={total} followed={followed} onFollow={onFollow} hintCls={hint('B')} />}
 
         {empty ? <>
           <div className="empty"><b>Ничего не нашли</b><p>Студия у парка до 35 000 ₽ у Савёловской — таких сейчас нет.</p></div>

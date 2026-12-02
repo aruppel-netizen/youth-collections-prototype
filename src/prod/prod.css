@@ -62,3 +62,32 @@
 .tsug .ttag { margin-left: auto; flex: none; padding: 2px 8px; border-radius: 6px; background: var(--tc); color: #fff; font-size: 12px; font-weight: 700; }
 .sug .scover { flex: none; width: 36px; height: 36px; border-radius: 10px; overflow: hidden; }
 .sug .scover svg { width: 100%; height: 100%; display: block; }
+
+/* фильтры по DS Циана */
+.fx { background: #fff; }
+.fx-head { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; height: 52px; padding: 0 8px; background: #fff; border-bottom: 1px solid #e4e9f0; }
+.fx-head b { flex: 1; text-align: center; font-size: 17px; }
+.fx-close { width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+.fx-reset { border: 0; background: none; color: #0468ff; font: inherit; font-size: 15px; font-weight: 700; padding: 0 8px; cursor: pointer; }
+.fx-sec { padding: 14px 16px; }
+.fx-sec + .fx-sec { border-top: 1px solid #f0f2f6; }
+.fx-sec h4 { margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #152242; display: flex; gap: 8px; align-items: center; }
+.fx-seg { display: flex; padding: 2px; border-radius: 8px; background: #f3f5f8; }
+.fx-seg button { flex: 1; height: 36px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 15px; color: #152242; cursor: pointer; }
+.fx-seg button[aria-pressed='true'] { background: #fff; font-weight: 700; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.fx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.fx-chips button { height: 36px; padding: 0 14px; border: 1px solid #c9d1e5; border-radius: 8px; background: #fff; font: inherit; font-size: 15px; color: #152242; cursor: pointer; }
+.fx-chips button[aria-pressed='true'] { background: #e6f0ff; border-color: #68a4ff; }
+.fx-range { display: flex; gap: 8px; align-items: center; }
+.fx-range label { flex: 1; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border: 1px solid #c9d1e5; border-radius: 8px; color: #6f7888; font-size: 15px; }
+.fx-range input { flex: 1; min-width: 0; border: 0; outline: none; font: inherit; color: #152242; }
+.fx-range span { color: #6f7888; }
+.fx-life { background: #fafbfd; }
+.fx-cap { margin: -4px 0 10px; font-size: 14px; color: #6f7888; }
+.fx-life .tchips.wrap { padding: 0; }
+.fx-row { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.fx-row span { flex: 1; }
+.fx-row button { border: 0; background: none; color: #0468ff; font: inherit; font-weight: 700; cursor: pointer; }
+.fx-bottom { position: sticky; bottom: 0; z-index: 4; padding: 10px 16px 30px; background: #fff; box-shadow: 0 -4px 16px rgba(0, 0, 0, .06); }
+.fx-fit { font-size: 13px; color: #6f7888; text-align: center; margin-bottom: 8px; }
+.fx-show { width: 100%; height: 48px; border: 0; border-radius: 8px; background: #0468ff; color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }

@@ -53,10 +53,10 @@ export function ControlPanel() {
         ))}
       </div>
       <p className="bdesc">{b.desc}</p>
-      <div className="seg" role="group" aria-label="Громкость бренда"><span>Громкость</span>
+      <div className="pseg" role="group" aria-label="Громкость бренда"><span>Громкость</span>
         {VOLUMES.map((v) => <button key={v} aria-pressed={s.volume === v} onClick={() => d({ type: 'volume', id: v })}>{VOLUME_NAME[v]}</button>)}
       </div>
-      <div className="seg" role="group" aria-label="Тон названий"><span>Тон</span>
+      <div className="pseg" role="group" aria-label="Тон названий"><span>Тон</span>
         {TONES.map((v) => <button key={v} aria-pressed={s.tone === v} onClick={() => d({ type: 'tone', id: v })}>{TONE_NAME[v]}</button>)}
       </div>
       <div className="palette">
