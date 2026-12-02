@@ -1,24 +1,26 @@
 # CLAUDE.md — прототип «Тематические подборки для молодёжи»
 
 Кликабельный прототип точек входа в тематические подборки Циана (аренда надолго, 18–35).
-Сборка с переключателями: **концепт** (точка входа) × **бренд-направление**. Нужна для UX-теста и для ком-дизайнеров.
+Сборка с переключателями: **концепт** (точка входа) × **бренд-направление**. Нужна для продуктового ревью и для ком-дизайнеров. Экраны прод-подобные.
 
 ## Команды
 - `npm install` — один раз
 - `npm run dev` — локально, http://localhost:5173
+- `npm test` — тесты (vitest): громкость бренда, параметры ссылки, загрузка карт
 - `npm run build` — проверка типов + сборка в `dist/`
-- Пуш в `main` → GitHub Actions деплоит на GitHub Pages (`.github/workflows/deploy.yml`)
+- Публикация: GitHub Pages раздаёт ветку `gh-pages`. Собрать и запушить `dist` (+ `.nojekyll`) в `gh-pages`. Workflow `.github/workflows/deploy.yml` не закоммичен: у токена нет права `workflow`.
 
-Ссылка на конкретный вариант: `?c=B&b=sticker` (c — концепт `all|A|B|C|D`, b — бренд `base|sticker|stories`, `hints=0` — без подсветки).
+Ссылка на конкретный вариант: `?c=B&b=sticker&v=loud&t=neutral` (c — концепт `all|A|B|C|D`, b — стиль бренда `base|sticker|stories`, v — громкость `quiet|mid|loud`, t — тон `auto|neutral|informal`, `hints=0` — без подсветки).
 
 ## Устройство
 ```
 src/
   data/        themes.ts (темы, цвета, названия в двух тонах), listings.ts (объявления + доказательства)
-  concepts/    registry.ts — концепты A–D и «сквозной путь»: гипотеза, сигнал, что смотреть
-  brand/       brands.ts — бренд-направления и правила применения бренда
-  state/       store.tsx — один reducer; isOn('B'), hint('B'), active, score, brand
-  components/  Chrome (статус-бар, таб-бар, поиск, фильтры), ThemeUI (чипс/бейдж темы), ListingCard, MapView, Art (заглушки)
+  concepts/    registry.ts — концепты A–D и «сквозной путь»: верим, бьём, сигналы, не ломаем; NORTH_STAR
+  brand/       brands.ts — стили бренда; look.ts — громкость: look(стиль, громкость) → вид элементов темы
+  state/       store.tsx — один reducer; isOn('B'), hint('B'), active, score, brand, look, tone; url.ts — параметры ссылки
+  components/  Chrome (статус-бар, тост/пуш), ThemeUI (чипс, бейдж, шапка темы), MapView (SVG-фолбэк карты), Art (обложки тем)
+  prod/        прод-оболочка: ProdSnippet, ProdHeader, ProdTabBar, YMap + ymaps.ts (Яндекс Карты), prod.css
   screens/     Search, Results, Map, Filters, Card
   panel/       ControlPanel — панель модератора
   styles/      tokens.css (токены Циана), app.css
@@ -30,7 +32,7 @@ src/
 3. Новый экран — в `src/screens/` и в `SCREENS` в `App.tsx`, тип — в `ScreenId`.
 
 ## Как добавить бренд-направление
-1. Запись в `src/brand/brands.ts`: `family`, `tone`, `chip`, `badge`, `question`.
+1. Запись в `src/brand/brands.ts`: `family`, `tone`, `chip`, `badge`, `question`. Интенсивность задаёт `look()` в `src/brand/look.ts` — если нужен особый вид на какой-то громкости, правьте там и тест `look.test.ts`.
 2. Если нужен новый вид чипса/бейджа — ветка в `ThemeChip` / `ProofBadge` (`src/components/ThemeUI.tsx`) и стили в `app.css` (раздел «темы»).
 
 ## Правила продукта (не нарушать)
@@ -49,7 +51,7 @@ src/
 - Тон названий: нейтральный (`name`) и неформальный (`informal`) — тестируем отдельно. Сленг не форсим.
 
 ## Данные
-Всё условное: объявления, расстояния, счётчики. Фото — SVG-заглушки (`Art.tsx`). Реальные данные не подключать без согласования.
+Всё условное: объявления, расстояния, счётчики, координаты. Фото интерьеров — из прототипа «Совместные поиски» (`public/photos`). Реальные данные не подключать без согласования.
 
 ## Контекст
 Ресерч, гипотезы H1–H13, итоги ФГ и брейншторма — в проекте Claude «Тематические подборки для молодежи»,
