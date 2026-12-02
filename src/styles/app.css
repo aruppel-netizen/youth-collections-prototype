@@ -188,16 +188,6 @@ svg.i { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-li
 .dback { position: absolute; left: 12px; top: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0, 0, 0, .15); }
 .dbody { padding: 14px 16px 120px; }
 .sm { font-size: 13px; }
-.why { margin-top: 16px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--tc) 30%, #fff); background: color-mix(in srgb, var(--tc) 6%, #fff); padding: 14px; }
-.why.brand-sticker { background: var(--tc); color: #fff; border: 0; }
-.why.brand-sticker .sm { color: rgba(255, 255, 255, .85); }
-.why.brand-sticker .wrow { border-top-color: rgba(255, 255, 255, .25); }
-.why.neutral { --tc: #8a93a8; }
-.why h3 { margin: 0 0 4px; font-size: 17px; }
-.why .sm { color: #5f6b85; margin: 0 0 10px; }
-.wrow { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid color-mix(in srgb, var(--tc) 18%, #fff); font-size: 14px; }
-.wrow .tmark { border-radius: 8px; }
-.wrow b { margin-left: auto; white-space: nowrap; }
 .strip { height: 110px; border-radius: 12px; overflow: hidden; margin-top: 10px; }
 .strip svg { width: 100%; height: 100%; display: block; }
 .also { margin-top: 14px; font-size: 14px; color: #5f6b85; }
