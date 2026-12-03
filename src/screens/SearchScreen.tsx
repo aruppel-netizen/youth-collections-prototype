@@ -1,10 +1,10 @@
 /**
- * Поиск по прод-макету (158:17227). Концепт A: один типс «Подборка по вайбу» — только для «Снять надолго».
- * Типс ведёт в отдельную выдачу-подборку (VibeScreen) со своей ссылкой; обычный поиск и выдача не меняются.
- * Образный запрос («у парка») сразу выбирает вайб подборки.
+ * Поиск по прод-макету (158:17227). Концепт A: один типс «Подборки по вайбу» в ряду типсов — только для «Снять надолго».
+ * Тап → ряд типсов превращается в вайбы → тап по вайбу → отдельная выдача-подборка (VibeScreen) со своей ссылкой.
+ * Обычный поиск и выдача не меняются. Образный запрос («у парка») подсвечивает подходящий вайб.
  */
 import { useEffect, useRef, useState } from 'react'
-import { FREE_TEXT, THEMES, type ThemeId } from '../data/themes'
+import { FREE_TEXT, THEMES, THEME_ORDER, type ThemeId } from '../data/themes'
 import { COVER } from '../data/collections'
 import { HISTORY, PLACES, PLACE_GEN } from '../data/listings'
 import { themeName } from '../brand/brands'
@@ -15,6 +15,7 @@ const DEALS = ['Купить', 'Снять надолго', 'Снять посу
 export function SearchScreen() {
   const { s, d, isOn, hint, tone } = useStore()
   const [deal, setDeal] = useState<(typeof DEALS)[number]>('Снять надолго')
+  const [vibeOpen, setVibeOpen] = useState(false)
   const ref = useRef<HTMLInputElement>(null)
   useEffect(() => ref.current?.focus(), [])
   const q = s.query.trim()
@@ -36,15 +37,29 @@ export function SearchScreen() {
         </label>
         <button className="pse-go" aria-label="Найти" onClick={() => go()}><img src="./prod/search16-white.svg" width={16} height={16} alt="" /></button>
       </div>
-      {!q && <div className="pse-chips">{DEALS.map((x) => <button key={x} aria-pressed={deal === x} onClick={() => setDeal(x)}>{x}</button>)}</div>}
-      {/* A: один типс и только в аренде надолго — другие сегменты его не видят */}
-      {isOn('A') && deal === 'Снять надолго' && (
-        <button type="button" className={`pse-vibe${hint('A')}`} onClick={() => d({ type: 'openVibe', place: places[0], theme: free[0] })}>
-          <span className="pse-vibe-stack" aria-hidden="true">{(['life', 'park', 'water'] as ThemeId[]).map((t) => <i key={t} style={{ backgroundImage: `url(${COVER[t]})` }} />)}</span>
-          <span className="tx">{free[0] ? `Подборка «${themeName(THEMES[free[0]], tone)}»` : 'Подборка по вайбу'}{places[0] && ` у ${PLACE_GEN[places[0]]}`}<small>Квартиры по образу жизни · можно поделиться</small></span>
-          <img src="./prod/chevron-right16.svg" width={16} height={16} alt="" />
-        </button>
-      )}
+      {/* Ряд типсов. A: + один типс «Подборки по вайбу», только в «Снять надолго» — другие сегменты его не видят.
+          Тап по типсу → ряд превращается в вайбы → тап по вайбу → отдельная выдача-подборка, которой можно поделиться. */}
+      {(!q || isOn('A')) && (vibeOpen ? (
+        <div className="pse-chips vibes" aria-label="Выберите вайб">
+          <button className="vback" aria-label="Назад к типсам" onClick={() => setVibeOpen(false)}>‹</button>
+          {THEME_ORDER.map((t) => (
+            <button key={t} className={`vchip${t === free[0] ? ' sug' : ''}`} style={{ ['--tc' as string]: THEMES[t].color }} onClick={() => d({ type: 'openVibe', place: places[0], theme: t })}>
+              <i style={{ backgroundImage: `url(${COVER[t]})` }} aria-hidden="true" />{themeName(THEMES[t], tone)}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="pse-chips">
+          {!q && DEALS.map((x) => <button key={x} aria-pressed={deal === x} onClick={() => setDeal(x)}>{x}</button>)}
+          {isOn('A') && deal === 'Снять надолго' && (
+            <button className={`vtip${hint('A')}`} onClick={() => setVibeOpen(true)}>
+              <span className="vtip-stack" aria-hidden="true">{(['life', 'park', 'water'] as ThemeId[]).map((t) => <i key={t} style={{ backgroundImage: `url(${COVER[t]})` }} />)}</span>
+              Подборки по вайбу
+            </button>
+          )}
+        </div>
+      ))}
+      {isOn('A') && vibeOpen && <p className="pse-vcap">Выберите вайб — откроем подборку квартир{places[0] ? ` у ${PLACE_GEN[places[0]]}` : ''}. Ей можно поделиться, обычный поиск не меняется.</p>}
 
       {!q && HISTORY.map(([i, t]) => (
         <button key={t} className="pse-row" onClick={() => d({ type: 'query', value: t })}>

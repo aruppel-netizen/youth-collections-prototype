@@ -50,6 +50,7 @@ export function ControlPanel() {
             }}>Сымитировать сигнал</button>
           </div>
         )}
+        {c.flow && <ol className="flow">{c.flow.map((x) => <li key={x}>{x}</li>)}</ol>}
         <p className="ns"><b>Северная звезда</b>{NORTH_STAR}</p>
         <dl className="info">
           <dt>Верим</dt><dd>{c.believe}</dd>
