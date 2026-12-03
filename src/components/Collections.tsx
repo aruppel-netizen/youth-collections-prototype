@@ -46,45 +46,56 @@ const Stack = ({ ids, small = false }: { ids: ThemeId[]; small?: boolean }) => (
   </span>
 )
 
-/** U — вход под фильтрами. Скрывается, когда тема выбрана: она уже в ряду фильтров */
-export function CollectionsEntry() {
+/**
+ * U — вход под фильтрами (макет «Штормим»: 1, 2, «тег в фильтрах»).
+ * До выбора — «По образу жизни · Выбрать ›» (макет «2»); после — «Подборка по образу жизни ›» (макет «1»), выбранное — тегом в фильтрах.
+ * При скролле вход плавно сворачивается (заметка в макете: «а то будет постоянно бесить»), а в ряду фильтров появляется чипс.
+ */
+export function CollectionsEntry({ collapsed }: { collapsed: boolean }) {
   const { s, d, hint } = useStore()
-  if (s.themes.length) return null
+  const picked = s.themes.length > 0
   return (
-    <button type="button" className={`centry${hint('U')}`} onClick={() => d({ type: 'sheet', id: 'collections' })}>
-      <Stack ids={['life', 'park', 'water']} />
-      <span className="centry-tx">Подборка<br />по образу жизни</span>
-      <img src="./prod/chevron-right16.svg" width={16} height={16} alt="" />
-    </button>
+    <div className={`centry-wrap${collapsed ? ' hide' : ''}`} aria-hidden={collapsed}>
+      <button type="button" tabIndex={collapsed ? -1 : 0} className={`centry${picked ? '' : ' pick'}${picked ? '' : hint('U')}`} onClick={() => d({ type: 'sheet', id: 'collections' })}>
+        <Stack ids={['life', 'park', 'water']} />
+        {picked
+          ? <><span className="centry-tx">Подборка<br />по образу жизни</span><img src="./prod/chevron-right16.svg" width={16} height={16} alt="" /></>
+          : <span className="centry-tx">По образу жизни<b>Выбрать <img src="./prod/chevron-right16.svg" width={12} height={12} alt="" /></b></span>}
+      </button>
+    </div>
   )
 }
 
-/** U свёрнутый — первый чипс в ряду фильтров: при скролле «Подборки», после выбора — темы с крестиком */
+/** U в ряду фильтров: выбранное — тег первым («Ближе к воде ×», макет «тег в фильтрах»); пролистали без выбора — чипс «По образу жизни» */
 export function CollectionsChip({ show }: { show: boolean }) {
   const { s, d, tone, look } = useStore()
   if (s.themes.length) {
     return <>{s.themes.map((t) => (
-      <span key={t} className={`rent-fchip theme-fchip cchip fill-${look.chipFill}`} style={{ ['--tc' as string]: THEMES[t].color }}>
-        <button type="button" onClick={() => d({ type: 'sheet', id: 'collections' })}><Stack ids={[t]} small /><span>{themeName(THEMES[t], tone)}</span></button>
-        <button type="button" className="x" aria-label={`Снять подборку ${themeName(THEMES[t], tone)}`} onClick={() => d({ type: 'removeTheme', id: t })}>×</button>
+      <span key={t} className={`rent-fchip theme-fchip cchip vtag fill-${look.chipFill}`} style={{ ['--tc' as string]: THEMES[t].color }}>
+        <button type="button" onClick={() => d({ type: 'sheet', id: 'collections' })}><span>{themeName(THEMES[t], tone)}</span></button>
+        <button type="button" className="x" aria-label={`Снять ${themeName(THEMES[t], tone)}`} onClick={() => d({ type: 'removeTheme', id: t })}>×</button>
       </span>
     ))}</>
   }
   if (!show) return null
   return (
     <button type="button" className="rent-fchip cchip cchip-in" onClick={() => d({ type: 'sheet', id: 'collections' })}>
-      <Stack ids={['life', 'park', 'water']} small /><span>Подборки</span>
+      <Stack ids={['life', 'park', 'water']} small /><span>По образу жизни</span>
       <img src="./rent/chevron-down16.svg" width={16} height={16} alt="" />
     </button>
   )
 }
 
-/** Шторка U: выбор подборок фото-карточками в две колонки */
+/** Шторка U «Вайб района» (макет «выбрал»): текстовые чипсы со счётчиками, можно несколько */
 export function CollectionsPicker() {
-  const { s, d } = useStore()
+  const { s, d, tone } = useStore()
   return (
-    <div className="cgrid">
-      {THEME_ORDER.map((t) => <CollectionCard key={t} id={t} size="s" pressed={s.themes.includes(t)} onClick={() => d({ type: 'toggleTheme', id: t })} />)}
+    <div className="vpick">
+      {THEME_ORDER.map((t) => (
+        <button key={t} type="button" aria-pressed={s.themes.includes(t)} onClick={() => d({ type: 'toggleTheme', id: t })}>
+          {themeName(THEMES[t], tone)}<span>{THEMES[t].total}</span>
+        </button>
+      ))}
     </div>
   )
 }

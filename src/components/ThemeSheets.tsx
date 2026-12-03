@@ -66,8 +66,8 @@ export function ResultsSheet() {
       <div className="sheet rsheet" role="dialog" aria-label={s.sheet === 'sort' ? 'Сортировка' : s.sheet === 'collections' ? 'Подборки' : brand.family}>
         <div className="grab" />
         {s.sheet === 'collections' ? <>
-          <b className="sheet-title">Подборки по образу жизни</b>
-          <p className="sheet-sub">Поднимем подходящее выше, остальное не скроем. Можно выбрать несколько.</p>
+          <b className="sheet-title center">Вайб района</b>
+          <p className="sheet-sub center">Найдём подходящее для вас — поднимем выше, остальное не скроем</p>
           <CollectionsPicker />
         </> : s.sheet === 'themes' ? <>
           <b className="sheet-title">{brand.family}</b>
@@ -89,7 +89,7 @@ export function ResultsSheet() {
             </details>
           </>}
         </>}
-        <button type="button" className="fx-show" onClick={close}>{cta}</button>
+        <button type="button" className="fx-show" onClick={close}>{s.sheet === 'collections' ? `Показать ${rub(BROAD_TOTAL)} объявлений` : cta}</button>
       </div>
     </>
   )

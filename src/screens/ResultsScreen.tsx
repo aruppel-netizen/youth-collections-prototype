@@ -34,13 +34,13 @@ export function ResultsScreen() {
 
   return (
     <>
-      <div className="screen" onScroll={isOn('U') ? (e) => setScrolled(e.currentTarget.scrollTop > 120) : undefined}>
+      <div className="screen" onScroll={isOn('U') ? (e) => { const top = e.currentTarget.scrollTop; setScrolled((v) => (top > 60 ? true : top < 8 ? false : v)) } : undefined}>
         <ProdHeader title={`Снять · ${place}${empty ? ' · студия у парка до 35 тыс.' : ''}`}
           chips={[['Снять', true], ['Студия, 1-комн.', true], [empty ? 'до 35 000 ₽' : 'до 75 000 ₽', true], [`м. ${place}`, true], ['Площадь', false], ['Этаж', false], ['До метро', false]]}
           lead={isOn('R1') && !empty ? <LifeHeaderChips /> : isOn('U') && !empty ? <CollectionsChip show={scrolled} /> : undefined}
           onSearch={() => d({ type: 'nav', screen: 'search' })} onFilters={() => d({ type: 'nav', screen: 'filters' })} filtersHint={hint('D')} />
         <div className="pcount"><span>{empty ? '0 объявлений' : `${rub(BROAD_TOTAL)} объявлений`}</span>{isOn('R2') && !empty && <SortButton />}</div>
-        {isOn('U') && !empty && <CollectionsEntry />}
+        {isOn('U') && !empty && <CollectionsEntry collapsed={scrolled} />}
 
         {active.length > 0 && !empty && (
           <div className="fitline">
