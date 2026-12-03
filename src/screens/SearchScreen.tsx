@@ -11,11 +11,18 @@ import { themeName } from '../brand/brands'
 import { useStore } from '../state/store'
 
 const DEALS = ['Купить', 'Снять надолго', 'Снять посуточно'] as const
+/** Обычные типсы-уточнения по типу сделки (условные) */
+const TIPS: Record<(typeof DEALS)[number], string[]> = {
+  'Купить': ['Новостройки', 'Вторичка', 'В ипотеку'],
+  'Снять надолго': ['Студия', '1-комн.', 'До 50 000 ₽', 'Без комиссии'],
+  'Снять посуточно': ['На выходные', 'С питомцем', 'Рядом с центром'],
+}
 
 export function SearchScreen() {
   const { s, d, isOn, hint, tone } = useStore()
   const [deal, setDeal] = useState<(typeof DEALS)[number]>('Снять надолго')
   const [vibeOpen, setVibeOpen] = useState(false)
+  const showVibe = isOn('A') && deal === 'Снять надолго'
   const ref = useRef<HTMLInputElement>(null)
   useEffect(() => ref.current?.focus(), [])
   const q = s.query.trim()
@@ -37,28 +44,34 @@ export function SearchScreen() {
         </label>
         <button className="pse-go" aria-label="Найти" onClick={() => go()}><img src="./prod/search16-white.svg" width={16} height={16} alt="" /></button>
       </div>
-      {/* Ряд типсов. A: + один типс «Подборки по вайбу», только в «Снять надолго» — другие сегменты его не видят.
-          Тап по типсу → ряд превращается в вайбы → тап по вайбу → отдельная выдача-подборка, которой можно поделиться. */}
-      {(!q || isOn('A')) && (vibeOpen ? (
-        <div className="pse-chips vibes" aria-label="Выберите вайб">
-          <button className="vback" aria-label="Назад к типсам" onClick={() => setVibeOpen(false)}>‹</button>
+      {/* Тип сделки — сегмент-контрол: это режим поиска, а не типс */}
+      {!q && (
+        <div className="pse-seg" role="radiogroup" aria-label="Тип сделки">
+          {DEALS.map((x) => <button key={x} role="radio" aria-checked={deal === x} onClick={() => { setDeal(x); setVibeOpen(false) }}>{x === 'Снять посуточно' ? 'Посуточно' : x}</button>)}
+        </div>
+      )}
+      {/* Ряд типсов-уточнений. A: первым — «Подборки по вайбу», только в аренде надолго (другие сегменты его не видят).
+          Тап → ряд превращается в вайбы → тап по вайбу → отдельная выдача-подборка, которой можно поделиться. */}
+      {vibeOpen ? (
+        <div className="pse-tiprow vibes" aria-label="Выберите вайб">
+          <button className="vback" aria-label="Назад к типсам" onClick={() => setVibeOpen(false)}><img src="./prod/arrow-left24.svg" width={16} height={16} alt="" /></button>
           {THEME_ORDER.map((t) => (
             <button key={t} className={`vchip${t === free[0] ? ' sug' : ''}`} style={{ ['--tc' as string]: THEMES[t].color }} onClick={() => d({ type: 'openVibe', place: places[0], theme: t })}>
               <i style={{ backgroundImage: `url(${COVER[t]})` }} aria-hidden="true" />{themeName(THEMES[t], tone)}
             </button>
           ))}
         </div>
-      ) : (
-        <div className="pse-chips">
-          {!q && DEALS.map((x) => <button key={x} aria-pressed={deal === x} onClick={() => setDeal(x)}>{x}</button>)}
-          {isOn('A') && deal === 'Снять надолго' && (
+      ) : (showVibe || !q) && (
+        <div className="pse-tiprow" aria-label="Типсы">
+          {showVibe && (
             <button className={`vtip${hint('A')}`} onClick={() => setVibeOpen(true)}>
               <span className="vtip-stack" aria-hidden="true">{(['life', 'park', 'water'] as ThemeId[]).map((t) => <i key={t} style={{ backgroundImage: `url(${COVER[t]})` }} />)}</span>
               Подборки по вайбу
             </button>
           )}
+          {!q && TIPS[deal].map((x) => <button key={x} onClick={() => d({ type: 'query', value: x })}>{x}</button>)}
         </div>
-      ))}
+      )}
       {isOn('A') && vibeOpen && <p className="pse-vcap">Выберите вайб — откроем подборку квартир{places[0] ? ` у ${PLACE_GEN[places[0]]}` : ''}. Ей можно поделиться, обычный поиск не меняется.</p>}
 
       {!q && HISTORY.map(([i, t]) => (
