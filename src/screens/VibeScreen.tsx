@@ -26,7 +26,7 @@ export function VibeScreen() {
     <>
       <div className="screen vibe-scr" style={{ ['--tc' as string]: THEMES[t].color }}>
         <div className="pse-head vibe-head">
-          <button className="back" aria-label="Назад" onClick={() => d({ type: 'nav', screen: 'search' })}><img src="./prod/arrow-left24.svg" width={24} height={24} alt="" /></button>
+          <button className="back" aria-label="Назад" onClick={() => d({ type: 'nav', screen: s.vibeFrom })}><img src="./prod/arrow-left24.svg" width={24} height={24} alt="" /></button>
           <b>Подборка по вайбу</b>
           <button className="vshare-ico" aria-label="Поделиться подборкой" onClick={share}><Icon name="link" size={20} /></button>
         </div>

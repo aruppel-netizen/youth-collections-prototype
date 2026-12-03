@@ -40,6 +40,8 @@ export interface State {
   /** A: отдельная выдача-подборка по вайбу — своя тема, не смешивается с обычной выдачей */
   vibe: ThemeId
   vibePlace: string
+  /** Откуда открыли подборку — туда ведёт «Назад» */
+  vibeFrom: ScreenId
 }
 
 export type Action =
@@ -77,7 +79,7 @@ export type Action =
 const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v])
 
 export const fresh = (concept: ConceptId, brand: BrandId, hints = true, volume: Volume = 'mid', tone: ToneMode = 'auto'): State => ({
-  concept, brand, hints, volume, tone, sheet: null, sort: 'default', saved: [], dismissed: [], vibe: 'park', vibePlace: 'Савёловская', screen: CONCEPTS[concept].start, query: '', scenario: 'broad', themes: [],
+  concept, brand, hints, volume, tone, sheet: null, sort: 'default', saved: [], dismissed: [], vibe: 'park', vibePlace: 'Савёловская', vibeFrom: 'search', screen: CONCEPTS[concept].start, query: '', scenario: 'broad', themes: [],
   layers: [], layerSheet: false, pin: null, open: null, back: 'results', follow: [], filterThemes: [], seen: [], toast: null, push: null,
 })
 
@@ -118,7 +120,7 @@ export function reducer(s: State, a: Action): State {
     case 'sort': return { ...s, sort: a.id, themes: a.id === 'default' ? [] : s.themes }
     case 'save': return { ...s, saved: toggle(s.saved, a.id) }
     case 'dismiss': return { ...s, dismissed: [...new Set([...s.dismissed, a.id])] }
-    case 'openVibe': return { ...s, screen: 'vibe', vibe: a.theme ?? s.vibe, vibePlace: a.place ?? s.vibePlace, pin: null }
+    case 'openVibe': return { ...s, screen: 'vibe', vibe: a.theme ?? s.vibe, vibePlace: a.place ?? s.vibePlace, vibeFrom: s.screen === 'vibe' ? s.vibeFrom : s.screen, pin: null }
     case 'vibe': return { ...s, vibe: a.id }
     case 'openCollection': return { ...s, themes: [...a.ids], scenario: 'broad', screen: 'results', pin: null, layerSheet: false }
     case 'mapLayers': return { ...s, layers: a.ids, screen: 'map', pin: null, layerSheet: false }

@@ -9,31 +9,31 @@ import { THEMES, THEME_ORDER, type ThemeId } from '../data/themes'
 import { COVER, flatsLabel } from '../data/collections'
 import { themeName } from '../brand/brands'
 import { useStore } from '../state/store'
+import { PLACE_GEN } from '../data/listings'
 
-/** Фото-карточка подборки: обложка, градиент цветом темы, крупное название */
-export function CollectionCard({ id, pressed, onClick, size = 'm' }: { id: ThemeId; pressed: boolean; onClick: () => void; size?: 'm' | 's' }) {
-  const { tone } = useStore()
-  return (
-    <button type="button" className={`ccard ${size}`} aria-pressed={pressed} onClick={onClick}
-      style={{ ['--tc' as string]: THEMES[id].color, backgroundImage: `url(${COVER[id]})` }}>
-      <span className="ccard-n">{flatsLabel(id)}</span>
-      {pressed && <span className="ccard-on" aria-hidden="true">✓</span>}
-      <b>{themeName(THEMES[id], tone)}</b>
-    </button>
-  )
-}
-
-/** K — карусель «Подборки квартир» в ленте */
+/**
+ * K — карусель «Подборки квартир» в ленте.
+ * Карточка — не переключатель, а вход: тап открывает отдельную выдачу-подборку (как A) со своей ссылкой,
+ * там же «Поделиться». Обычная выдача под каруселью не меняется — «Назад» возвращает в неё.
+ */
 export function CollectionsInsert() {
-  const { s, d, hint } = useStore()
+  const { d, hint, tone, place } = useStore()
+  const at = PLACE_GEN[place] ?? place
   return (
-    <section className={`cins${s.themes.length ? '' : hint('K')}`} aria-label="Подборки квартир">
+    <section className={`cins${hint('K')}`} aria-label="Подборки квартир">
       <div className="cins-head">
-        <h3>Подборки квартир</h3>
-        <button type="button" onClick={() => d({ type: 'toast', text: 'Ссылка на подборку скопирована' })}>Поделиться</button>
+        <h3>Подборки у {at}</h3>
+        <p>Откроется отдельной выдачей — её можно отправить другу</p>
       </div>
       <div className="cins-row">
-        {THEME_ORDER.map((t) => <CollectionCard key={t} id={t} pressed={s.themes.includes(t)} onClick={() => d({ type: 'toggleTheme', id: t })} />)}
+        {THEME_ORDER.map((t) => (
+          <button key={t} type="button" className="ccard m go" style={{ ['--tc' as string]: THEMES[t].color, backgroundImage: `url(${COVER[t]})` }}
+            onClick={() => d({ type: 'openVibe', place, theme: t })}>
+            <span className="ccard-n">{flatsLabel(t)}</span>
+            <b>{themeName(THEMES[t], tone)}</b>
+            <span className="ccard-go">Открыть<img src="./prod/chevron-right16.svg" width={12} height={12} alt="" /></span>
+          </button>
+        ))}
       </div>
     </section>
   )

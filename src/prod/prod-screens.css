@@ -195,7 +195,11 @@
 .cins { margin: 8px 0; padding: 16px 0 20px; background: #f3f5fa; border-radius: 24px; }
 .cins-head { display: flex; align-items: center; justify-content: space-between; padding: 0 20px 12px; }
 .cins-head h3 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -.3px; color: #0d162e; }
-.cins-head button { border: 0; background: none; padding: 0; color: #0468ff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.cins-head { display: block; }
+.cins-head p { margin: 2px 0 0; font-size: 14px; line-height: 20px; color: #6f7480; }
+.ccard.go b { margin-bottom: 8px; }
+.ccard-go { display: inline-flex; align-items: center; gap: 2px; align-self: flex-start; padding: 5px 8px 5px 10px; border-radius: 10px; background: #fff; color: #0d162e; font-size: 13px; font-weight: 600; line-height: 16px; white-space: nowrap; }
+.ccard.go:active { transform: scale(.98); }
 .cins-row { display: flex; gap: 8px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
 .cins-row::-webkit-scrollbar { display: none; }
 
