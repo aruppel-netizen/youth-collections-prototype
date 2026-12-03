@@ -153,6 +153,17 @@
 .radio { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid #f0f2f6; background: none; font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
 .radio .dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #c9d1e5; flex: none; }
 .radio[aria-pressed='true'] .dot { border: 6px solid #0468ff; }
+.slife { margin: 4px 0 8px; padding: 0 12px 12px; border-radius: 16px; background: #f3f5fa; }
+.slife .radio { border-bottom: 0; padding: 14px 0 10px; }
+.slife-t { display: flex; flex-direction: column; flex: 1; font-weight: 600; }
+.slife-t small { font-size: 13px; font-weight: 400; color: #6f7888; margin-top: 1px; }
+.stags { display: flex; flex-wrap: wrap; gap: 6px; }
+.stag { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px #dde1ea; font: inherit; font-size: 14px; color: #0d162e; cursor: pointer; }
+.stag i { width: 8px; height: 8px; border-radius: 50%; background: var(--tc); flex: none; }
+.stag small { font-size: 13px; color: #8a93a3; }
+.stag[aria-pressed='true'] { background: color-mix(in srgb, var(--tc) 12%, #fff); box-shadow: inset 0 0 0 1.5px var(--tc); font-weight: 600; }
+.stag[aria-pressed='true'] i { width: 14px; height: 14px; background: var(--tc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
+.slife .howsort { margin: 10px 0 0; }
 .howsort { margin: 0 0 12px; font-size: 14px; color: #6f7888; }
 .howsort summary { color: #0468ff; font-weight: 700; cursor: pointer; }
 .howsort p { margin: 6px 0 0; }

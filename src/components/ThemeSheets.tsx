@@ -14,6 +14,34 @@ import { CollectionsPicker } from './Collections'
 const rub = (n: number) => n.toLocaleString('ru-RU')
 const fitOf = (ids: ThemeId[]) => ids.reduce((a, t) => a + THEMES[t].total, 0)
 
+/**
+ * R2: «По образу жизни» — первым пунктом и блоком: радио + теги тем со счётчиками всегда на виду,
+ * чтобы было понятно, что значит сортировка. Тап по тегу сам включает сортировку; выбранный тег — цветом темы с ✓.
+ */
+function SortLife() {
+  const { s, d, tone } = useStore()
+  const on = s.sort === 'life'
+  const pick = (t: ThemeId) => { if (!on) d({ type: 'sort', id: 'life' }); d({ type: 'toggleTheme', id: t }) }
+  return (
+    <div className={`slife${on ? ' on' : ''}`}>
+      <button type="button" className="radio" aria-pressed={on} onClick={() => d({ type: 'sort', id: 'life' })}>
+        <span className="dot" /><span className="slife-t">По образу жизни<small>Подходящее первым, остальное ниже</small></span><span className="new">Новое</span>
+      </button>
+      <div className="stags" role="group" aria-label="Что важно рядом">
+        {THEME_ORDER.map((t) => (
+          <button key={t} type="button" className="stag" aria-pressed={on && s.themes.includes(t)} style={{ ['--tc' as string]: THEMES[t].color }} onClick={() => pick(t)}>
+            <i aria-hidden="true" />{themeName(THEMES[t], tone)}<small>{THEMES[t].total}</small>
+          </button>
+        ))}
+      </div>
+      {on && <details className="howsort">
+        <summary>Как сортируем</summary>
+        <p>Сначала объявления, рядом с которыми есть то, что вы выбрали: считаем по карте и описанию, расстояние — пешком. Остальные объявления по запросу идут ниже, ничего не скрываем.</p>
+      </details>}
+    </div>
+  )
+}
+
 /** R1: чипс в ряду фильтров шапки. Нет темы — «Образ жизни», есть — цветные чипсы тем с крестиком */
 export function LifeHeaderChips() {
   const { s, d, look, tone, hint } = useStore()
@@ -75,19 +103,13 @@ export function ResultsSheet() {
           <ThemePicker />
         </> : <>
           <b className="sheet-title">Сортировка</b>
-          {([['default', 'По умолчанию'], ['cheap', 'Сначала дешевле'], ['new', 'Сначала новые'], ['life', 'По образу жизни']] as const).map(([id, t]) => (
-            <button key={id} type="button" className="radio" aria-pressed={id === 'life' ? s.sort === 'life' : id === 'default' && s.sort === 'default'}
-              onClick={() => (id === 'life' || id === 'default') && d({ type: 'sort', id })}>
-              <span className="dot" />{t}{id === 'life' && <span className="new">Новое</span>}
+          <SortLife />
+          {([['default', 'По умолчанию'], ['cheap', 'Сначала дешевле'], ['new', 'Сначала новые']] as const).map(([id, t]) => (
+            <button key={id} type="button" className="radio" aria-pressed={id === 'default' && s.sort === 'default'}
+              onClick={() => id === 'default' && d({ type: 'sort', id })}>
+              <span className="dot" />{t}
             </button>
           ))}
-          {s.sort === 'life' && <>
-            <ThemePicker />
-            <details className="howsort">
-              <summary>Как сортируем</summary>
-              <p>Сначала объявления, рядом с которыми есть то, что вы выбрали: считаем по карте и описанию, расстояние — пешком. Остальные объявления по запросу идут ниже, ничего не скрываем.</p>
-            </details>
-          </>}
         </>}
         <button type="button" className="fx-show" onClick={close}>{s.sheet === 'collections' ? `Показать ${rub(BROAD_TOTAL)} объявлений` : cta}</button>
       </div>
