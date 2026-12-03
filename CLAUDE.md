@@ -12,7 +12,7 @@
 
 Экраны: search, results, map, filters, card, vibe.
 
-Ссылка на конкретный вариант: `?c=I&b=sticker&v=loud&t=neutral` (c — концепт `A|A2|D|U|K|C|R1|R2|I|I2|I3`, b — стиль бренда `base|sticker|stories`, v — громкость `quiet|mid|loud` (по умолчанию `mid`), t — тон `auto|neutral|informal`, `h` — шапка подборки `card|list|collage` (открытка, плейлист, коллаж), `hints=0` — без подсветки).
+Ссылка на конкретный вариант: `?c=I&b=sticker&v=loud&t=neutral` (c — концепт `A|A2|D|U|K|C|R1|R2|I|I2|I3`, b — стиль бренда `base|sticker|stories`, v — громкость `quiet|mid|loud` (по умолчанию `mid`), t — тон `auto|neutral|informal`, `hints=0` — без подсветки).
 
 ## Устройство
 ```

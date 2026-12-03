@@ -5,7 +5,6 @@ import { BRANDS, BRAND_ORDER, themeName } from '../brand/brands'
 import { TONES, TONE_NAME, VOLUMES, VOLUME_NAME } from '../brand/look'
 import { THEMES, THEME_ORDER } from '../data/themes'
 import { useStore } from '../state/store'
-import { VHEADS, VHEAD_NAME } from '../state/url'
 import { Icon } from '../components/Icon'
 import { ThemeMark } from '../components/ThemeUI'
 
@@ -49,11 +48,6 @@ export function ControlPanel() {
               d({ type: 'nav', screen: 'results' })
               setTimeout(() => document.querySelector('.tsig')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 120)
             }}>Сымитировать сигнал</button>
-          </div>
-        )}
-        {(c.id === 'A' || c.id === 'A2' || c.id === 'K') && (
-          <div className="pseg" role="group" aria-label="Шапка подборки"><span>Шапка подборки</span>
-            {VHEADS.map((v) => <button key={v} aria-pressed={s.vhead === v} onClick={() => d({ type: 'vhead', id: v })}>{VHEAD_NAME[v]}</button>)}
           </div>
         )}
         {c.flow && <ol className="flow">{c.flow.map((x) => <li key={x}>{x}</li>)}</ol>}

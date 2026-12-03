@@ -32,18 +32,17 @@ export function VibeScreen() {
   const photos = [...fit.map((l) => l.photo), COVER[t]].slice(0, 3)
   const proofs = [...new Set(fit.map((l) => l.themes[t]).filter(Boolean).map((x) => `${x!.what}${x!.dist ? ` — ${x!.dist}` : ''}`))].slice(0, 2)
   const icon = fit.map((l) => l.themes[t]?.icon).find(Boolean) ?? 'pin'
-  // Коллаж сворачивается в шапку при скролле
-  const [scrolled, setScrolled] = useState(false)
-  const onScroll = (e: React.UIEvent<HTMLDivElement>) => { const y = e.currentTarget.scrollTop; setScrolled((v) => (y > 230 ? true : y < 180 ? false : v)) }
-  const head = s.vhead === 'collage' && scrolled
+  // Открытка уехала при скролле — в шапке название темы и «Поделиться»
+  const [head, setHead] = useState(false)
+  const onScroll = (e: React.UIEvent<HTMLDivElement>) => { const y = e.currentTarget.scrollTop; setHead((v) => (y > 300 ? true : y < 250 ? false : v)) }
 
   return (
     <>
-      <div className={`screen vibe-scr vmode-${s.vhead}`} style={{ ['--tc' as string]: THEMES[t].color }} onScroll={onScroll}>
+      <div className="screen vibe-scr" style={{ ['--tc' as string]: THEMES[t].color }} onScroll={onScroll}>
         <div className="pse-head vibe-head">
           <button className="back" aria-label="Назад" onClick={() => d({ type: 'nav', screen: s.vibeFrom })}><img src="./prod/arrow-left24.svg" width={24} height={24} alt="" /></button>
           <b>{head ? name : 'Подборка по вайбу'}</b>
-          {(s.vhead !== 'card' || head) && <button className="vshare-ico" aria-label="Поделиться подборкой" onClick={share}><Icon name="link" size={20} /></button>}
+          {head && <button className="vshare-ico" aria-label="Поделиться подборкой" onClick={share}><Icon name="link" size={20} /></button>}
         </div>
 
         <div className="vtabs" role="tablist" aria-label="Вайб">
@@ -54,7 +53,6 @@ export function VibeScreen() {
           ))}
         </div>
 
-        {s.vhead === 'card' && <>
           {/* Открытка = шапка: то же, что получит друг (реф «Поделиться темой») */}
           <section className="vh-card">
             <span className="vh-pill"><ThemeMark id={t} size={28} />{name}</span>
@@ -68,31 +66,8 @@ export function VibeScreen() {
             {APPS.map(([a, l, c]) => <button key={a} type="button" aria-label={a} style={{ background: c }} onClick={() => send(a)}>{l}</button>)}
             <button type="button" aria-label="Ссылка" className="copy" onClick={share}><Icon name="link" size={18} /></button>
           </div>
-        </>}
 
-        {s.vhead === 'list' && <>
-          {/* Плейлист: обложка-стопка слева, цифры справа, «Поделиться» — главная кнопка */}
-          <section className="vh-list">
-            <span className="vh-cover" aria-hidden="true">{photos.map((src, i) => <i key={src} style={{ backgroundImage: `url(${src})`, zIndex: 3 - i }} />)}</span>
-            <div><small>Подборка</small><h2>{name}</h2><p>у {at} · {count}</p></div>
-          </section>
-          <div className="vh-acts">
-            <button type="button" className="vh-main" onClick={share}><Icon name="link" size={18} />Поделиться подборкой</button>
-            <button type="button" className="vh-save" aria-label="Сохранить подборку" onClick={() => d({ type: 'toast', text: 'Подборка сохранена в избранное', theme: t })}><Icon name="heart" size={20} /></button>
-          </div>
-          <div className="vh-proofs">{proofs.map((x) => <span key={x}><Icon name={icon} size={14} />{x}</span>)}</div>
-        </>}
 
-        {s.vhead === 'collage' && <>
-          {/* Коллаж: веер фото, заголовок на белом; при скролле сворачивается в шапку «Тема · 🔗» */}
-          <section className="vh-collage">
-            <div className="vh-fan" aria-hidden="true">{photos.map((src) => <i key={src} style={{ backgroundImage: `url(${src})` }} />)}</div>
-            <h2>{name}</h2>
-            <p>у {at} · {count}</p>
-            <div className="vh-proofs center">{proofs.map((x) => <span key={x}><Icon name={icon} size={14} />{x}</span>)}</div>
-            <button type="button" className="vh-out" onClick={share}><Icon name="link" size={18} />Поделиться</button>
-          </section>
-        </>}
 
         <p className="vh-cap">Подходящие у {at} — первыми · <button type="button" onClick={() => d({ type: 'toast', text: 'Отбираем по карте и описанию: что рядом и сколько идти пешком' })}>Как отбираем</button></p>
 

@@ -273,30 +273,6 @@
 .vh-send span { flex: 1; font-size: 15px; font-weight: 600; color: #0d162e; }
 .vh-send button { width: 40px; height: 40px; border: 0; border-radius: 50%; color: #fff; font: inherit; font-weight: 700; cursor: pointer; display: grid; place-items: center; }
 .vh-send .copy { background: #e6f0ff; color: #0468ff; }
-.vh-list { display: flex; gap: 14px; align-items: center; padding: 4px 16px 0; }
-.vh-cover { position: relative; flex: none; width: 104px; height: 104px; }
-.vh-cover i { position: absolute; inset: 0; border-radius: 16px; background: #dfe4ee center / cover; box-shadow: 0 0 0 2px #fff; }
-.vh-cover i:nth-child(2) { transform: translate(8px, -6px) rotate(6deg) scale(.92); }
-.vh-cover i:nth-child(3) { transform: translate(14px, -10px) rotate(11deg) scale(.86); }
-.vh-list small { font-size: 13px; color: var(--tc); font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
-.vh-list h2 { margin: 2px 0 4px; font-size: 24px; font-weight: 800; line-height: 26px; letter-spacing: -.5px; color: #0d162e; }
-.vh-list p { margin: 0; font-size: 14px; color: #697797; }
-.vh-acts { display: flex; gap: 8px; padding: 14px 16px 0; }
-.vh-main { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border: 0; border-radius: 10px; background: #0468ff; color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
-.vh-save { width: 44px; height: 44px; border: 0; border-radius: 10px; background: #e6f0ff; color: #0468ff; cursor: pointer; display: grid; place-items: center; }
-.vh-proofs { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px 0; }
-.vh-proofs.center { justify-content: center; padding: 10px 0 0; }
-.vh-proofs span { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 8px; background: color-mix(in srgb, var(--tc) 12%, #fff); color: #0d162e; font-size: 13px; }
-.vh-proofs span svg { color: var(--tc); }
-.vh-collage { padding: 8px 16px 0; text-align: center; }
-.vh-fan { position: relative; height: 150px; margin-bottom: 14px; }
-.vh-fan i { position: absolute; top: 10px; left: 50%; width: 112px; height: 136px; margin-left: -56px; border-radius: 18px; background: #dfe4ee center / cover; box-shadow: 0 6px 18px rgba(13,22,46,.18), 0 0 0 3px #fff; }
-.vh-fan i:nth-child(1) { transform: translateX(-78px) rotate(-10deg); }
-.vh-fan i:nth-child(2) { top: 0; z-index: 2; }
-.vh-fan i:nth-child(3) { transform: translateX(78px) rotate(10deg); }
-.vh-collage h2 { margin: 0; font-size: 28px; font-weight: 800; line-height: 30px; letter-spacing: -.8px; color: #0d162e; }
-.vh-collage > p { margin: 4px 0 0; font-size: 15px; color: #697797; }
-.vh-out { display: inline-flex; align-items: center; gap: 8px; height: 40px; margin-top: 14px; padding: 0 20px; border: 1.5px solid #0468ff; border-radius: 10px; background: #fff; color: #0468ff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .vh-cap { margin: 0; padding: 18px 20px 4px; font-size: 14px; color: #697797; }
 .vh-cap button { border: 0; padding: 0; background: none; color: #0468ff; font: inherit; cursor: pointer; }
 .vall { display: flex; align-items: center; gap: 12px; width: calc(100% - 32px); margin: 8px 16px 96px; padding: 14px 16px; border: 1px solid #e1e6f4; border-radius: 14px; background: #fff; font: inherit; text-align: left; cursor: pointer; }
