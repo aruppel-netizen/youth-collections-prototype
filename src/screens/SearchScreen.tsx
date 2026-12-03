@@ -1,14 +1,20 @@
-/** Поиск. Концепт A: при вводе места — темы «Жить у …»; при образном запросе — тема напрямую. */
-import { useEffect, useRef } from 'react'
-import { FREE_TEXT, THEMES, THEME_ORDER, type ThemeId } from '../data/themes'
+/**
+ * Поиск по прод-макету (158:17227). Концепт A: один типс «Подборка по вайбу» — только для «Снять надолго».
+ * Типс ведёт в отдельную выдачу-подборку (VibeScreen) со своей ссылкой; обычный поиск и выдача не меняются.
+ * Образный запрос («у парка») сразу выбирает вайб подборки.
+ */
+import { useEffect, useRef, useState } from 'react'
+import { FREE_TEXT, THEMES, type ThemeId } from '../data/themes'
+import { COVER } from '../data/collections'
 import { HISTORY, PLACES, PLACE_GEN } from '../data/listings'
 import { themeName } from '../brand/brands'
 import { useStore } from '../state/store'
-import { ThemeCover } from '../components/Art'
-import { Glyph, ThemeMark } from '../components/ThemeUI'
+
+const DEALS = ['Купить', 'Снять надолго', 'Снять посуточно'] as const
 
 export function SearchScreen() {
-  const { s, d, isOn, hint, brand, tone, look } = useStore()
+  const { s, d, isOn, hint, tone } = useStore()
+  const [deal, setDeal] = useState<(typeof DEALS)[number]>('Снять надолго')
   const ref = useRef<HTMLInputElement>(null)
   useEffect(() => ref.current?.focus(), [])
   const q = s.query.trim()
@@ -16,12 +22,6 @@ export function SearchScreen() {
   const places = q ? PLACES.filter((p) => p.toLowerCase().startsWith(ql.slice(0, Math.max(3, Math.min(ql.length, 5)))) || ql.includes(p.toLowerCase().slice(0, 5))) : []
   const free = q ? [...new Set(FREE_TEXT.filter(([re]) => re.test(q)).map(([, t]) => t))] : []
   const go = (place?: string, theme?: ThemeId) => d({ type: 'go', place, theme })
-  // Пиктограмма темы в подсказке: «тихо» — цветная иконка, «средне» — в кружке, «громко» — плашка цвета темы
-  const SugMark = ({ id }: { id: ThemeId }) => (look.chipFill === 'none'
-    ? <span className="sico"><Glyph id={id} fill="none" size={24} /></span>
-    : look.cover === 'full' ? <span className="scover"><ThemeCover id={id} /></span>
-    : <ThemeMark id={id} size={32} />)
-
   return (
     <div className="screen full">
       <div className="pse-head">
@@ -36,16 +36,14 @@ export function SearchScreen() {
         </label>
         <button className="pse-go" aria-label="Найти" onClick={() => go()}><img src="./prod/search16-white.svg" width={16} height={16} alt="" /></button>
       </div>
-      {!q && <div className="pse-chips">{['Купить', 'Снять надолго', 'Снять посуточно'].map((x) => <button key={x} onClick={() => d({ type: 'query', value: x === 'Снять надолго' ? 'Савёловская' : x })}>{x}</button>)}</div>}
-      {isOn('A') && (
-        <div className={`pse-tips${hint('A')}`} aria-label="Типсы по образу жизни">
-          {THEME_ORDER.map((t) => (
-            <button key={t} type="button" className={`pse-tip fill-${look.chipFill}`} style={{ ['--tc' as string]: THEMES[t].color }}
-              onClick={() => go(places[0], t)}>
-              <Glyph id={t} fill="none" size={18} />{places[0] ? `${places[0]} · ${themeName(THEMES[t], tone).toLowerCase()}` : themeName(THEMES[t], tone)}
-            </button>
-          ))}
-        </div>
+      {!q && <div className="pse-chips">{DEALS.map((x) => <button key={x} aria-pressed={deal === x} onClick={() => setDeal(x)}>{x}</button>)}</div>}
+      {/* A: один типс и только в аренде надолго — другие сегменты его не видят */}
+      {isOn('A') && deal === 'Снять надолго' && (
+        <button type="button" className={`pse-vibe${hint('A')}`} onClick={() => d({ type: 'openVibe', place: places[0], theme: free[0] })}>
+          <span className="pse-vibe-stack" aria-hidden="true">{(['life', 'park', 'water'] as ThemeId[]).map((t) => <i key={t} style={{ backgroundImage: `url(${COVER[t]})` }} />)}</span>
+          <span className="tx">{free[0] ? `Подборка «${themeName(THEMES[free[0]], tone)}»` : 'Подборка по вайбу'}{places[0] && ` у ${PLACE_GEN[places[0]]}`}<small>Квартиры по образу жизни · можно поделиться</small></span>
+          <img src="./prod/chevron-right16.svg" width={16} height={16} alt="" />
+        </button>
       )}
 
       {!q && HISTORY.map(([i, t]) => (
@@ -56,28 +54,7 @@ export function SearchScreen() {
 
       {places.map((p) => <button key={p} className="pse-row" onClick={() => go(p)}><span className="ico"><img src="./prod/metro-moscow16.svg" width={16} height={16} alt="" /></span><span className="tx">м. {p}<span className="sm">Метро · Москва</span></span></button>)}
 
-      {isOn('A') && places.length > 0 && <>
-        <div className="pse-group">{brand.family}: жить у {PLACE_GEN[places[0]]} <span className="new">Новое</span></div>
-        {(['park', 'near', 'life', 'study'] as ThemeId[]).map((t) => (
-          <button key={t} className={`pse-row tsug fill-${look.chipFill}`} onClick={() => go(places[0], t)} style={{ ['--tc' as string]: THEMES[t].color }}>
-            <SugMark id={t} />
-            <span>{places[0]} · {themeName(THEMES[t], tone).toLowerCase()}<span className="sm">{Math.round(THEMES[t].total / 4)} объявлений · аренда надолго</span></span>
-            {look.chipFill === 'solid' && <span className="ttag">тема</span>}
-          </button>
-        ))}
-      </>}
-
-      {isOn('A') && free.length > 0 && <>
-        <div className="pse-group">Похоже на образ жизни <span className="new">Новое</span></div>
-        {free.map((t) => (
-          <button key={t} className={`pse-row tsug fill-${look.chipFill}${hint('A')}`} onClick={() => go(undefined, t)} style={{ ['--tc' as string]: THEMES[t].color }}>
-            <SugMark id={t} />
-            <span>Тема «{themeName(THEMES[t], tone)}»<span className="sm">{THEMES[t].total} объявлений в Москве · остальное не скрываем</span></span>
-          </button>
-        ))}
-      </>}
-
-      {q && !places.length && !free.length && <button className="pse-row" onClick={() => go()}><span className="ico"><img src="./prod/search16-gray.svg" width={16} height={16} alt="" /></span><span className="tx">Искать «{q}»</span></button>}
+      {q && !places.length && <button className="pse-row" onClick={() => go()}><span className="ico"><img src="./prod/search16-gray.svg" width={16} height={16} alt="" /></span><span className="tx">Искать «{q}»</span></button>}
     </div>
   )
 }

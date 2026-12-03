@@ -31,12 +31,15 @@ export interface State {
   volume: Volume
   tone: ToneMode
   /** Открытая шторка выдачи: темы (R1), сортировка (R2) или подборки (U) */
-  sheet: 'themes' | 'sort' | 'collections' | null
+  sheet: 'themes' | 'sort' | 'collections' | 'shareCol' | null
   sort: 'default' | 'life'
   /** Сохранённые в избранное объявления (сигнал для I2) */
   saved: number[]
   /** Темы, на которые ответили «Не важно» */
   dismissed: ThemeId[]
+  /** A: отдельная выдача-подборка по вайбу — своя тема, не смешивается с обычной выдачей */
+  vibe: ThemeId
+  vibePlace: string
 }
 
 export type Action =
@@ -61,8 +64,10 @@ export type Action =
   | { type: 'hints'; on: boolean }
   | { type: 'volume'; id: Volume }
   | { type: 'tone'; id: ToneMode }
-  | { type: 'sheet'; id: 'themes' | 'sort' | 'collections' | null }
+  | { type: 'sheet'; id: 'themes' | 'sort' | 'collections' | 'shareCol' | null }
   | { type: 'openCollection'; ids: ThemeId[] }
+  | { type: 'openVibe'; place?: string; theme?: ThemeId }
+  | { type: 'vibe'; id: ThemeId }
   | { type: 'sort'; id: 'default' | 'life' }
   | { type: 'removeTheme'; id: ThemeId }
   | { type: 'save'; id: number }
@@ -72,7 +77,7 @@ export type Action =
 const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v])
 
 export const fresh = (concept: ConceptId, brand: BrandId, hints = true, volume: Volume = 'mid', tone: ToneMode = 'auto'): State => ({
-  concept, brand, hints, volume, tone, sheet: null, sort: 'default', saved: [], dismissed: [], screen: CONCEPTS[concept].start, query: '', scenario: 'broad', themes: [],
+  concept, brand, hints, volume, tone, sheet: null, sort: 'default', saved: [], dismissed: [], vibe: 'park', vibePlace: 'Савёловская', screen: CONCEPTS[concept].start, query: '', scenario: 'broad', themes: [],
   layers: [], layerSheet: false, pin: null, open: null, back: 'results', follow: [], filterThemes: [], seen: [], toast: null, push: null,
 })
 
@@ -113,6 +118,8 @@ export function reducer(s: State, a: Action): State {
     case 'sort': return { ...s, sort: a.id, themes: a.id === 'default' ? [] : s.themes }
     case 'save': return { ...s, saved: toggle(s.saved, a.id) }
     case 'dismiss': return { ...s, dismissed: [...new Set([...s.dismissed, a.id])] }
+    case 'openVibe': return { ...s, screen: 'vibe', vibe: a.theme ?? s.vibe, vibePlace: a.place ?? s.vibePlace, pin: null }
+    case 'vibe': return { ...s, vibe: a.id }
     case 'openCollection': return { ...s, themes: [...a.ids], scenario: 'broad', screen: 'results', pin: null, layerSheet: false }
     case 'mapLayers': return { ...s, layers: a.ids, screen: 'map', pin: null, layerSheet: false }
     case 'removeTheme': return { ...s, themes: s.themes.filter((t) => t !== a.id), filterThemes: s.filterThemes.filter((t) => t !== a.id) }

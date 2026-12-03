@@ -14,3 +14,7 @@ const flats = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? 'квартира
 
 /** «214 квартир» */
 export const flatsLabel = (id: ThemeId) => `${THEMES[id].total.toLocaleString('ru-RU')} ${flats(THEMES[id].total)}`
+
+const SLUG_PLACE: Record<string, string> = { 'Савёловская': 'savyolovskaya', 'Дмитровская': 'dmitrovskaya', 'Бутырская': 'butyrskaya', 'Марьина Роща': 'marina-roshcha', 'Тимирязевская': 'timiryazevskaya' }
+/** Ссылка на подборку: место + вайбы, без личных данных. Получатель видит ту же выдачу: подходящие первыми, остальное ниже */
+export const collectionLink = (place: string, ids: ThemeId[]) => `cian.ru/podborki/${SLUG_PLACE[place] ?? 'moskva'}/${ids.join('-')}`

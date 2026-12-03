@@ -56,7 +56,7 @@ function ThemePicker() {
 
 export function ResultsSheet() {
   const { s, d, brand } = useStore()
-  if (!s.sheet) return null
+  if (!s.sheet || s.sheet === 'shareCol') return null
   const close = () => d({ type: 'sheet', id: null })
   const fit = fitOf(s.themes)
   const cta = `Показать ${rub(BROAD_TOTAL)}${s.themes.length ? ` · ${rub(fit)} выше` : ''}`

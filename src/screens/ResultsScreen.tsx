@@ -11,6 +11,7 @@ import { Icon } from '../components/Icon'
 import { rub } from '../components/ListingCard'
 import { themesLabel } from '../components/ThemeUI'
 import { DistrictInsert, SignalInsert, ThemeInsert } from '../components/ThemeInsert'
+import { ShareCollectionSheet } from '../components/ShareCollection'
 import { CollectionsChip, CollectionsEntry, CollectionsInsert } from '../components/Collections'
 import { ProdHeader } from '../prod/ProdHeader'
 import { ProdSnippet } from '../prod/ProdSnippet'
@@ -48,7 +49,8 @@ export function ResultsScreen() {
 
         {active.length > 0 && !empty && (
           <div className="fitline">
-            <span>{rub(total)} подходят — показываем первыми</span>
+            <span>{rub(total)} подходят — первыми</span>
+            <button type="button" className="follow-link" onClick={() => d({ type: 'sheet', id: 'shareCol' })}><Icon name="link" size={14} />Поделиться</button>
             <button type="button" className="follow-link" aria-pressed={followed} onClick={onFollow}><Icon name={followed ? 'check' : 'bell'} size={14} />{followed ? 'Следите' : 'Следить'}</button>
           </div>
         )}
@@ -79,6 +81,7 @@ export function ResultsScreen() {
       <button className={`mapbtn${hint('C')}`} onClick={() => d({ type: 'nav', screen: 'map' })}><img src="./prod/map16.svg" width={16} height={16} alt="" />Карта</button>
       <TabBar />
       <ResultsSheet />
+      <ShareCollectionSheet ids={active} place={place} />
     </>
   )
 }
