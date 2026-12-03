@@ -1,5 +1,6 @@
 /**
- * Поиск по прод-макету (158:17227). Концепт A: один типс «Подборки по вайбу» в ряду типсов — только для «Снять надолго».
+ * Поиск по прод-макету (158:17227). A: после базовых типсов — типс «Подборки по вайбу», только для «Снять надолго».
+ * A2: та же подборка, но строкой-саджестом в подсказках (при пустом запросе — над историей, при вводе — под местами).
  * Тап → ряд типсов превращается в вайбы → тап по вайбу → отдельная выдача-подборка (VibeScreen) со своей ссылкой.
  * Обычный поиск и выдача не меняются. Образный запрос («у парка») подсвечивает подходящий вайб.
  */
@@ -11,12 +12,7 @@ import { themeName } from '../brand/brands'
 import { useStore } from '../state/store'
 
 const DEALS = ['Купить', 'Снять надолго', 'Снять посуточно'] as const
-/** Обычные типсы-уточнения по типу сделки (условные) */
-const TIPS: Record<(typeof DEALS)[number], string[]> = {
-  'Купить': ['Новостройки', 'Вторичка', 'В ипотеку'],
-  'Снять надолго': ['Студия', '1-комн.', 'До 50 000 ₽', 'Без комиссии'],
-  'Снять посуточно': ['На выходные', 'С питомцем', 'Рядом с центром'],
-}
+
 
 export function SearchScreen() {
   const { s, d, isOn, hint, tone } = useStore()
@@ -44,13 +40,8 @@ export function SearchScreen() {
         </label>
         <button className="pse-go" aria-label="Найти" onClick={() => go()}><img src="./prod/search16-white.svg" width={16} height={16} alt="" /></button>
       </div>
-      {/* Тип сделки — сегмент-контрол: это режим поиска, а не типс */}
-      {!q && (
-        <div className="pse-seg" role="radiogroup" aria-label="Тип сделки">
-          {DEALS.map((x) => <button key={x} role="radio" aria-checked={deal === x} onClick={() => { setDeal(x); setVibeOpen(false) }}>{x === 'Снять посуточно' ? 'Посуточно' : x}</button>)}
-        </div>
-      )}
-      {/* Ряд типсов-уточнений. A: первым — «Подборки по вайбу», только в аренде надолго (другие сегменты его не видят).
+      {/* Базовые типсы как в проде: «Купить / Снять надолго / Снять посуточно».
+          A: после них — типс «Подборки по вайбу», только в аренде надолго (другие сегменты его не видят).
           Тап → ряд превращается в вайбы → тап по вайбу → отдельная выдача-подборка, которой можно поделиться. */}
       {vibeOpen ? (
         <div className="pse-tiprow vibes" aria-label="Выберите вайб">
@@ -62,18 +53,28 @@ export function SearchScreen() {
           ))}
         </div>
       ) : (showVibe || !q) && (
-        <div className="pse-tiprow" aria-label="Типсы">
+        <div className="pse-chips">
+          {!q && DEALS.map((x) => <button key={x} aria-pressed={deal === x} onClick={() => setDeal(x)}>{x}</button>)}
           {showVibe && (
             <button className={`vtip${hint('A')}`} onClick={() => setVibeOpen(true)}>
               <span className="vtip-stack" aria-hidden="true">{(['life', 'park', 'water'] as ThemeId[]).map((t) => <i key={t} style={{ backgroundImage: `url(${COVER[t]})` }} />)}</span>
               Подборки по вайбу
             </button>
           )}
-          {!q && TIPS[deal].map((x) => <button key={x} onClick={() => d({ type: 'query', value: x })}>{x}</button>)}
         </div>
       )}
       {isOn('A') && vibeOpen && <p className="pse-vcap">Выберите вайб — откроем подборку квартир{places[0] ? ` у ${PLACE_GEN[places[0]]}` : ''}. Ей можно поделиться, обычный поиск не меняется.</p>}
 
+
+      {/* A2: подборка как саджест — одна строка в подсказках, только в аренде надолго */}
+      {isOn('A2') && !q && deal === 'Снять надолго' && (
+        <button className={`pse-row vsug${hint('A2')}`} onClick={() => d({ type: 'openVibe', place: places[0], theme: free[0] })}>
+          <span className="vsug-ico" aria-hidden="true">{(['life', 'park', 'water'] as ThemeId[]).map((t) => <i key={t} style={{ backgroundImage: `url(${COVER[t]})` }} />)}</span>
+          <span className="tx">{free[0] ? `Подборка «${themeName(THEMES[free[0]], tone)}»` : 'Подборки по вайбу'}{places[0] ? ` у ${PLACE_GEN[places[0]]}` : ''}
+            <span className="sm">Квартиры по образу жизни · можно поделиться</span></span>
+          <span className="new">Новое</span>
+        </button>
+      )}
       {!q && HISTORY.map(([i, t]) => (
         <button key={t} className="pse-row" onClick={() => d({ type: 'query', value: t })}>
           <span className="ico"><img src={i === 'clock' ? './prod/clock16.svg' : './prod/search16-gray.svg'} width={16} height={16} alt="" /></span><span className="tx">{t}</span>
@@ -82,6 +83,16 @@ export function SearchScreen() {
 
       {places.map((p) => <button key={p} className="pse-row" onClick={() => go(p)}><span className="ico"><img src="./prod/metro-moscow16.svg" width={16} height={16} alt="" /></span><span className="tx">м. {p}<span className="sm">Метро · Москва</span></span></button>)}
 
+
+      {/* A2: подборка как саджест — одна строка в подсказках, только в аренде надолго */}
+      {isOn('A2') && !!q && deal === 'Снять надолго' && (
+        <button className={`pse-row vsug${hint('A2')}`} onClick={() => d({ type: 'openVibe', place: places[0], theme: free[0] })}>
+          <span className="vsug-ico" aria-hidden="true">{(['life', 'park', 'water'] as ThemeId[]).map((t) => <i key={t} style={{ backgroundImage: `url(${COVER[t]})` }} />)}</span>
+          <span className="tx">{free[0] ? `Подборка «${themeName(THEMES[free[0]], tone)}»` : 'Подборки по вайбу'}{places[0] ? ` у ${PLACE_GEN[places[0]]}` : ''}
+            <span className="sm">Квартиры по образу жизни · можно поделиться</span></span>
+          <span className="new">Новое</span>
+        </button>
+      )}
       {q && !places.length && <button className="pse-row" onClick={() => go()}><span className="ico"><img src="./prod/search16-gray.svg" width={16} height={16} alt="" /></span><span className="tx">Искать «{q}»</span></button>}
     </div>
   )
