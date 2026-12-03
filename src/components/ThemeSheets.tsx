@@ -29,8 +29,8 @@ function SortLife() {
       </button>
       <div className="stags" role="group" aria-label="Что важно рядом">
         {THEME_ORDER.map((t) => (
-          <button key={t} type="button" className="stag" aria-pressed={on && s.themes.includes(t)} style={{ ['--tc' as string]: THEMES[t].color }} onClick={() => pick(t)}>
-            <i aria-hidden="true" />{themeName(THEMES[t], tone)}<small>{THEMES[t].total}</small>
+          <button key={t} type="button" className="stag" aria-pressed={on && s.themes.includes(t)} onClick={() => pick(t)}>
+            {themeName(THEMES[t], tone)}<small>{THEMES[t].total}</small>
           </button>
         ))}
       </div>
@@ -64,8 +64,8 @@ export function LifeHeaderChips() {
 
 /** R2: кнопка сортировки справа от счётчика */
 export function SortButton() {
-  const { s, d, tone, hint } = useStore()
-  const label = s.sort === 'life' ? (s.themes.length ? `По образу жизни · ${themeName(THEMES[s.themes[0]], tone)}${s.themes.length > 1 ? ` +${s.themes.length - 1}` : ''}` : 'По образу жизни') : 'По умолчанию'
+  const { s, d, hint } = useStore()
+  const label = s.sort === 'life' ? 'По образу жизни' : 'По умолчанию'
   return (
     <button type="button" className={`sortbtn${hint('R2')}`} onClick={() => d({ type: 'sheet', id: 'sort' })}>
       <Icon name="list" size={16} /><span>{label}</span>

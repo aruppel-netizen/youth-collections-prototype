@@ -8,7 +8,7 @@ import { THEMES, THEME_ORDER } from '../data/themes'
 import { BROAD_TOTAL } from '../data/listings'
 import { useStore } from '../state/store'
 import { rub } from '../components/ListingCard'
-import { Glyph, ThemeChip } from '../components/ThemeUI'
+import { Glyph } from '../components/ThemeUI'
 import { themeName } from '../brand/brands'
 
 /** Группа чипсов по прод-макету фильтров (Chip 158:182): одиночный или мультивыбор, внешний вид — DS Циана */
@@ -31,8 +31,9 @@ export function FiltersScreen() {
         <img className="fx-life-chev" src="./prod/chevron-down16.svg" width={16} height={16} alt="" />
       </button>
       {open && (
-        <div className={`tchips wrap${brand.chip === 'story' ? ' stories' : ''}`}>
-          {THEME_ORDER.map((t) => <ThemeChip key={t} id={t} pressed={F.includes(t)} onClick={() => d({ type: 'toggleFilterTheme', id: t })} />)}
+        // Обычные чипсы фильтров, как «Тип недвижимости»: цвет темы остаётся только в полоске применённых
+        <div className="fx-chips">
+          {THEME_ORDER.map((t) => <button key={t} type="button" aria-pressed={F.includes(t)} onClick={() => d({ type: 'toggleFilterTheme', id: t })}>{themeName(THEMES[t], tone)}</button>)}
         </div>
       )}
     </section>

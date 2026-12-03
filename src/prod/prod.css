@@ -81,7 +81,7 @@
 .fx-range label { flex: 1; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border: 1px solid #c9d1e5; border-radius: 8px; color: #6f7888; font-size: 15px; }
 .fx-range input { flex: 1; min-width: 0; border: 0; outline: none; font: inherit; color: #152242; }
 .fx-range span { color: #6f7888; }
-.fx-life { background: #fafbfd; }
+.fx-life { background: #fff; }
 .fx-cap { margin: -4px 0 10px; font-size: 14px; color: #6f7888; }
 .fx-life .tchips.wrap { padding: 0; }
 .fx-row { display: flex; align-items: center; gap: 10px; font-size: 15px; }
@@ -157,12 +157,10 @@
 .slife .radio { border-bottom: 0; padding: 14px 0 10px; }
 .slife-t { display: flex; flex-direction: column; flex: 1; font-weight: 600; }
 .slife-t small { font-size: 13px; font-weight: 400; color: #6f7888; margin-top: 1px; }
-.stags { display: flex; flex-wrap: wrap; gap: 6px; }
-.stag { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px #dde1ea; font: inherit; font-size: 14px; color: #0d162e; cursor: pointer; }
-.stag i { width: 8px; height: 8px; border-radius: 50%; background: var(--tc); flex: none; }
+.stags { display: flex; flex-wrap: wrap; gap: 8px; }
+.stag { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 1px solid #c9d1e5; border-radius: 8px; background: #fff; font: inherit; font-size: 15px; color: #152242; cursor: pointer; }
 .stag small { font-size: 13px; color: #8a93a3; }
-.stag[aria-pressed='true'] { background: color-mix(in srgb, var(--tc) 12%, #fff); box-shadow: inset 0 0 0 1.5px var(--tc); font-weight: 600; }
-.stag[aria-pressed='true'] i { width: 14px; height: 14px; background: var(--tc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
+.stag[aria-pressed='true'] { background: #e6f0ff; border-color: #68a4ff; }
 .slife .howsort { margin: 10px 0 0; }
 .howsort { margin: 0 0 12px; font-size: 14px; color: #6f7888; }
 .howsort summary { color: #0468ff; font-weight: 700; cursor: pointer; }
@@ -177,7 +175,7 @@
 .fx-life-t small { font-size: 13px; color: #6f7888; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fx-life-chev { transition: transform .2s; }
 .fx-life.open .fx-life-chev { transform: rotate(180deg); }
-.fx-life.open .tchips { margin-top: 12px; }
+.fx-life.open .fx-chips { margin-top: 12px; }
 
 /* D: тема в полоске применённых фильтров */
 .fx-applied { display: flex; gap: 6px; padding: 10px 16px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid #f0f2f6; }

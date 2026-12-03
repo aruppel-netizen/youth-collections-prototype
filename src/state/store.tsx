@@ -7,7 +7,7 @@ import type { ThemeId } from '../data/themes'
 import { THEMES } from '../data/themes'
 import { LISTINGS, PLACES, type Listing } from '../data/listings'
 import { look, resolveTone, type ToneMode, type Volume } from '../brand/look'
-import { parseParams } from './url'
+import { parseParams, type VHead } from './url'
 
 export interface State {
   concept: ConceptId
@@ -30,6 +30,7 @@ export interface State {
   hints: boolean
   volume: Volume
   tone: ToneMode
+  vhead: VHead
   /** Открытая шторка выдачи: темы (R1), сортировка (R2) или подборки (U) */
   sheet: 'themes' | 'sort' | 'collections' | 'shareCol' | null
   sort: 'default' | 'life'
@@ -66,6 +67,7 @@ export type Action =
   | { type: 'hints'; on: boolean }
   | { type: 'volume'; id: Volume }
   | { type: 'tone'; id: ToneMode }
+  | { type: 'vhead'; id: VHead }
   | { type: 'sheet'; id: 'themes' | 'sort' | 'collections' | 'shareCol' | null }
   | { type: 'openCollection'; ids: ThemeId[] }
   | { type: 'openVibe'; place?: string; theme?: ThemeId }
@@ -78,18 +80,18 @@ export type Action =
 
 const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v])
 
-export const fresh = (concept: ConceptId, brand: BrandId, hints = true, volume: Volume = 'mid', tone: ToneMode = 'auto'): State => ({
-  concept, brand, hints, volume, tone, sheet: null, sort: 'default', saved: [], dismissed: [], vibe: 'park', vibePlace: 'Савёловская', vibeFrom: 'search', screen: CONCEPTS[concept].start, query: '', scenario: 'broad', themes: [],
+export const fresh = (concept: ConceptId, brand: BrandId, hints = true, volume: Volume = 'mid', tone: ToneMode = 'auto', vhead: VHead = 'card'): State => ({
+  concept, brand, hints, volume, tone, vhead, sheet: null, sort: 'default', saved: [], dismissed: [], vibe: 'park', vibePlace: 'Савёловская', vibeFrom: 'search', screen: CONCEPTS[concept].start, query: '', scenario: 'broad', themes: [],
   layers: [], layerSheet: false, pin: null, open: null, back: 'results', follow: [], filterThemes: [], seen: [], toast: null, push: null,
 })
 
 export function reducer(s: State, a: Action): State {
   switch (a.type) {
-    case 'concept': return fresh(a.id, s.brand, s.hints, s.volume, s.tone)
+    case 'concept': return fresh(a.id, s.brand, s.hints, s.volume, s.tone, s.vhead)
     case 'brand': return { ...s, brand: a.id }
     case 'scenario': {
       const base = { ...s, pin: null, layerSheet: false, toast: null }
-      if (a.id === 'reset') return fresh(s.concept, s.brand, s.hints, s.volume, s.tone)
+      if (a.id === 'reset') return fresh(s.concept, s.brand, s.hints, s.volume, s.tone, s.vhead)
       if (a.id === 'search') return { ...base, screen: 'search', query: '' }
       if (a.id === 'broad') return { ...base, screen: 'results', scenario: 'broad', themes: [] }
       if (a.id === 'empty') return { ...base, screen: 'results', scenario: 'empty', themes: [] }
@@ -116,6 +118,7 @@ export function reducer(s: State, a: Action): State {
     case 'hints': return { ...s, hints: a.on }
     case 'volume': return { ...s, volume: a.id }
     case 'tone': return { ...s, tone: a.id }
+    case 'vhead': return { ...s, vhead: a.id }
     case 'sheet': return { ...s, sheet: a.id }
     case 'sort': return { ...s, sort: a.id, themes: a.id === 'default' ? [] : s.themes }
     case 'save': return { ...s, saved: toggle(s.saved, a.id) }
@@ -131,7 +134,7 @@ export function reducer(s: State, a: Action): State {
 /** Ссылка вида ?c=B&b=sticker открывает нужный концепт и бренд — удобно для UX-теста */
 function fromUrl(): State {
   const p = parseParams(location.search)
-  return fresh(p.concept, p.brand, p.hints, p.volume, p.tone)
+  return fresh(p.concept, p.brand, p.hints, p.volume, p.tone, p.vhead)
 }
 
 const Ctx = createContext<{ s: State; d: React.Dispatch<Action> } | null>(null)
@@ -140,9 +143,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [s, d] = useReducer(reducer, undefined, fromUrl)
   useEffect(() => {
     const p = new URLSearchParams(location.search)
-    p.set('c', s.concept); p.set('b', s.brand); p.set('v', s.volume); p.set('t', s.tone)
+    p.set('c', s.concept); p.set('b', s.brand); p.set('v', s.volume); p.set('t', s.tone); p.set('h', s.vhead)
     history.replaceState(null, '', `?${p}`)
-  }, [s.concept, s.brand, s.volume, s.tone])
+  }, [s.concept, s.brand, s.volume, s.tone, s.vhead])
   useEffect(() => {
     if (!s.toast) return
     const t = setTimeout(() => d({ type: 'toast', text: null }), 2600)
