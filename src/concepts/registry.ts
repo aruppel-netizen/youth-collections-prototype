@@ -92,4 +92,5 @@ export const conceptOn = (current: ConceptId, c: ConceptId) => current === c
 /** Точки входа для ревью (итог 02.12, вечер) */
 export const CONCEPT_ORDER: ConceptId[] = ['A', 'A2', 'D', 'U', 'K', 'C', 'R1', 'R2']
 /** Ещё варианты вставки в выдаче */
-export const EXTRA_ORDER: ConceptId[] = ['I', 'I2', 'I3']
+/** I2 (вставка по сигналу) отложен 03.12: пока непонятен. Код и ссылка ?c=I2 остаются, в панели не показываем */
+export const EXTRA_ORDER: ConceptId[] = ['I', 'I3']

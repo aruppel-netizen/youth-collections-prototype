@@ -11,7 +11,7 @@ it('каждый концепт включён только сам — скво�
 
 it('набор концептов: A, A2, D, U, K, C, R1, R2 и ещё вставки I, I2, I3; F2 влился в D', () => {
   expect(CONCEPT_ORDER).toEqual(['A', 'A2', 'D', 'U', 'K', 'C', 'R1', 'R2'])
-  expect(EXTRA_ORDER).toEqual(['I', 'I2', 'I3'])
+  expect(EXTRA_ORDER).toEqual(['I', 'I3'])
   expect(Object.keys(CONCEPTS).sort()).toEqual(['A', 'A2', 'C', 'D', 'I', 'I2', 'I3', 'K', 'R1', 'R2', 'U'])
 })
 
