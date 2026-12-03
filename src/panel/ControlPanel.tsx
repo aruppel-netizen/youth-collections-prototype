@@ -40,6 +40,16 @@ export function ControlPanel() {
       <h2>Ещё варианты вставки</h2>
       <div className="vars">{EXTRA_ORDER.map((id) => <VarBtn key={id} id={id} />)}</div>
       <div className="review">
+        {c.id === 'I2' && (
+          <div className="sigdemo">
+            <p>Вставка появляется только по сигналу: сохраните сердечком 2 объявления у парка (1-е и 3-е) — или нажмите кнопку.</p>
+            <button type="button" onClick={() => {
+              for (const id of [1, 3]) if (!s.saved.includes(id)) d({ type: 'save', id })
+              d({ type: 'nav', screen: 'results' })
+              setTimeout(() => document.querySelector('.tsig')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 120)
+            }}>Сымитировать сигнал</button>
+          </div>
+        )}
         <p className="ns"><b>Северная звезда</b>{NORTH_STAR}</p>
         <dl className="info">
           <dt>Верим</dt><dd>{c.believe}</dd>
