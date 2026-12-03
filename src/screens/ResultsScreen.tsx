@@ -1,6 +1,6 @@
 /**
  * Выдача на прод-оболочке. U — вход в подборки под фильтрами (сворачивается в чипс), K — карусель подборок после 4-го объявления,
- * I/I2/I3 — другие вставки; мягкое ранжирование, «Следить», пустая выдача → «Похожее по вайбу».
+ * I/I2/I3 — другие вставки; мягкое ранжирование, «Поделиться подборкой», пустая выдача → «Похожее по вайбу».
  */
 import { useState } from 'react'
 import { THEMES } from '../data/themes'
@@ -24,14 +24,9 @@ export function ResultsScreen() {
   const fit = sorted.filter((l) => score(l) > 0)
   const rest = active.length ? sorted.filter((l) => !score(l)) : sorted
   const total = active.length ? active.reduce((n, t) => n + THEMES[t].total, 0) : BROAD_TOTAL
-  const followed = active.length > 0 && active.every((t) => s.follow.includes(t))
   // U: пролистали вход — он сворачивается в чипс в ряду фильтров шапки
   const [scrolled, setScrolled] = useState(false)
 
-  const onFollow = () => {
-    d({ type: 'follow', ids: active })
-    if (!followed) d({ type: 'toast', text: 'Пришлём новые объявления в первые часы после публикации', theme: active[0] })
-  }
   const card = (l: (typeof listings)[number]) => (
     <ProdSnippet key={l.id} l={l} saved={s.saved.includes(l.id)} onSave={() => d({ type: 'save', id: l.id })} onOpen={() => d({ type: 'open', id: l.id })}
       onWrite={() => d({ type: 'toast', text: 'Чат в прототипе не открывается' })} />
@@ -51,7 +46,6 @@ export function ResultsScreen() {
           <div className="fitline">
             <span>{rub(total)} подходят — первыми</span>
             <button type="button" className="follow-link" onClick={() => d({ type: 'sheet', id: 'shareCol' })}><Icon name="link" size={14} />Поделиться</button>
-            <button type="button" className="follow-link" aria-pressed={followed} onClick={onFollow}><Icon name={followed ? 'check' : 'bell'} size={14} />{followed ? 'Следите' : 'Следить'}</button>
           </div>
         )}
 
