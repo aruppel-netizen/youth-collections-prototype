@@ -1,0 +1,1 @@
+import{n as e,r as t,t as n}from"./jsx-runtime-Cd2PFgWI.js";import{t as r}from"./App-Dzw9EEWz.js";var i=t(),a=e(),o=n();(0,a.createRoot)(document.getElementById(`root`)).render((0,o.jsx)(i.StrictMode,{children:(0,o.jsx)(r,{})}));
